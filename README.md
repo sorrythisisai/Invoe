@@ -1,5 +1,5 @@
-# Invoe
+# table
 
-**[→ Open App](https://sorrythisisai.github.io/Invoe/)**
+**[→ Open App](https://sorrythisisai.github.io/table/)**
 
 No more notebooks, Excel spreadsheets, or phone notes
