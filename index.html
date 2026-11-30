@@ -1215,239 +1215,187 @@ html[data-density="compact"] .ord-row{padding:7.5px 18px;}
 .empty-btn{height:36px;padding:0 18px;background:var(--blue);color:#fff;border:none;border-radius:var(--r);cursor:pointer;font-size:13px;font-weight:600;margin-top:6px;}
 
 /* ══════════════════════════════════════════════════════════════════
-   BUDGET FULL-WIDTH WORKSPACE (KPI ROW + TEMPLATES + TABLE + CATEGORIES)
+   BUDGET WORKSPACE (ACCOUNTS STRIP + OPERATIONS + SAVINGS + ANALYTICS)
 ══════════════════════════════════════════════════════════════════ */
-.ord-kpi-val.pos{color:var(--success);}
-.ord-kpi-val.neg{color:var(--danger);}
-.ord-kpi-val.inc{color:var(--success);}
+.bg-pill-btn{
+  height:34px;padding:0 12px;border:0.5px solid var(--border2);border-radius:var(--r);
+  background:var(--surface);color:var(--text);font-size:12.5px;font-weight:600;cursor:pointer;
+  display:inline-flex;align-items:center;gap:7px;white-space:nowrap;flex-shrink:0;
+}
+.bg-pill-btn:hover{background:var(--surface2);}
+.bg-pill-dot{width:7px;height:7px;border-radius:50%;background:var(--warning);display:none;}
+.bg-pill-dot.on{display:inline-block;}
 
-.bg-adj-btn{
-  height:24px;
-  padding:0 9px;
-  border:none;
-  border-radius:var(--r-xs);
-  background:var(--surface2);
-  color:var(--text2);
-  font-size:11px;
-  font-weight:600;
-  cursor:pointer;
-  display:inline-flex;
-  align-items:center;
-  gap:5px;
-  flex-shrink:0;
+.bg-acc-strip{
+  display:flex;align-items:stretch;gap:10px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;
 }
-.bg-adj-btn:hover{
-  background:var(--blue-bg);
-  color:var(--blue);
+.bg-acc-strip::-webkit-scrollbar{display:none;}
+.bg-acc-card{
+  min-width:176px;max-width:246px;flex:0 0 auto;background:var(--surface);border:0.5px solid var(--border);
+  border-radius:var(--r-card);padding:12px 15px;box-shadow:var(--shadow-card);cursor:pointer;
+  display:flex;flex-direction:column;gap:5px;position:relative;
+  transition:border-color .15s var(--ease), background-color .15s var(--ease);
 }
+.bg-acc-card:hover{border-color:var(--border2);}
+.bg-acc-card.on{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue), var(--shadow-card);}
+.bg-acc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.bg-acc-name{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.bg-acc-val{font-size:18px;font-weight:700;letter-spacing:-0.03em;white-space:nowrap;color:var(--text);}
+.bg-acc-sub{font-size:11px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.bg-acc-acts{
+  position:absolute;top:8px;right:8px;display:flex;gap:3px;opacity:0;pointer-events:none;
+  transition:opacity .14s var(--ease);background:var(--surface);padding-left:4px;border-radius:6px;
+}
+.bg-acc-card:hover .bg-acc-acts,.bg-acc-card:focus-within .bg-acc-acts{opacity:1;pointer-events:auto;}
+.bg-acc-ico{
+  width:22px;height:22px;border:none;border-radius:6px;background:var(--surface2);color:var(--text2);
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;
+}
+.bg-acc-ico:hover{background:var(--blue-bg);color:var(--blue);}
+.bg-acc-add{
+  min-width:52px;flex:0 0 auto;border:1px dashed var(--border2);border-radius:var(--r-card);
+  background:transparent;color:var(--text3);cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:20px;font-weight:500;
+}
+.bg-acc-add:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-bg);}
 
-/* Compact Quick Templates Strip */
-.bg-tpl-strip{
-  background:var(--surface);
-  border:0.5px solid var(--border);
-  border-radius:var(--r-card);
-  box-shadow:var(--shadow-card);
-  padding:10px 16px;
-  display:flex;
-  align-items:center;
-  gap:10px;
-  min-width:0;
+.bg-month-bar{
+  background:var(--surface);border:0.5px solid var(--border);border-radius:var(--r-card);
+  padding:14px 20px;box-shadow:var(--shadow-card);display:flex;flex-direction:column;gap:10px;
 }
-.bg-tpl-lbl{
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:0.05em;
-  text-transform:uppercase;
-  color:var(--text3);
-  flex-shrink:0;
+.bg-month-metrics{
+  display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:16px;align-items:center;
 }
-.bg-recur-chips{
-  display:flex;
-  align-items:center;
-  gap:6px;
-  flex:1;
-  min-width:0;
-  overflow-x:auto;
-  scrollbar-width:none;
-}
-.bg-recur-chips::-webkit-scrollbar{display:none;}
-.bg-rchip{
-  height:28px;
-  padding:0 9px;
-  border-radius:var(--r-xs);
-  border:0.5px solid var(--border);
-  background:var(--surface2);
-  color:var(--text);
-  font-size:12px;
-  font-weight:500;
-  cursor:pointer;
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  white-space:nowrap;
-  flex-shrink:0;
-}
-.bg-rchip:hover{background:var(--blue-bg);border-color:var(--blue);color:var(--blue);}
-.bg-rchip-del{color:var(--text3);font-size:13px;line-height:1;margin-left:2px;padding:0 2px;border-radius:4px;}
-.bg-rchip-del:hover{color:var(--danger);}
-.bg-empty-note{font-size:12px;color:var(--text3);white-space:nowrap;}
+.bg-mm-cell{display:flex;flex-direction:column;gap:2px;min-width:0;}
+.bg-mm-cell.is-click{cursor:pointer;border-radius:8px;padding:4px 8px;margin:-4px -8px;transition:background-color .14s;}
+.bg-mm-cell.is-click:hover{background:var(--surface2);}
+.bg-mm-lbl{font-size:11.5px;font-weight:600;color:var(--text3);display:flex;align-items:center;gap:6px;}
+.bg-mm-val{font-size:18px;font-weight:700;letter-spacing:-0.025em;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.bg-mm-val.pos{color:var(--success);}
+.bg-mm-val.neg{color:var(--danger);}
+.bg-mm-val.warn{color:var(--warning);}
+.bg-mm-tag{font-size:10.5px;font-weight:600;padding:1px 6px;border-radius:5px;background:var(--surface2);color:var(--text2);}
+.bg-mm-tag:empty{display:none;}
+.bg-mm-tag.pos{background:var(--success-bg);color:var(--success);}
+.bg-mm-tag.warn{background:var(--warning-bg);color:var(--warning);}
+.bg-mm-tag.neg{background:var(--danger-bg);color:var(--danger);}
+.bg-prog-track{width:100%;height:5px;border-radius:999px;background:var(--surface2);overflow:hidden;}
+.bg-prog-fill{height:100%;border-radius:999px;background:var(--blue);transition:width .25s var(--ease);}
+.bg-prog-fill.warn{background:var(--warning);}
+.bg-prog-fill.neg{background:var(--danger);}
 
-/* Full-Width Budget Ledger Table */
-.bg-thead{
-  display:grid;
-  grid-template-columns:minmax(0, 1fr) 172px 136px 96px 132px;
-  align-items:center;
-  gap:12px;
-  padding:10px 18px;
-  border-bottom:0.5px solid var(--border2);
-  background:var(--surface2);
-  font-size:10.5px;
-  font-weight:700;
-  letter-spacing:0.06em;
-  text-transform:uppercase;
-  color:var(--text3);
-  user-select:none;
+.bg-day-hdr{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:8px 18px;background:var(--surface2);border-bottom:0.5px solid var(--border);
+  font-size:11.5px;font-weight:700;color:var(--text2);
 }
-.bg-row{
-  display:grid;
-  grid-template-columns:minmax(0, 1fr) 172px 136px 96px 132px;
-  align-items:center;
-  gap:12px;
-  padding:12px 18px;
-  cursor:pointer;
-  position:relative;
-  contain:layout style;
-  transition:background-color .12s var(--ease);
-}
-.bg-row:not(:last-child)::after{
-  content:'';
-  position:absolute;
-  left:18px;
-  right:18px;
-  bottom:0;
-  height:0.5px;
-  background:var(--border);
-  pointer-events:none;
-}
-.bg-row:hover{background:var(--surface2);}
-.bg-row.flash-glow{animation:cardFlashGlow 1.5s var(--ease) forwards;}
-html[data-density="compact"] .bg-row{padding:7.5px 18px;}
+.bg-day-hdr:not(:first-child){border-top:0.5px solid var(--border);}
+.bg-day-sum{font-size:12px;font-weight:600;color:var(--text3);}
+.bg-day-sum .pos{color:var(--success);}
 
+.bg-tx-row{
+  display:grid;grid-template-columns:32px minmax(0, 1fr) 156px 136px 138px;align-items:center;gap:12px;
+  padding:11px 18px;cursor:pointer;position:relative;transition:background-color .12s var(--ease);
+}
+.bg-tx-row:not(:last-child)::after{content:'';position:absolute;left:18px;right:18px;bottom:0;height:0.5px;background:var(--border);pointer-events:none;}
+.bg-tx-row:hover{background:var(--surface2);}
+.bg-tx-row.sel{background:var(--blue-bg);}
+html[data-density="compact"] .bg-tx-row{padding:7.5px 18px;}
+.bg-tx-row .ord-chk{opacity:0.28;}
+.bg-tx-row:hover .ord-chk,.bg-tx-row.sel .ord-chk{opacity:1;}
+.bg-tx-main{display:flex;flex-direction:column;gap:2px;min-width:0;}
+.bg-tx-title{font-size:13.5px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.bg-tx-sub{font-size:11.5px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .bg-cat-tag{
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  max-width:100%;
-  height:24px;
-  padding:0 9px;
-  border-radius:6px;
-  border:0.5px solid var(--border);
-  background:var(--surface2);
-  color:var(--text);
-  font-size:11.5px;
-  font-weight:500;
-  cursor:pointer;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
+  display:inline-flex;align-items:center;gap:6px;max-width:100%;height:24px;padding:0 9px;border-radius:6px;
+  border:0.5px solid var(--border);background:var(--surface2);color:var(--text);font-size:11.5px;font-weight:500;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:fit-content;cursor:pointer;
 }
 .bg-cat-tag:hover{background:var(--surface3);}
-.bg-cat-tag-txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.bg-acc-pill{font-size:12px;font-weight:500;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.bg-tx-amt{text-align:right;font-size:14px;font-weight:600;letter-spacing:-0.02em;white-space:nowrap;display:flex;flex-direction:column;align-items:flex-end;line-height:1.25;color:var(--text);}
+.bg-tx-amt.inc{color:var(--success);}
+.bg-tx-amt.trf{color:var(--blue);}
+.bg-tx-amt-sub{font-size:10.5px;font-weight:500;color:var(--text3);}
 
-.bg-type-pill{
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  height:24px;
-  padding:0 9px;
-  border-radius:var(--r-xs);
-  font-size:11.5px;
-  font-weight:600;
-  white-space:nowrap;
-  width:fit-content;
+/* Savings Tab */
+.bg-sav-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(310px, 1fr));gap:14px;width:100%;}
+.bg-sav-card{
+  background:var(--surface);border:0.5px solid var(--border);border-radius:var(--r-card);
+  padding:18px 20px;box-shadow:var(--shadow-card);display:flex;flex-direction:column;gap:12px;
+  transition:border-color .15s var(--ease);min-width:0;
 }
-.bg-type-pill.is-exp{background:var(--surface2);color:var(--text2);}
-.bg-type-pill.is-inc{background:var(--success-bg);color:var(--success);}
-.bg-type-pill.is-ord{background:var(--blue-bg);color:var(--blue);}
-.bg-type-pill.is-adj{background:var(--warning-bg);color:var(--warning);}
+.bg-sav-card:hover{border-color:var(--border2);}
+.bg-sav-top{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.bg-sav-name{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;letter-spacing:-0.015em;min-width:0;color:var(--text);}
+.bg-sav-name span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.bg-sav-nums{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.bg-sav-cur{font-size:22px;font-weight:700;letter-spacing:-0.03em;color:var(--text);}
+.bg-sav-tgt{font-size:12.5px;font-weight:600;color:var(--text3);}
+.bg-sav-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--text3);}
+.bg-sav-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:0.5px solid var(--border);margin-top:auto;}
+.bg-sav-foot-l{display:flex;align-items:center;gap:6px;}
+.bg-mini-btn{
+  height:26px;padding:0 9px;border:none;border-radius:var(--r-xs);background:var(--surface2);color:var(--text2);
+  font-size:11.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;
+}
+.bg-mini-btn:hover{background:var(--surface3);color:var(--text);}
+.bg-mini-btn.blue{background:var(--blue-bg);color:var(--blue);}
+.bg-mini-btn.blue:hover{background:var(--blue);color:#fff;}
 
-.bg-amt-inc{color:var(--success)!important;}
+/* Analytics Tab (2 Cards) */
+.bg-chart-wrap{width:100%;height:230px;position:relative;}
+.bg-chart-wrap canvas{width:100%;height:100%;display:block;}
+.bg-legend-inline{display:flex;align-items:center;gap:14px;font-size:11.5px;color:var(--text2);flex-wrap:wrap;}
+.bg-legend-inline span{display:inline-flex;align-items:center;gap:6px;}
+.bg-cat-an-body{display:grid;grid-template-columns:198px minmax(0, 1fr);gap:26px;align-items:start;min-width:0;}
+.bg-donut-box{width:190px;height:190px;position:relative;flex-shrink:0;display:flex;align-items:center;justify-content:center;margin:0 auto;}
+.bg-donut-svg{width:100%;height:100%;transform:rotate(-90deg);}
+.bg-donut-seg{fill:none;stroke-width:14;cursor:pointer;transition:stroke-width .16s var(--ease);}
+.bg-donut-seg:hover{stroke-width:17;}
+.bg-donut-center{position:absolute;inset:32px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;}
+.bg-dc-lbl{font-size:11px;font-weight:600;color:var(--text3);max-width:112px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.bg-dc-val{font-size:16px;font-weight:700;letter-spacing:-0.03em;color:var(--text);margin-top:2px;}
+.bg-dc-pct{font-size:11px;font-weight:600;color:var(--blue);margin-top:1px;}
+.bg-cat-list{display:flex;flex-direction:column;gap:8px;min-width:0;}
+.bg-cat-row{padding:8px 10px;border-radius:var(--r);display:flex;flex-direction:column;gap:6px;transition:background-color .12s;cursor:pointer;}
+.bg-cat-row:hover{background:var(--surface2);}
+.bg-cat-row-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;}
+.bg-cat-row-l{display:flex;align-items:center;gap:8px;min-width:0;}
+.bg-cat-row-name{font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.bg-cat-row-r{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.bg-cat-lim-btn{font-size:11px;font-weight:600;color:var(--text3);background:var(--surface2);border:none;border-radius:5px;padding:2px 7px;cursor:pointer;}
+.bg-cat-lim-btn:hover{color:var(--blue);background:var(--blue-bg);}
+.bg-cat-lim-btn.over{color:var(--danger);background:var(--danger-bg);}
 
-/* Full-Width Categories Analytics Sub-View */
-.bg-cat-an-body{
-  display:grid;
-  grid-template-columns:204px minmax(0, 1fr);
-  gap:28px;
-  align-items:center;
-  min-width:0;
-}
-.bg-donut-box{
-  width:196px;
-  height:196px;
-  position:relative;
-  flex-shrink:0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  margin:0 auto;
-}
-.bg-donut-svg{
-  width:100%;
-  height:100%;
-  transform:rotate(-90deg);
-}
-.bg-donut-seg{
-  fill:none;
-  stroke-width:14;
-  cursor:pointer;
-  transition:stroke-width .16s var(--ease), opacity .16s var(--ease);
-}
-.bg-donut-seg:hover, .bg-donut-seg.active{stroke-width:17;}
-.bg-donut-center{
-  position:absolute;
-  inset:34px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  pointer-events:none;
-}
-.bg-dc-lbl{
-  font-size:11px;font-weight:600;color:var(--text3);
-  max-width:118px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-.bg-dc-val{
-  font-size:17px;font-weight:700;letter-spacing:-0.03em;color:var(--text);
-  margin-top:3px;max-width:124px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-.bg-dc-pct{font-size:11.5px;font-weight:600;color:var(--blue);margin-top:2px;}
+/* Subscriptions & Category Manager Modals */
+.bg-sub-list{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;max-height:52vh;overflow-y:auto;}
+.bg-sub-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:var(--r);background:var(--surface2);}
+.bg-sub-item.soon{box-shadow:inset 2.5px 0 0 var(--warning);}
+.bg-sub-left{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px;}
+.bg-sub-name{font-size:13px;font-weight:600;color:var(--text);display:flex;align-items:center;gap:7px;}
+.bg-sub-meta{font-size:11.5px;color:var(--text3);}
+.bg-sub-right{display:flex;align-items:center;gap:7px;flex-shrink:0;}
+.bg-sub-amt{font-size:13px;font-weight:700;color:var(--text);}
 
-.bg-legend{
-  min-width:0;
-  display:flex;
-  flex-direction:column;
-  gap:6px;
-}
-.bg-top-tag{
-  font-size:10px;
-  font-weight:700;
-  padding:1px 6px;
-  border-radius:var(--r-xs);
-  background:var(--warning-bg);
-  color:var(--warning);
-  flex-shrink:0;
-}
+.bg-cat-mgr-list{display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto;margin-bottom:12px;}
+.bg-cat-mgr-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:var(--r-xs);background:var(--surface2);font-size:13px;color:var(--text);}
+.bg-cat-mgr-l{display:flex;align-items:center;gap:8px;min-width:0;}
+.bg-cat-mgr-del{border:none;background:transparent;color:var(--text3);cursor:pointer;font-size:15px;padding:0 4px;border-radius:4px;}
+.bg-cat-mgr-del:hover{color:var(--danger);background:var(--danger-bg);}
+.bg-swatch-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px;}
+.bg-swatch{width:20px;height:20px;border-radius:6px;border:none;cursor:pointer;}
+.bg-swatch.on{box-shadow:0 0 0 2px var(--surface), 0 0 0 3.5px var(--text);}
 
 .bg-adj-diff-box{
   display:flex;align-items:center;justify-content:space-between;
   padding:10px 12px;background:var(--surface2);border-radius:var(--r);
   margin-bottom:13px;font-size:12.5px;color:var(--text2);
 }
-.bg-adj-diff-box.compact{margin-bottom:4px;}
 .bg-adj-diff-val{font-weight:700;color:var(--text);}
 .bg-adj-diff-val.pos{color:var(--success);}
 .bg-adj-diff-val.neg{color:var(--danger);}
+.bg-empty-note{font-size:12.5px;color:var(--text3);}
 
 /* iOS Toggle Switch */
 .ios-switch{position:relative;display:inline-block;width:40px;height:24px;flex-shrink:0;}
@@ -1461,6 +1409,19 @@ body.budget-mode #sel-dock,
 body.xp-mode #sel-dock,
 body.channels-mode #sel-dock,
 body.preview-mode #sel-dock{display:none!important;}
+body:not(.budget-mode) #bg-sel-dock{display:none!important;}
+
+@media(max-width:900px){
+  .bg-month-metrics{grid-template-columns:1fr 1fr;gap:12px;}
+  .bg-cat-an-body{grid-template-columns:1fr;}
+}
+@media(max-width:768px){
+  .bg-tx-row{grid-template-columns:26px minmax(0,1fr) auto;gap:6px 10px;padding:11px 14px;}
+  .bg-tx-cat-cell,.bg-tx-acc-cell{display:none;}
+  .bg-acc-acts{opacity:1;pointer-events:auto;}
+  .bg-sav-grid{grid-template-columns:1fr;}
+  #btn-bg-subs span:last-child{display:none;}
+}
 
 /* ══════════════════════════════════════════════════════════════════
    FLOATING SELECTION DOCK, LASSO, DROP ZONE & TOAST
@@ -3332,8 +3293,9 @@ html[data-theme="dark"] .ch-pin-btn:hover{background:rgba(255,55,95,0.15);color:
       <div class="vt-left">
         <h1 class="vt-title">Учёт</h1>
         <div class="ord-sub-sw" role="tablist" aria-label="Вид раздела Учёт">
-          <button type="button" class="ord-sub-btn on" id="bg-sub-list" role="tab" aria-selected="true">Операции</button>
-          <button type="button" class="ord-sub-btn" id="bg-sub-cats" role="tab" aria-selected="false">Категории</button>
+          <button type="button" class="ord-sub-btn on" id="bg-sub-ops" role="tab" aria-selected="true">Операции</button>
+          <button type="button" class="ord-sub-btn" id="bg-sub-sav" role="tab" aria-selected="false">Накопления</button>
+          <button type="button" class="ord-sub-btn" id="bg-sub-an" role="tab" aria-selected="false">Аналитика</button>
         </div>
         <div class="mo-title-wrap">
           <button class="mo-title-btn" id="bg-period-btn" type="button" aria-expanded="false" aria-haspopup="listbox">
@@ -3350,13 +3312,23 @@ html[data-theme="dark"] .ch-pin-btn:hover{background:rgba(255,55,95,0.15);color:
           <input type="text" id="bg-search" placeholder="Поиск операций..." aria-label="Поиск в учёте"/>
           <button type="button" class="bg-search-clear" id="bg-search-clear" title="Очистить поиск" aria-label="Очистить поиск">×</button>
           <span class="search-cap-sep mob-only" aria-hidden="true"></span>
-          <button type="button" class="tb-ico-btn mob-inline" id="btn-bg-imp-mob" title="Импорт выписки (.json)" aria-label="Импорт выписки">
+          <button type="button" class="tb-ico-btn mob-inline" id="btn-bg-imp-mob" title="Импорт CSV / Google Таблицы / JSON" aria-label="Импорт">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
           </button>
         </div>
 
-        <button type="button" class="tb-ico-btn" id="btn-bg-imp" title="Импорт выписки (.json) в Учёт" aria-label="Импорт в Учёт">
+        <button type="button" class="bg-pill-btn" id="btn-bg-subs" title="Подписки и регулярные платежи">
+          <span class="bg-pill-dot" id="bg-subs-dot"></span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span id="bg-subs-lbl">Подписки</span>
+        </button>
+
+        <button type="button" class="tb-ico-btn" id="btn-bg-imp" title="Импорт CSV / Google Таблицы / JSON" aria-label="Импорт">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </button>
+
+        <button type="button" class="tb-ico-btn" id="btn-bg-cfg" title="Лимит месяца и свои категории" aria-label="Параметры учёта">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
         </button>
 
         <button class="add-order-btn" id="btn-bg-add" type="button" title="Новая операция (N)">
@@ -3369,126 +3341,132 @@ html[data-theme="dark"] .ch-pin-btn:hover{background:rgba(255,55,95,0.15);color:
 
   <div class="view-scroll" id="budget-scroll">
     <div class="ws-inner">
-      <!-- SUB-VIEW 1: KPI ROW + QUICK TEMPLATES + FULL-WIDTH LEDGER TABLE -->
-      <div class="ord-pane" id="bg-pane-list">
-        <div class="ord-kpi-row" aria-label="Сводка бюджета">
-          <div class="ord-kpi-card" id="bg-kpi-net-card">
-            <div class="ord-kpi-top">
-              <span class="bal-label">Остаток</span>
-              <button type="button" class="bg-adj-btn" id="btn-bg-reconcile" title="Сверить и скорректировать фактический остаток" aria-label="Корректировка баланса">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-                <span>Сверить</span>
-              </button>
-            </div>
-            <div>
-              <span class="ord-kpi-val cur-click" id="bg-val-net" title="Клик — сменить валюту (₽ / $ / €)">0 ₽</span>
-            </div>
-            <div class="ord-kpi-sub" id="bg-sub-net">Доходы − расходы</div>
-          </div>
+      <!-- SUB-VIEW 1: ОПЕРАЦИИ -->
+      <div class="ord-pane" id="bg-pane-ops">
+        <div class="bg-acc-strip" id="bg-acc-strip"></div>
 
-          <div class="ord-kpi-card is-click" id="bg-tile-inc" role="button" tabindex="0" title="Клик — показать только доходы">
-            <div class="ord-kpi-top">
-              <span class="bal-label">Доходы</span>
-              <span class="ord-kpi-pill" id="bg-inc-cnt"></span>
+        <div class="bg-month-bar">
+          <div class="bg-month-metrics">
+            <div class="bg-mm-cell is-click" id="bg-mm-inc-cell" title="Клик — сменить валюту (₽ / $ / €)">
+              <span class="bg-mm-lbl">Пришло</span>
+              <span class="bg-mm-val pos" id="bg-mm-inc">0 ₽</span>
             </div>
-            <div>
-              <span class="ord-kpi-val inc" id="bg-val-inc">0 ₽</span>
+            <div class="bg-mm-cell is-click" id="bg-mm-exp-cell" title="Клик — сменить валюту">
+              <span class="bg-mm-lbl">Ушло</span>
+              <span class="bg-mm-val" id="bg-mm-exp">0 ₽</span>
             </div>
-            <div class="ord-kpi-sub" id="bg-sub-inc">Заказы: 0 ₽</div>
+            <div class="bg-mm-cell is-click" id="bg-mm-flow-cell" title="Клик — сменить валюту">
+              <span class="bg-mm-lbl"><span>Поток</span><span class="bg-mm-tag" id="bg-mm-save-pct"></span></span>
+              <span class="bg-mm-val" id="bg-mm-flow">0 ₽</span>
+            </div>
+            <div class="bg-mm-cell is-click" id="bg-mm-lim-cell" title="Клик — задать лимит месяца">
+              <span class="bg-mm-lbl"><span>До лимита</span><span class="bg-mm-tag" id="bg-mm-per-day"></span></span>
+              <span class="bg-mm-val" id="bg-mm-rem">Не задан</span>
+            </div>
           </div>
-
-          <div class="ord-kpi-card is-click" id="bg-kpi-exp-card" role="button" tabindex="0" title="Клик — показать только расходы">
-            <div class="ord-kpi-top">
-              <span class="bal-label">Расходы</span>
-              <span class="ord-kpi-pill" id="bg-exp-cnt"></span>
-            </div>
-            <div>
-              <span class="ord-kpi-val" id="bg-val-exp">0 ₽</span>
-            </div>
-            <div class="ord-kpi-sub" id="bg-sub-exp">Нет трат за период</div>
-          </div>
+          <div class="bg-prog-track"><div class="bg-prog-fill" id="bg-mm-bar" style="width:0%"></div></div>
         </div>
 
-        <!-- Compact Quick Templates Bar -->
-        <div class="bg-tpl-strip">
-          <span class="bg-tpl-lbl">Шаблоны</span>
-          <div class="bg-recur-chips" id="bg-recur-chips"></div>
-          <button type="button" class="side-card-link" id="btn-bg-add-tpl">+ Шаблон</button>
-        </div>
-
-        <!-- Type Tabs + Category Filter Bar -->
         <div class="ord-table-bar">
           <div class="ord-st-tabs" id="bg-type-tabs" role="tablist" aria-label="Фильтр операций по типу">
             <button type="button" class="ord-st-tab on" data-bt="all" role="tab" aria-selected="true"><span>Все</span><span class="ord-st-cnt" id="bt-cnt-all">0</span></button>
             <button type="button" class="ord-st-tab" data-bt="expense" role="tab" aria-selected="false"><span>Расходы</span><span class="ord-st-cnt" id="bt-cnt-exp">0</span></button>
             <button type="button" class="ord-st-tab" data-bt="income" role="tab" aria-selected="false"><span>Доходы</span><span class="ord-st-cnt" id="bt-cnt-inc">0</span></button>
-            <button type="button" class="ord-st-tab" data-bt="orders" role="tab" aria-selected="false"><span>Из заказов</span><span class="ord-st-cnt" id="bt-cnt-ord">0</span></button>
+            <button type="button" class="ord-st-tab" data-bt="transfer" role="tab" aria-selected="false"><span>Переводы</span><span class="ord-st-cnt" id="bt-cnt-trf">0</span></button>
           </div>
-
-          <div class="ord-bar-right">
-            <div class="mo-title-wrap">
-              <button class="mo-title-btn ord-list-period-btn" id="bg-cat-dd-btn" type="button" aria-expanded="false" aria-haspopup="listbox">
-                <span class="ord-lp-prefix">Категория:</span>
-                <span id="bg-cat-dd-lbl">Все</span>
-                <svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg>
-              </button>
-              <div class="period-dd align-right" id="bg-cat-dd" role="listbox" aria-label="Фильтр по категории"></div>
-            </div>
-          </div>
+          <div class="atags" id="bg-atags"></div>
         </div>
 
-        <div class="atags" id="bg-atags"></div>
-
-        <div class="ord-table-card" id="bg-table-card" role="main">
-          <div class="bg-thead" id="bg-thead">
-            <div>Операция / Комментарий</div>
-            <div>Категория</div>
-            <div>Тип</div>
-            <div>Дата</div>
-            <div class="ord-th-amt">Сумма</div>
-          </div>
-          <div class="ord-tbody" id="bg-list"></div>
-        </div>
+        <div class="ord-table-card" id="bg-ledger-box" role="main"></div>
       </div>
 
-      <!-- SUB-VIEW 2: FULL-WIDTH CATEGORIES ANALYTICS -->
-      <div class="ord-pane is-hidden" id="bg-pane-cats">
-        <div class="ord-an-grid">
-          <div class="side-card ord-an-card">
-            <div class="sc-hdr">
-              <div class="sc-readout-wrap">
-                <span class="sc-readout" id="bg-cat-an-title">Расходы по категориям</span>
-                <span class="sc-readout-sub" id="bg-cat-an-sub"></span>
-              </div>
-              <button type="button" class="side-card-link is-hidden" id="bg-clear-cat">Сбросить фильтр</button>
+      <!-- SUB-VIEW 2: НАКОПЛЕНИЯ -->
+      <div class="ord-pane is-hidden" id="bg-pane-sav">
+        <div class="bg-month-bar">
+          <div class="bg-month-metrics">
+            <div class="bg-mm-cell is-click" id="bg-sav-tot-cell" title="Клик — сменить валюту">
+              <span class="bg-mm-lbl">Всего накоплено</span>
+              <span class="bg-mm-val pos" id="bg-sav-tot">0 ₽</span>
             </div>
-            <div class="bg-cat-an-body">
-              <div class="bg-donut-box">
-                <svg class="bg-donut-svg" viewBox="0 0 120 120" id="bg-donut-svg" aria-label="Диаграмма расходов"></svg>
-                <div class="bg-donut-center">
-                  <span class="bg-dc-lbl" id="bg-dc-lbl">Расходы</span>
-                  <span class="bg-dc-val" id="bg-dc-val">0 ₽</span>
-                  <span class="bg-dc-pct" id="bg-dc-pct"></span>
-                </div>
-              </div>
-              <div class="bg-legend" id="bg-legend"></div>
+            <div class="bg-mm-cell is-click" id="bg-sav-tgt-cell" title="Клик — сменить валюту">
+              <span class="bg-mm-lbl"><span>Общая цель</span><span class="bg-mm-tag" id="bg-sav-pct">0%</span></span>
+              <span class="bg-mm-val" id="bg-sav-tgt">0 ₽</span>
+            </div>
+            <div class="bg-mm-cell is-click" id="bg-sav-rem-cell" title="Клик — сменить валюту">
+              <span class="bg-mm-lbl">Осталось накопить</span>
+              <span class="bg-mm-val" id="bg-sav-rem">0 ₽</span>
+            </div>
+            <div class="bg-mm-cell is-click" id="bg-sav-mo-cell" title="Клик — сменить валюту">
+              <span class="bg-mm-lbl">Отложено за период</span>
+              <span class="bg-mm-val" id="bg-sav-mo">0 ₽</span>
             </div>
           </div>
+          <div class="bg-prog-track"><div class="bg-prog-fill" id="bg-sav-bar" style="width:0%;background:var(--success)"></div></div>
+        </div>
 
-          <div class="side-card ord-an-card">
-            <div class="sc-hdr">
-              <div class="sc-readout-wrap">
-                <span class="sc-readout" id="bg-inc-an-title">Структура доходов</span>
-                <span class="sc-readout-sub" id="bg-inc-an-sub"></span>
+        <div class="cl-topbar">
+          <span class="cl-topbar-meta" id="bg-sav-cnt">Целей: 0</span>
+          <button type="button" class="ch-btn-ghost" id="btn-bg-add-goal">+ Новая цель</button>
+        </div>
+
+        <div class="bg-sav-grid" id="bg-sav-grid"></div>
+      </div>
+
+      <!-- SUB-VIEW 3: АНАЛИТИКА -->
+      <div class="ord-pane is-hidden" id="bg-pane-an">
+        <div class="side-card ord-an-card">
+          <div class="sc-hdr">
+            <div class="sc-readout-wrap">
+              <span class="sc-readout" id="bg-chart-title">Темп расходов за месяц</span>
+              <span class="sc-readout-sub" id="bg-chart-sub"></span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+              <div class="bg-legend-inline" id="bg-chart-legend"></div>
+              <div class="ord-sub-sw">
+                <button type="button" class="ord-sub-btn on" data-bg-cm="pace">Темп месяца</button>
+                <button type="button" class="ord-sub-btn" data-bg-cm="months">За 6 мес.</button>
               </div>
             </div>
-            <div class="sc-clients-wrap" id="bg-inc-breakdown"></div>
+          </div>
+          <div class="bg-chart-wrap"><canvas id="bg-cv-main"></canvas></div>
+        </div>
+
+        <div class="side-card ord-an-card">
+          <div class="sc-hdr">
+            <div class="sc-readout-wrap">
+              <span class="sc-readout">Категории месяца</span>
+              <span class="sc-readout-sub">Клик по категории фильтрует операции · лимит задаётся по желанию</span>
+            </div>
+          </div>
+          <div class="bg-cat-an-body">
+            <div class="bg-donut-box">
+              <svg class="bg-donut-svg" viewBox="0 0 120 120" id="bg-donut-svg" aria-label="Диаграмма расходов"></svg>
+              <div class="bg-donut-center">
+                <span class="bg-dc-lbl" id="bg-dc-lbl">Расходы</span>
+                <span class="bg-dc-val" id="bg-dc-val">0 ₽</span>
+                <span class="bg-dc-pct" id="bg-dc-pct"></span>
+              </div>
+            </div>
+            <div class="bg-cat-list" id="bg-cat-list"></div>
           </div>
         </div>
       </div>
     </div>
   </div>
 </section>
+
+<!-- Budget Bulk Selection Dock -->
+<div class="sel-dock" id="bg-sel-dock" role="toolbar" aria-label="Действия с выделенными операциями">
+  <div class="sel-dock-info">
+    <span class="sel-dock-cnt" id="bg-sel-cnt">Выбрано: 0</span>
+    <span class="sel-dock-sum" id="bg-sel-sum">0 ₽</span>
+  </div>
+  <div class="sel-dock-actions">
+    <button type="button" class="sd-btn" id="bg-sd-cat">Категория</button>
+    <button type="button" class="sd-btn danger" id="bg-sd-del">Удалить</button>
+    <button type="button" class="sd-btn ghost" id="bg-sd-clr" title="Снять выделение">✕</button>
+  </div>
+</div>
 
 <!-- VIEW 3: X (TWITTER) WEEKLY PLANNER -->
 <section class="view-pane is-hidden" id="x-planner-view" aria-label="X Weekly Planner">
@@ -4104,47 +4082,75 @@ html[data-theme="dark"] .ch-pin-btn:hover{background:rgba(255,55,95,0.15);color:
         <div class="fstatus-toggle" role="group">
           <button class="fst-btn active-unpaid" id="bg-type-exp" type="button">Расход</button>
           <button class="fst-btn" id="bg-type-inc" type="button">Доход</button>
+          <button class="fst-btn" id="bg-type-trf" type="button">Перевод</button>
         </div>
       </div>
 
-      <div class="fgrid single-col">
-        <div class="ff">
-          <label for="bg-f-cat">Категория</label>
-          <input type="text" id="bg-f-cat" placeholder="Еда, Подписки, Семья..." autocomplete="off"/>
-          <div class="qchips" id="bg-qchips-cat"></div>
-        </div>
-      </div>
-
-      <div class="fgrid">
-        <div class="ff">
-          <label for="bg-f-amt">Сумма</label>
-          <div class="amt-cur-combo">
-            <input type="text" id="bg-f-amt" placeholder="500 или 150*2" inputmode="decimal"/>
-            <select id="bg-f-cur" aria-label="Валюта">
-              <option>₽</option><option>$</option><option>€</option>
-            </select>
+      <div id="bg-std-fields">
+        <div class="fgrid">
+          <div class="ff">
+            <label for="bg-f-acc">Счёт</label>
+            <select id="bg-f-acc"></select>
           </div>
-          <div class="ahint" id="bg-ahint" aria-live="polite"></div>
+          <div class="ff">
+            <label for="bg-f-amt">Сумма</label>
+            <div class="amt-cur-combo">
+              <input type="text" id="bg-f-amt" placeholder="500 или 150*2" inputmode="decimal"/>
+              <span class="combo-cur-lbl" id="bg-f-cur-lbl">₽</span>
+            </div>
+            <div class="ahint" id="bg-ahint" aria-live="polite"></div>
+          </div>
         </div>
-        <div class="ff">
-          <label for="bg-f-date">Дата</label>
-          <input type="date" id="bg-f-date"/>
+        <div class="fgrid single-col">
+          <div class="ff">
+            <label for="bg-f-cat">
+              <span>Категория</span>
+              <button type="button" class="bg-mini-btn" id="btn-bg-manage-cats">Настроить</button>
+            </label>
+            <input type="text" id="bg-f-cat" placeholder="Еда, Подписки, Дом..." autocomplete="off"/>
+            <div class="qchips" id="bg-qchips-cat"></div>
+          </div>
+        </div>
+        <div class="fgrid single-col">
+          <div class="ff">
+            <label for="bg-f-date">Дата</label>
+            <input type="date" id="bg-f-date"/>
+          </div>
+        </div>
+      </div>
+
+      <div id="bg-trf-fields" class="is-hidden">
+        <div class="fgrid">
+          <div class="ff"><label for="bg-trf-from">Откуда</label><select id="bg-trf-from"></select></div>
+          <div class="ff">
+            <label for="bg-trf-from-amt">Списать</label>
+            <div class="amt-cur-combo">
+              <input type="text" id="bg-trf-from-amt" placeholder="500" inputmode="decimal"/>
+              <span class="combo-cur-lbl" id="bg-trf-from-cur">$</span>
+            </div>
+          </div>
+        </div>
+        <div class="fgrid">
+          <div class="ff"><label for="bg-trf-to">Куда</label><select id="bg-trf-to"></select></div>
+          <div class="ff">
+            <label for="bg-trf-to-amt">Зачислить</label>
+            <div class="amt-cur-combo">
+              <input type="text" id="bg-trf-to-amt" placeholder="45000" inputmode="decimal"/>
+              <span class="combo-cur-lbl" id="bg-trf-to-cur">₽</span>
+            </div>
+          </div>
+        </div>
+        <div class="ahint smart" id="bg-trf-rate-hint"></div>
+        <div class="fgrid single-col" style="margin-top:8px;">
+          <div class="ff"><label for="bg-trf-date">Дата</label><input type="date" id="bg-trf-date"/></div>
         </div>
       </div>
 
       <div class="fgrid single-col">
         <div class="ff">
           <label for="bg-f-note">Комментарий</label>
-          <textarea class="drawer-textarea" id="bg-f-note" rows="2" placeholder="Продукты, от мамы, iCloud, автобус..."></textarea>
+          <textarea class="drawer-textarea" id="bg-f-note" rows="2" placeholder="Продукты, такси, вывод на карту..."></textarea>
         </div>
-      </div>
-
-      <div class="fstatus-row clickable" id="bg-tpl-save-row">
-        <span class="fstatus-lbl">Сохранить как быстрый шаблон</span>
-        <label class="ios-switch" aria-label="Сохранить как быстрый шаблон">
-          <input type="checkbox" id="bg-f-istpl"/>
-          <span class="ios-slider"></span>
-        </label>
       </div>
     </div>
 
@@ -4155,51 +4161,247 @@ html[data-theme="dark"] .ch-pin-btn:hover{background:rgba(255,55,95,0.15);color:
   </div>
 </div>
 
-<!-- Modal: Balance Reconciliation / Adjustment -->
+<!-- Modal: Account Add / Edit -->
+<div class="moverlay" id="bg-acc-mov" role="dialog" aria-modal="true" aria-labelledby="bg-acc-title">
+  <div class="modal">
+    <div class="sheet-handle"></div>
+    <div class="mhdr">
+      <span class="mtitle" id="bg-acc-title">Новый счёт</span>
+      <button class="mclose" data-bg-close="bg-acc-mov" type="button" aria-label="Закрыть"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="fgrid">
+      <div class="ff"><label for="bg-acc-name">Название</label><input type="text" id="bg-acc-name" placeholder="Карта Т-Банк"/></div>
+      <div class="ff"><label for="bg-acc-cur">Валюта</label><select id="bg-acc-cur"><option>₽</option><option>$</option><option>€</option></select></div>
+    </div>
+    <div class="fgrid single-col">
+      <div class="ff"><label for="bg-acc-open">Начальный баланс</label><input type="text" id="bg-acc-open" placeholder="0" inputmode="decimal"/></div>
+    </div>
+    <div class="fbtns">
+      <button class="bsubmit" id="bg-acc-save" type="button">Сохранить</button>
+      <button class="bcancel danger is-hidden" id="bg-acc-del" type="button">Удалить</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Account Reconcile -->
 <div class="moverlay" id="bg-adj-mov" role="dialog" aria-modal="true" aria-labelledby="bg-adj-title">
   <div class="modal">
     <div class="sheet-handle"></div>
     <div class="mhdr">
-      <span class="mtitle" id="bg-adj-title">Корректировка баланса</span>
-      <button class="mclose" id="bg-adj-close" type="button" aria-label="Закрыть"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      <span class="mtitle" id="bg-adj-title">Сверка счёта</span>
+      <button class="mclose" data-bg-close="bg-adj-mov" type="button" aria-label="Закрыть"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
-
-    <div class="bg-adj-diff-box">
-      <span>Расчётный остаток на сайте</span>
-      <span class="bg-adj-diff-val" id="bg-adj-cur-val">0 ₽</span>
-    </div>
-
-    <div class="fgrid">
-      <div class="ff">
-        <label for="bg-adj-actual">Фактический остаток</label>
-        <div class="amt-cur-combo">
-          <input type="text" id="bg-adj-actual" placeholder="45099.49" inputmode="decimal"/>
-          <select id="bg-adj-cur" aria-label="Валюта">
-            <option>₽</option><option>$</option><option>€</option>
-          </select>
-        </div>
-      </div>
-      <div class="ff">
-        <label for="bg-adj-date">Дата сверки</label>
-        <input type="date" id="bg-adj-date"/>
-      </div>
-    </div>
-
+    <div class="bg-adj-diff-box"><span>Расчётный остаток</span><span class="bg-adj-diff-val" id="bg-adj-cur-val">0 ₽</span></div>
     <div class="fgrid single-col">
       <div class="ff">
-        <label for="bg-adj-note">Комментарий</label>
-        <input type="text" id="bg-adj-note" placeholder="Входящий остаток, наличные, сверка..."/>
+        <label for="bg-adj-actual">Фактический баланс в банке / кошельке</label>
+        <div class="amt-cur-combo">
+          <input type="text" id="bg-adj-actual" placeholder="0" inputmode="decimal"/>
+          <span class="combo-cur-lbl" id="bg-adj-cur-lbl">₽</span>
+        </div>
+        <div class="ahint">Обновит стартовый баланс счёта — статистика месяца останется чистой.</div>
       </div>
     </div>
+    <div class="fbtns"><button class="bsubmit" id="bg-adj-sub" type="button">Синхронизировать</button></div>
+  </div>
+</div>
 
-    <div class="bg-adj-diff-box compact">
-      <span>Будет добавлена корректировка</span>
-      <span class="bg-adj-diff-val" id="bg-adj-delta-val">0 ₽</span>
+<!-- Modal: Subscriptions List -->
+<div class="moverlay" id="bg-subs-mov" role="dialog" aria-modal="true" aria-labelledby="bg-subs-m-title">
+  <div class="modal">
+    <div class="sheet-handle"></div>
+    <div class="mhdr">
+      <div>
+        <div class="mtitle" id="bg-subs-m-title">Подписки и фикс-платежи</div>
+        <div style="font-size:12px;color:var(--text3);margin-top:2px;" id="bg-subs-sub">0 ₽ / мес</div>
+      </div>
+      <button class="mclose" data-bg-close="bg-subs-mov" type="button" aria-label="Закрыть"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
+    <div class="bg-sub-list" id="bg-subs-list"></div>
+    <div class="fbtns"><button class="bsubmit" id="btn-bg-sub-add" type="button">+ Добавить подписку</button></div>
+  </div>
+</div>
 
+<!-- Modal: Add / Edit Subscription -->
+<div class="moverlay" id="bg-sub-edit-mov" role="dialog" aria-modal="true" aria-labelledby="bg-sub-edit-title">
+  <div class="modal">
+    <div class="sheet-handle"></div>
+    <div class="mhdr">
+      <span class="mtitle" id="bg-sub-edit-title">Новая подписка</span>
+      <button class="mclose" data-bg-close="bg-sub-edit-mov" type="button" aria-label="Закрыть"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="fgrid">
+      <div class="ff"><label for="bg-sub-name">Название</label><input type="text" id="bg-sub-name" placeholder="ChatGPT Plus"/></div>
+      <div class="ff"><label for="bg-sub-day">День месяца (1–31)</label><input type="number" id="bg-sub-day" min="1" max="31" value="1"/></div>
+    </div>
+    <div class="fgrid">
+      <div class="ff"><label for="bg-sub-acc">Счёт списания</label><select id="bg-sub-acc"></select></div>
+      <div class="ff">
+        <label for="bg-sub-amt">Сумма</label>
+        <div class="amt-cur-combo">
+          <input type="text" id="bg-sub-amt" placeholder="20" inputmode="decimal"/>
+          <span class="combo-cur-lbl" id="bg-sub-cur">$</span>
+        </div>
+      </div>
+    </div>
+    <div class="fgrid single-col">
+      <div class="ff"><label for="bg-sub-cat">Категория</label><input type="text" id="bg-sub-cat" placeholder="Подписки"/></div>
+    </div>
     <div class="fbtns">
-      <button class="bsubmit" id="bg-adj-sub" type="button">Применить</button>
-      <button class="bcancel danger is-hidden" id="bg-adj-reset" type="button">Сбросить</button>
+      <button class="bsubmit" id="bg-sub-save" type="button">Сохранить</button>
+      <button class="bcancel danger is-hidden" id="bg-sub-del" type="button">Удалить</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Budget Config (Monthly Limit + Custom Categories) -->
+<div class="moverlay" id="bg-cfg-mov" role="dialog" aria-modal="true" aria-labelledby="bg-cfg-title">
+  <div class="modal">
+    <div class="sheet-handle"></div>
+    <div class="mhdr">
+      <span class="mtitle" id="bg-cfg-title">Параметры учёта</span>
+      <button class="mclose" data-bg-close="bg-cfg-mov" type="button" aria-label="Закрыть"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="stabs" style="margin:0 0 14px;">
+      <button type="button" class="stab on" data-bg-ctab="cats">Категории</button>
+      <button type="button" class="stab" data-bg-ctab="lim">Лимит месяца</button>
+    </div>
+    <div id="bg-cfg-pane-cats">
+      <div class="fstatus-row">
+        <span class="fstatus-lbl">Тип категорий</span>
+        <div class="fstatus-toggle">
+          <button type="button" class="fst-btn active-unpaid" id="bg-cm-exp">Расходы</button>
+          <button type="button" class="fst-btn" id="bg-cm-inc">Доходы</button>
+        </div>
+      </div>
+      <div class="bg-cat-mgr-list" id="bg-cm-list"></div>
+      <div class="fgrid single-col" style="margin-bottom:6px;">
+        <div class="ff">
+          <label for="bg-cm-inp">Новая категория</label>
+          <div style="display:flex;gap:8px;">
+            <input type="text" id="bg-cm-inp" placeholder="Например: Кофе, Собака, Спорт..."/>
+            <button type="button" class="add-order-btn" id="bg-cm-add" style="height:38px;">Добавить</button>
+          </div>
+          <div class="bg-swatch-row" id="bg-cm-swatches"></div>
+        </div>
+      </div>
+    </div>
+    <div id="bg-cfg-pane-lim" class="is-hidden">
+      <div class="fgrid single-col">
+        <div class="ff">
+          <label for="bg-cfg-limit">Комфортный лимит расходов в месяц</label>
+          <div class="amt-cur-combo">
+            <input type="text" id="bg-cfg-limit" placeholder="65000" inputmode="decimal"/>
+            <span class="combo-cur-lbl" id="bg-cfg-lim-cur">₽</span>
+          </div>
+          <div class="ahint">Показывает, сколько безопасно тратить в день до конца месяца и рисует ориентир на графике темпа.</div>
+        </div>
+      </div>
+      <div class="fbtns"><button type="button" class="bsubmit" id="bg-cfg-lim-save">Сохранить лимит</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Add / Edit Savings Goal -->
+<div class="moverlay" id="bg-goal-mov" role="dialog" aria-modal="true" aria-labelledby="bg-goal-title">
+  <div class="modal">
+    <div class="sheet-handle"></div>
+    <div class="mhdr">
+      <span class="mtitle" id="bg-goal-title">Новая цель</span>
+      <button class="mclose" data-bg-close="bg-goal-mov" type="button" aria-label="Закрыть"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="fgrid">
+      <div class="ff"><label for="bg-goal-name">Название</label><input type="text" id="bg-goal-name" placeholder="Подушка безопасности"/></div>
+      <div class="ff"><label for="bg-goal-cur">Валюта</label><select id="bg-goal-cur"><option>₽</option><option>$</option><option>€</option></select></div>
+    </div>
+    <div class="fgrid">
+      <div class="ff"><label for="bg-goal-saved">Уже накоплено</label><input type="text" id="bg-goal-saved" placeholder="0" inputmode="decimal"/></div>
+      <div class="ff"><label for="bg-goal-target">Цель</label><input type="text" id="bg-goal-target" placeholder="100000" inputmode="decimal"/></div>
+    </div>
+    <div class="fgrid single-col">
+      <div class="ff"><label for="bg-goal-note">Заметка</label><input type="text" id="bg-goal-note" placeholder="Срок, вклад, детали..."/></div>
+    </div>
+    <div class="fgrid single-col" style="margin-bottom:8px;">
+      <div class="ff"><label>Цвет</label><div class="bg-swatch-row" id="bg-goal-swatches"></div></div>
+    </div>
+    <div class="fbtns">
+      <button class="bsubmit" id="bg-goal-save" type="button">Сохранить</button>
+      <button class="bcancel danger is-hidden" id="bg-goal-del" type="button">Удалить</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Savings Goal Deposit / Withdraw -->
+<div class="moverlay" id="bg-gop-mov" role="dialog" aria-modal="true" aria-labelledby="bg-gop-title">
+  <div class="modal">
+    <div class="sheet-handle"></div>
+    <div class="mhdr">
+      <span class="mtitle" id="bg-gop-title">Пополнить цель</span>
+      <button class="mclose" data-bg-close="bg-gop-mov" type="button" aria-label="Закрыть"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="fstatus-row">
+      <span class="fstatus-lbl">Действие</span>
+      <div class="fstatus-toggle">
+        <button type="button" class="fst-btn active-paid" id="bg-gop-add">Пополнить</button>
+        <button type="button" class="fst-btn" id="bg-gop-sub">Снять</button>
+      </div>
+    </div>
+    <div class="fgrid">
+      <div class="ff"><label for="bg-gop-acc" id="bg-gop-acc-lbl">Списать со счёта</label><select id="bg-gop-acc"></select></div>
+      <div class="ff">
+        <label for="bg-gop-amt">Сумма</label>
+        <div class="amt-cur-combo">
+          <input type="text" id="bg-gop-amt" placeholder="5000" inputmode="decimal"/>
+          <span class="combo-cur-lbl" id="bg-gop-cur">₽</span>
+        </div>
+      </div>
+    </div>
+    <div class="fgrid single-col">
+      <div class="ff"><label for="bg-gop-date">Дата</label><input type="date" id="bg-gop-date"/></div>
+    </div>
+    <div class="fbtns"><button class="bsubmit" id="bg-gop-save" type="button">Применить</button></div>
+  </div>
+</div>
+
+<!-- Modal: Import CSV / Google Sheets / JSON into Budget -->
+<div class="moverlay" id="bg-imp-mov" role="dialog" aria-modal="true" aria-labelledby="bg-imp-title">
+  <div class="modal">
+    <div class="sheet-handle"></div>
+    <div class="mhdr">
+      <span class="mtitle" id="bg-imp-title">Импорт CSV / Google Таблицы / JSON</span>
+      <button class="mclose" data-bg-close="bg-imp-mov" type="button" aria-label="Закрыть"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="fgrid single-col">
+      <div class="ff"><label for="bg-imp-acc">Счёт для импорта</label><select id="bg-imp-acc"></select></div>
+    </div>
+    <div class="fgrid single-col">
+      <div class="ff">
+        <label for="bg-imp-paste">Строки из Google Таблиц (Дата · Сумма · Категория · Комментарий)</label>
+        <textarea class="drawer-textarea" id="bg-imp-paste" rows="4" placeholder="2026-11-28	-850	Еда	Пятёрочка&#10;2026-11-27	-490	Транспорт	Такси"></textarea>
+      </div>
+    </div>
+    <div class="fbtns">
+      <button class="bsubmit" id="bg-imp-paste-btn" type="button">Импортировать текст</button>
+      <button class="bcancel" id="bg-imp-file-btn" type="button">Файл .csv / .json</button>
+      <input type="file" id="bg-imp-file-inp" accept=".csv,.tsv,.txt,.json" class="is-hidden"/>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Budget Prompt (Category Limit / Bulk Category) -->
+<div class="moverlay" id="bg-pr-mov" role="dialog" aria-modal="true" aria-labelledby="bg-pr-title">
+  <div class="modal">
+    <div class="sheet-handle"></div>
+    <div class="mhdr">
+      <span class="mtitle" id="bg-pr-title">Параметр</span>
+      <button class="mclose" data-bg-close="bg-pr-mov" type="button" aria-label="Закрыть"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="fgrid single-col">
+      <div class="ff"><label for="bg-pr-inp" id="bg-pr-lbl">Значение</label><input type="text" id="bg-pr-inp"/></div>
+    </div>
+    <div class="fbtns">
+      <button class="bsubmit" id="bg-pr-ok" type="button">Применить</button>
+      <button class="bcancel danger is-hidden" id="bg-pr-clear" type="button">Убрать</button>
     </div>
   </div>
 </div>
@@ -4862,6 +5064,7 @@ async function saveToSafariVault(explicitCloudDisconnect = false) {
         xpNotebook: normalizeXpNotebook(xpNotebook),
         budgetEntries: window._budgetEntries || [],
         budgetRecurring: window._budgetRecurring || [],
+        budgetMeta: (typeof window._getBudgetMeta === 'function' ? window._getBudgetMeta() : null),
         channelFolders: (typeof window._getCloudChannelsData === 'function' ? window._getCloudChannelsData().folders : []),
         channels: (typeof window._getCloudChannelsData === 'function' ? window._getCloudChannelsData().channels : []),
         pinterestUrl: (typeof window._getCloudChannelsData === 'function' ? window._getCloudChannelsData().pinterestUrl : ''),
@@ -4927,7 +5130,7 @@ async function restoreFromSafariVaultIfEmpty() {
         lsS('ff_client_profiles', JSON.stringify(clientProfiles));
       }
       if (typeof window._restoreBudgetFromVault === 'function') {
-        window._restoreBudgetFromVault(data.budgetEntries, data.budgetRecurring);
+        window._restoreBudgetFromVault(data.budgetEntries, data.budgetRecurring, data.budgetMeta);
       }
       if (typeof window._restoreChannelsFromVault === 'function') {
         window._restoreChannelsFromVault(data.channelFolders, data.channels, data.pinterestUrl);
@@ -5060,7 +5263,8 @@ function computeDataFingerprint(
   targetRecur = (window._budgetRecurring || []),
   targetClientFees = clientFees,
   targetChData = (typeof window._getCloudChannelsData === 'function' ? window._getCloudChannelsData() : { folders: [], channels: [] }),
-  targetClientProfiles = clientProfiles
+  targetClientProfiles = clientProfiles,
+  targetBudgetMeta = (typeof window._getBudgetMeta === 'function' ? window._getBudgetMeta() : null)
 ) {
   const nb = normalizeXpNotebook(targetNb);
   return JSON.stringify({
@@ -5072,6 +5276,7 @@ function computeDataFingerprint(
     xpNotebook: { hooks: nb.hooks, outros: nb.outros, del: nb.del },
     budgetEntries: targetBudget,
     budgetRecurring: targetRecur,
+    budgetMeta: targetBudgetMeta,
     channelFolders: Array.isArray(targetChData?.folders) ? targetChData.folders : [],
     channels: Array.isArray(targetChData?.channels) ? targetChData.channels : [],
     pinterestUrl: String(targetChData?.pinterestUrl || '')
@@ -5173,6 +5378,7 @@ async function updateStorageMetrics() {
     xpNotebook: normalizeXpNotebook(xpNotebook),
     budgetEntries: window._budgetEntries || [],
     budgetRecurring: window._budgetRecurring || [],
+    budgetMeta: (typeof window._getBudgetMeta === 'function' ? window._getBudgetMeta() : null),
     channelFolders: (typeof window._getCloudChannelsData === 'function' ? window._getCloudChannelsData().folders : []),
     channels: (typeof window._getCloudChannelsData === 'function' ? window._getCloudChannelsData().channels : []),
     pinterestUrl: (typeof window._getCloudChannelsData === 'function' ? window._getCloudChannelsData().pinterestUrl : ''),
@@ -5246,6 +5452,7 @@ async function pushToFirebaseNow(showSuccessToast = false, useKeepalive = false)
     xpNotebook: normalizeXpNotebook(xpNotebook),
     budgetEntries: window._budgetEntries || [],
     budgetRecurring: window._budgetRecurring || [],
+    budgetMeta: (typeof window._getBudgetMeta === 'function' ? window._getBudgetMeta() : null),
     channelFolders: (typeof window._getCloudChannelsData === 'function' ? window._getCloudChannelsData().folders : []),
     channels: (typeof window._getCloudChannelsData === 'function' ? window._getCloudChannelsData().channels : []),
     pinterestUrl: (typeof window._getCloudChannelsData === 'function' ? window._getCloudChannelsData().pinterestUrl : ''),
@@ -5389,7 +5596,7 @@ async function safeSyncWithFirebase(manual = false) {
         lsS('ff_client_profiles', JSON.stringify(clientProfiles));
       }
       if (typeof window._mergeCloudBudget === 'function' && data) {
-        window._mergeCloudBudget(data.budgetEntries, data.budgetRecurring, [...cloudDelSet], true);
+        window._mergeCloudBudget(data.budgetEntries, data.budgetRecurring, [...cloudDelSet], true, data.budgetMeta);
       }
       if (typeof window._mergeCloudChannels === 'function' && data) {
         window._mergeCloudChannels(data.channelFolders, data.channels, [...cloudDelSet], true, data.pinterestUrl);
@@ -5405,7 +5612,7 @@ async function safeSyncWithFirebase(manual = false) {
     if (data && (Array.isArray(data.entries) || Array.isArray(data.budgetEntries) || Array.isArray(data.channels) || data.version === 2)) {
       const prevChData = typeof window._getCloudChannelsData === 'function' ? window._getCloudChannelsData() : { folders: [], channels: [] };
       if (typeof window._mergeCloudBudget === 'function') {
-        window._mergeCloudBudget(data.budgetEntries, data.budgetRecurring, [...cloudDelSet], false);
+        window._mergeCloudBudget(data.budgetEntries, data.budgetRecurring, [...cloudDelSet], false, data.budgetMeta);
       }
       if (typeof window._mergeCloudChannels === 'function' && (Array.isArray(data.channelFolders) || Array.isArray(data.channels) || typeof data.pinterestUrl === 'string')) {
         window._mergeCloudChannels(data.channelFolders, data.channels, [...cloudDelSet], false, data.pinterestUrl);
@@ -5531,7 +5738,7 @@ async function forcePullFromFirebase() {
     }
 
     if (typeof window._importBudgetData === 'function' && (Array.isArray(data.budgetEntries) || Array.isArray(data.budgetRecurring))) {
-      window._importBudgetData(data.budgetEntries || [], data.budgetRecurring || [], true, true);
+      window._importBudgetData(data.budgetEntries || [], data.budgetRecurring || [], true, true, data.budgetMeta);
     }
     if (typeof window._importChannelsData === 'function' && (Array.isArray(data.channelFolders) || Array.isArray(data.channels) || typeof data.pinterestUrl === 'string')) {
       window._importChannelsData(data.channelFolders || [], data.channels || [], true, true, data.pinterestUrl);
@@ -8704,6 +8911,7 @@ function exportData() {
     xpNotebook: normalizeXpNotebook(xpNotebook),
     budgetEntries: window._budgetEntries || [],
     budgetRecurring: window._budgetRecurring || [],
+    budgetMeta: (typeof window._getBudgetMeta === 'function' ? window._getBudgetMeta() : null),
     channelFolders: (typeof window._getCloudChannelsData === 'function' ? window._getCloudChannelsData().folders : []),
     channels: (typeof window._getCloudChannelsData === 'function' ? window._getCloudChannelsData().channels : []),
     pinterestUrl: (typeof window._getCloudChannelsData === 'function' ? window._getCloudChannelsData().pinterestUrl : ''),
@@ -8747,7 +8955,7 @@ function applyImportedPayload(raw, replaceMode = true) {
     if (typeof window._onXpNotebookUpdated === 'function') window._onXpNotebookUpdated();
   }
   if (!Array.isArray(raw) && typeof window._importBudgetData === 'function') {
-    window._importBudgetData(raw.budgetEntries, raw.budgetRecurring, replaceMode, true);
+    window._importBudgetData(raw.budgetEntries, raw.budgetRecurring, replaceMode, true, raw.budgetMeta);
   }
   if (!Array.isArray(raw) && typeof window._importChannelsData === 'function' && (Array.isArray(raw.channelFolders) || Array.isArray(raw.channels) || typeof raw.pinterestUrl === 'string')) {
     window._importChannelsData(raw.channelFolders, raw.channels, replaceMode, true, raw.pinterestUrl);
@@ -9180,7 +9388,7 @@ function bindEvents() {
     if (e.key === 'Escape') {
       if (document.getElementById('sov').classList.contains('on')) { closeSettings(); return; }
       if (document.body.classList.contains('xp-mode') || document.body.classList.contains('channels-mode') || document.body.classList.contains('preview-mode')) return;
-      if (document.getElementById('bg-mov')?.classList.contains('on') || document.getElementById('bg-adj-mov')?.classList.contains('on')) return;
+      if (typeof window._hasOpenBudgetModal === 'function' && window._hasOpenBudgetModal()) return;
       if (typeof window._cancelLasso === 'function') window._cancelLasso();
       if (document.getElementById('fee-bulk-mov')?.classList.contains('on')) { closeBulkFeeModal(); return; }
       if (document.getElementById('cl-mov')?.classList.contains('on')) { closeClientDrawer(); return; }
@@ -9222,8 +9430,7 @@ function bindEvents() {
     const inInput = activeTag === 'INPUT' || activeTag === 'SELECT' || activeTag === 'TEXTAREA';
     const modalOpen =
       document.getElementById('mov').classList.contains('on') ||
-      document.getElementById('bg-mov')?.classList.contains('on') ||
-      document.getElementById('bg-adj-mov')?.classList.contains('on') ||
+      (typeof window._hasOpenBudgetModal === 'function' && window._hasOpenBudgetModal()) ||
       document.getElementById('sov').classList.contains('on') ||
       document.getElementById('fee-bulk-mov')?.classList.contains('on') ||
       document.getElementById('cl-mov')?.classList.contains('on') ||
@@ -13774,494 +13981,262 @@ const TwitterPlanner = (() => {
 </script>
 <script id="budget-script">
 /* ══════════════════════════════════════════════════════════════════
-   BUDGET & EXPENSE TRACKER MODULE (FULL-WIDTH KPI + TABLE + CATEGORIES)
+   BUDGET & EXPENSE TRACKER MODULE (ACCOUNTS + LEDGER + SAVINGS + ANALYTICS)
 ══════════════════════════════════════════════════════════════════ */
 (() => {
-  const CAT_PALETTE = ['#ff2d55','#ff9500','#34c759','#007aff','#af52de','#5ac8fa','#ffcc00','#ff3b30','#30b0c7','#5856d6'];
-  const DEFAULT_EXP_CATS = ['Еда', 'Рестораны и доставка', 'Подписки', 'Дом', 'Транспорт', 'Покупки'];
-  const DEFAULT_INC_CATS = ['Семья', 'Подарок', 'Кэшбэк', 'Подработка'];
+  const LS_ENTRIES = 'ff_budget_v1';
+  const LS_RECUR = 'ff_budget_recur';
+  const LS_META = 'ff_budget_meta_v2';
+  const PALETTE = ['#0a84ff','#ff9f0a','#30d158','#ff375f','#af52de','#5ac8fa','#ffd60a','#ff453a','#30b0c7','#5e5ce6'];
+  const MONTHS_SHORT = ['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
 
-  function normalizeBudgetList(list) {
+  const DEFAULT_CATEGORIES = [
+    { name: 'Еда', type: 'expense', color: '#0a84ff' },
+    { name: 'Доставка', type: 'expense', color: '#ff9f0a' },
+    { name: 'Подписки', type: 'expense', color: '#af52de' },
+    { name: 'Дом', type: 'expense', color: '#30b0c7' },
+    { name: 'Транспорт', type: 'expense', color: '#5ac8fa' },
+    { name: 'Покупки', type: 'expense', color: '#ff375f' },
+    { name: 'Накопления', type: 'expense', color: '#30d158' },
+    { name: 'Заказы', type: 'income', color: '#30d158' },
+    { name: 'Кэшбэк', type: 'income', color: '#ffd60a' },
+    { name: 'Подарок', type: 'income', color: '#ff375f' },
+    { name: 'Прочее', type: 'income', color: '#5e5ce6' }
+  ];
+
+  function defaultAccounts() {
+    const cur = CURS.includes(baseCur) ? baseCur : '₽';
+    const arr = [
+      { id: 'acc_card', name: `Карта ${cur}`, currency: cur, openingBalance: 0, color: '#0a84ff' }
+    ];
+    if (cur !== '$') arr.push({ id: 'acc_usd', name: 'Крипта $', currency: '$', openingBalance: 0, color: '#30d158' });
+    arr.push({ id: 'acc_cash', name: 'Наличные', currency: cur, openingBalance: 0, color: '#ff9f0a' });
+    return arr;
+  }
+
+  function defaultMeta() {
+    return {
+      accounts: defaultAccounts(),
+      goals: [],
+      categories: DEFAULT_CATEGORIES.map(c => ({ ...c })),
+      monthlyLimit: 0,
+      catLimits: {},
+      updatedAt: 0
+    };
+  }
+
+  function normalizeMeta(raw) {
+    const def = defaultMeta();
+    if (!raw || typeof raw !== 'object') return def;
+    const accounts = Array.isArray(raw.accounts) && raw.accounts.length
+      ? raw.accounts.filter(a => a && typeof a === 'object' && a.name).map((a, i) => ({
+          id: String(a.id || gid()),
+          name: String(a.name).trim(),
+          currency: CURS.includes(a.currency) ? a.currency : baseCur,
+          openingBalance: isFinite(Number(a.openingBalance)) ? Math.round(Number(a.openingBalance) * 100) / 100 : 0,
+          color: String(a.color || PALETTE[i % PALETTE.length])
+        }))
+      : def.accounts;
+
+    const goals = Array.isArray(raw.goals)
+      ? raw.goals.filter(g => g && typeof g === 'object' && g.name && Number(g.target) > 0).map((g, i) => ({
+          id: String(g.id || gid()),
+          name: String(g.name).trim(),
+          saved: Math.max(0, Math.round((Number(g.saved) || 0) * 100) / 100),
+          target: Math.round(Number(g.target) * 100) / 100,
+          currency: CURS.includes(g.currency) ? g.currency : baseCur,
+          color: String(g.color || PALETTE[i % PALETTE.length]),
+          note: String(g.note || '').trim()
+        }))
+      : [];
+
+    const categories = Array.isArray(raw.categories) && raw.categories.length
+      ? raw.categories.filter(c => c && typeof c === 'object' && c.name).map((c, i) => ({
+          name: String(c.name).trim(),
+          type: c.type === 'income' ? 'income' : 'expense',
+          color: String(c.color || PALETTE[i % PALETTE.length])
+        }))
+      : def.categories;
+
+    const catLimits = {};
+    if (raw.catLimits && typeof raw.catLimits === 'object') {
+      Object.entries(raw.catLimits).forEach(([k, v]) => {
+        const n = Number(v);
+        if (k && isFinite(n) && n > 0) catLimits[String(k).trim()] = Math.round(n * 100) / 100;
+      });
+    }
+
+    const lim = Number(raw.monthlyLimit);
+    return {
+      accounts,
+      goals,
+      categories,
+      monthlyLimit: (isFinite(lim) && lim > 0) ? Math.round(lim * 100) / 100 : 0,
+      catLimits,
+      updatedAt: Number(raw.updatedAt) || 0
+    };
+  }
+
+  function findDefaultAccountForCurrency(accountsList, cur) {
+    const match = accountsList.find(a => a.currency === cur);
+    return match ? match.id : (accountsList[0]?.id || 'acc_card');
+  }
+
+  function normalizeBudgetList(list, accountsList) {
     if (!Array.isArray(list)) return [];
+    const accs = Array.isArray(accountsList) && accountsList.length ? accountsList : defaultAccounts();
     return list.filter(x => x && typeof x === 'object' && Number(x.amount) > 0).map(x => {
+      const tp = x.type === 'income' ? 'income' : (x.type === 'transfer' ? 'transfer' : 'expense');
+      const cur = CURS.includes(x.currency) ? x.currency : baseCur;
+      const validAccId = x.accountId && accs.some(a => a.id === x.accountId)
+        ? x.accountId
+        : findDefaultAccountForCurrency(accs, cur);
       const out = {
         id: String(x.id || gid()),
-        type: x.type === 'income' ? 'income' : 'expense',
-        category: String(x.category || 'Прочее').trim(),
+        type: tp,
+        accountId: validAccId,
+        category: String(x.category || (tp === 'transfer' ? 'Перевод' : 'Прочее')).trim(),
         amount: Math.round(Number(x.amount) * 100) / 100,
-        currency: CURS.includes(x.currency) ? x.currency : baseCur,
+        currency: cur,
         note: String(x.note || '').trim(),
         date: String(x.date || today()),
         updatedAt: Number(x.updatedAt) || 0
       };
+      if (tp === 'transfer') {
+        const toCur = CURS.includes(x.toCurrency) ? x.toCurrency : cur;
+        out.toAccountId = x.toAccountId && accs.some(a => a.id === x.toAccountId)
+          ? x.toAccountId
+          : (accs.find(a => a.id !== validAccId)?.id || validAccId);
+        out.toAmount = isFinite(Number(x.toAmount)) && Number(x.toAmount) > 0
+          ? Math.round(Number(x.toAmount) * 100) / 100
+          : out.amount;
+        out.toCurrency = toCur;
+      }
       if (x.isAdjustment || out.category === 'Корректировка') {
         out.isAdjustment = true;
         out.category = 'Корректировка';
       }
+      if (x.isGoalOp) out.isGoalOp = true;
       return out;
     });
   }
 
-  function makeStableTplId(x) {
-    const sig = `${x.type === 'income' ? 'i' : 'e'}_${String(x.category || '').trim()}_${Number(x.amount) || 0}_${String(x.note || '').trim()}`;
-    let h = 0;
-    for (let i = 0; i < sig.length; i++) h = (h * 31 + sig.charCodeAt(i)) >>> 0;
-    return 'tpl_' + h.toString(36);
+  function normalizeSubsList(list, accountsList) {
+    if (!Array.isArray(list)) return [];
+    const accs = Array.isArray(accountsList) && accountsList.length ? accountsList : defaultAccounts();
+    return list.filter(x => x && typeof x === 'object' && Number(x.amount) > 0).map(x => {
+      const cur = CURS.includes(x.currency) ? x.currency : baseCur;
+      const accId = x.accountId && accs.some(a => a.id === x.accountId)
+        ? x.accountId
+        : findDefaultAccountForCurrency(accs, cur);
+      const name = String(x.name || x.note || x.category || 'Подписка').trim();
+      const day = Math.max(1, Math.min(31, parseInt(x.dayOfMonth, 10) || 1));
+      return {
+        id: String(x.id || gid()),
+        name,
+        dayOfMonth: day,
+        amount: Math.round(Number(x.amount) * 100) / 100,
+        currency: cur,
+        accountId: accId,
+        category: String(x.category || 'Подписки').trim(),
+        updatedAt: Number(x.updatedAt) || 0
+      };
+    });
   }
 
-  function normalizeRecurringList(list) {
-    if (!Array.isArray(list)) return [];
-    return list.filter(x => x && typeof x === 'object' && x.category && Number(x.amount) > 0).map(x => ({
-      id: String(x.id || makeStableTplId(x)),
-      type: x.type === 'income' ? 'income' : 'expense',
-      category: String(x.category).trim(),
-      amount: Math.round(Number(x.amount) * 100) / 100,
-      currency: CURS.includes(x.currency) ? x.currency : baseCur,
-      note: String(x.note || '').trim(),
-      updatedAt: Number(x.updatedAt) || 0
-    }));
-  }
+  let bgMeta = defaultMeta();
+  try { bgMeta = normalizeMeta(JSON.parse(lsG(LS_META) || 'null')); } catch (e) {}
 
   let budgetEntries = [];
-  try {
-    budgetEntries = normalizeBudgetList(JSON.parse(lsG('ff_budget_v1') || '[]'));
-  } catch (e) {}
+  try { budgetEntries = normalizeBudgetList(JSON.parse(lsG(LS_ENTRIES) || '[]'), bgMeta.accounts); } catch (e) {}
 
   let budgetRecurring = [];
-  try {
-    budgetRecurring = normalizeRecurringList(JSON.parse(lsG('ff_budget_recur') || '[]'));
-  } catch (e) {}
+  try { budgetRecurring = normalizeSubsList(JSON.parse(lsG(LS_RECUR) || '[]'), bgMeta.accounts); } catch (e) {}
 
   window._budgetEntries = budgetEntries;
   window._budgetRecurring = budgetRecurring;
+  window._getBudgetMeta = () => bgMeta;
 
-  let bgEditId = null;
-  let bgFormType = 'expense';
-  let bgTypeFilter = 'all'; // 'all' | 'expense' | 'income' | 'orders'
+  // UI state
+  let bgSubView = 'ops'; // 'ops' | 'sav' | 'an'
+  let bgChartMode = 'pace'; // 'pace' | 'months'
+  let bgTypeFilter = 'all'; // 'all' | 'expense' | 'income' | 'transfer'
+  let bgAccFilter = '';
   let bgCatFilter = '';
-  let bgSearchQuery = '';
-  let bgHoveredCat = null;
-  let bgSubView = 'list'; // 'list' | 'cats'
+  let bgSearchQ = '';
+  let bgSelIds = new Set();
 
-  function getCategoryColor(cat) {
-    if (!cat) return '#8e8e93';
-    if (cat === 'Заказы') return 'var(--blue)';
-    if (cat === 'Корректировка') return 'var(--warning)';
-    const allCats = [...new Set([...DEFAULT_EXP_CATS, ...DEFAULT_INC_CATS, ...budgetEntries.map(x => x.category)])].sort((a, b) => a.localeCompare(b, 'ru'));
-    const idx = allCats.indexOf(cat);
-    if (idx !== -1) return CAT_PALETTE[idx % CAT_PALETTE.length];
-    let h = 0;
-    for (let i = 0; i < cat.length; i++) h = (h * 31 + cat.charCodeAt(i)) >>> 0;
-    return CAT_PALETTE[h % CAT_PALETTE.length];
+  let bgEditId = null, bgFormType = 'expense';
+  let editAccId = null, recAccId = null, editSubId = null;
+  let cfgTab = 'cats', cmType = 'expense', cmColor = PALETTE[0];
+  let editGoalId = null, goalColor = PALETTE[2], gopGoalId = null, gopMode = 'add';
+  let prOkCb = null, prClearCb = null;
+
+  const BG_MODAL_IDS = ['bg-mov', 'bg-acc-mov', 'bg-adj-mov', 'bg-subs-mov', 'bg-sub-edit-mov', 'bg-cfg-mov', 'bg-goal-mov', 'bg-gop-mov', 'bg-imp-mov', 'bg-pr-mov'];
+  window._hasOpenBudgetModal = () => BG_MODAL_IDS.some(id => document.getElementById(id)?.classList.contains('on'));
+
+  function openBgModal(id) { document.getElementById(id)?.classList.add('on'); }
+  function closeBgModal(id) { document.getElementById(id)?.classList.remove('on'); }
+  function escHtml(s) { return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+  function getAcc(id) { return bgMeta.accounts.find(a => a.id === id) || bgMeta.accounts[0]; }
+  function getPrimaryCardAccount() {
+    return bgMeta.accounts.find(a => a.id === 'acc_card' && a.currency === baseCur)
+      || bgMeta.accounts.find(a => a.currency === baseCur)
+      || bgMeta.accounts[0];
+  }
+
+  function toBaseSafe(amount, cur) {
+    if (cur === baseCur) return Math.round((Number(amount) || 0) * 100) / 100;
+    const conv = toB(amount, cur);
+    return conv !== null ? conv : Math.round((Number(amount) || 0) * 100) / 100;
+  }
+
+  function convertBetweenCurs(amount, fromCur, toCur) {
+    if (fromCur === toCur) return Math.round((Number(amount) || 0) * 100) / 100;
+    const inBase = toBaseSafe(amount, fromCur);
+    if (toCur === baseCur) return inBase;
+    const r = rates[rateKey(toCur, baseCur)];
+    return (r && r > 0) ? Math.round((inBase / r) * 100) / 100 : inBase;
+  }
+
+  function fmtShortAxis(v) {
+    const a = Math.abs(v);
+    if (a >= 1e6) return (v / 1e6).toFixed(1).replace('.0', '') + 'M';
+    if (a >= 1e3) return (v / 1e3).toFixed(a >= 10000 ? 0 : 1).replace('.0', '') + 'k';
+    return String(Math.round(v));
+  }
+
+  function catColor(name) {
+    if (!name) return '#8e8e93';
+    if (name === 'Перевод') return 'var(--blue)';
+    if (name === 'Заказы') return 'var(--success)';
+    const found = bgMeta.categories.find(c => c.name.toLowerCase() === name.toLowerCase());
+    if (found && found.color) return found.color;
+    let h = 0; for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
+    return PALETTE[h % PALETTE.length];
   }
 
   function saveBudgetState(silent = false) {
+    bgMeta.updatedAt = Date.now();
     window._budgetEntries = budgetEntries;
     window._budgetRecurring = budgetRecurring;
-    lsS('ff_budget_v1', JSON.stringify(budgetEntries));
-    lsS('ff_budget_recur', JSON.stringify(budgetRecurring));
+    lsS(LS_ENTRIES, JSON.stringify(budgetEntries));
+    lsS(LS_RECUR, JSON.stringify(budgetRecurring));
+    lsS(LS_META, JSON.stringify(bgMeta));
     if (!silent) {
       saveToSafariVault();
       scheduleSmartFirebaseSync();
     }
   }
 
-  window._restoreBudgetFromVault = (vEntries, vRecur) => {
-    if (budgetEntries.length === 0 && Array.isArray(vEntries) && vEntries.length > 0) {
-      budgetEntries = normalizeBudgetList(vEntries);
-      window._budgetEntries = budgetEntries;
-      lsS('ff_budget_v1', JSON.stringify(budgetEntries));
-    }
-    if (budgetRecurring.length === 0 && Array.isArray(vRecur) && vRecur.length > 0) {
-      budgetRecurring = normalizeRecurringList(vRecur);
-      window._budgetRecurring = budgetRecurring;
-      lsS('ff_budget_recur', JSON.stringify(budgetRecurring));
-    }
-    renderBudgetView();
-  };
-
-  window._mergeCloudBudget = (cEntries, cRecur, delIdsArr, preferLocal = false) => {
-    const delSet = new Set(Array.isArray(delIdsArr) ? delIdsArr.map(String) : []);
-    if (Array.isArray(cEntries)) {
-      budgetEntries = mergeRecordsByUpdatedAt(
-        budgetEntries,
-        normalizeBudgetList(cEntries),
-        delSet,
-        preferLocal
-      ).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-      window._budgetEntries = budgetEntries;
-      lsS('ff_budget_v1', JSON.stringify(budgetEntries));
-    }
-    if (Array.isArray(cRecur)) {
-      budgetRecurring = mergeRecordsByUpdatedAt(
-        budgetRecurring,
-        normalizeRecurringList(cRecur),
-        delSet,
-        preferLocal
-      );
-      window._budgetRecurring = budgetRecurring;
-      lsS('ff_budget_recur', JSON.stringify(budgetRecurring));
-    }
-    renderBudgetView();
-  };
-
-  window._importBudgetData = (impEntries, impRecur, replaceMode, silent = false) => {
-    let addedCount = 0;
-    let totalCount = 0;
-    const now = Date.now();
-
-    if (Array.isArray(impEntries)) {
-      const norm = normalizeBudgetList(impEntries).map(x => ({ ...x, updatedAt: x.updatedAt || now }));
-      totalCount = norm.length;
-      norm.forEach(x => deletedIds.delete(String(x.id)));
-      lsS('ff_deleted_ids', JSON.stringify([...deletedIds]));
-      if (replaceMode) {
-        budgetEntries = norm;
-        addedCount = norm.length;
-      } else {
-        const exIds = new Set(budgetEntries.map(x => x.id));
-        const exSigs = new Set(budgetEntries.map(x => `${x.date}|${x.type}|${x.category}|${x.amount}|${x.note}`));
-        const fresh = norm.filter(x => {
-          const sig = `${x.date}|${x.type}|${x.category}|${x.amount}|${x.note}`;
-          if (exIds.has(x.id) || exSigs.has(sig)) return false;
-          exIds.add(x.id); exSigs.add(sig); return true;
-        });
-        addedCount = fresh.length;
-        budgetEntries = [...fresh, ...budgetEntries];
-      }
-      budgetEntries.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-    }
-
-    if (Array.isArray(impRecur)) {
-      const normR = normalizeRecurringList(impRecur).map(x => ({ ...x, updatedAt: x.updatedAt || now }));
-      if (replaceMode) {
-        budgetRecurring = normR;
-      } else if (normR.length > 0) {
-        const exR = new Set(budgetRecurring.map(x => x.id));
-        budgetRecurring = [...budgetRecurring, ...normR.filter(x => !exR.has(x.id))];
-      }
-    }
-
-    saveBudgetState(silent);
-    renderBudgetView();
-    return { added: addedCount, total: totalCount };
-  };
-
-  function switchBudgetSubView(sub) {
-    bgSubView = sub === 'cats' ? 'cats' : 'list';
-    document.getElementById('bg-pane-list')?.classList.toggle('is-hidden', bgSubView !== 'list');
-    document.getElementById('bg-pane-cats')?.classList.toggle('is-hidden', bgSubView !== 'cats');
-    const bList = document.getElementById('bg-sub-list');
-    const bCats = document.getElementById('bg-sub-cats');
-    if (bList) { bList.classList.toggle('on', bgSubView === 'list'); bList.setAttribute('aria-selected', String(bgSubView === 'list')); }
-    if (bCats) { bCats.classList.toggle('on', bgSubView === 'cats'); bCats.setAttribute('aria-selected', String(bgSubView === 'cats')); }
-  }
-
-  function getPeriodTitle() {
-    const eff = effectiveYm();
-    if (eff === 'all') return 'За всё время';
-    const [y, m] = eff.split('-').map(Number);
-    return `${MONTHS_NOM_RU[(m || 1) - 1]} ${y || new Date().getFullYear()}`;
-  }
-
-  function summarizeBudgetGroup(items) {
-    const byCur = sBC(items);
-    const curKeys = Object.keys(byCur);
-    const baseTot = totB(items);
-    let mainStr = fmtB(0);
-    if (baseTot !== null) mainStr = fmtB(baseTot);
-    else if (curKeys.length === 1) mainStr = fmtCur(byCur[curKeys[0]], curKeys[0]);
-    else if (curKeys.length > 1) mainStr = fmtMap(byCur);
-    return { byCur, curKeys, baseTot, mainStr };
-  }
-
-  function pluralOpsRu(n) {
-    const mod10 = n % 10, mod100 = n % 100;
-    if (mod10 === 1 && mod100 !== 11) return `${n} оп.`;
-    return `${n} оп.`;
-  }
-
-  function renderDonutAndCategories(expByCat, totalExpInfo, periodOrdersIncome, manualIncomeList) {
-    const svg = document.getElementById('bg-donut-svg');
-    const legend = document.getElementById('bg-legend');
-    const dcLbl = document.getElementById('bg-dc-lbl');
-    const dcVal = document.getElementById('bg-dc-val');
-    const dcPct = document.getElementById('bg-dc-pct');
-    const clearBtn = document.getElementById('bg-clear-cat');
-    const anTitle = document.getElementById('bg-cat-an-title');
-    const anSub = document.getElementById('bg-cat-an-sub');
-
-    if (clearBtn) clearBtn.classList.toggle('is-hidden', !bgCatFilter);
-
-    const sortedCats = [...expByCat.entries()].sort((a, b) => b[1].arcWeight - a[1].arcWeight);
-    const totalWeight = sortedCats.reduce((s, [, info]) => s + info.arcWeight, 0);
-    const totalExpOps = sortedCats.reduce((s, [, info]) => s + info.count, 0);
-
-    if (anTitle) anTitle.textContent = `Расходы по категориям · ${totalExpInfo.mainStr}`;
-    if (anSub) anSub.textContent = sortedCats.length ? `${sortedCats.length} кат. · ${pluralOpsRu(totalExpOps)}` : 'За выбранный период';
-
-    if (svg && legend) {
-      svg.innerHTML = '';
-      legend.innerHTML = '';
-
-      const setCenterDefault = () => {
-        if (bgHoveredCat && expByCat.has(bgHoveredCat)) {
-          const item = expByCat.get(bgHoveredCat);
-          const pct = totalWeight > 0 ? Math.round((item.arcWeight / totalWeight) * 100) : 0;
-          if (dcLbl) dcLbl.textContent = bgHoveredCat;
-          if (dcVal) dcVal.textContent = item.sumInfo.mainStr;
-          if (dcPct) dcPct.textContent = `${pct}%`;
-        } else if (bgCatFilter && expByCat.has(bgCatFilter)) {
-          const item = expByCat.get(bgCatFilter);
-          const pct = totalWeight > 0 ? Math.round((item.arcWeight / totalWeight) * 100) : 0;
-          if (dcLbl) dcLbl.textContent = bgCatFilter;
-          if (dcVal) dcVal.textContent = item.sumInfo.mainStr;
-          if (dcPct) dcPct.textContent = `${pct}%`;
-        } else {
-          if (dcLbl) dcLbl.textContent = 'Расходы';
-          if (dcVal) dcVal.textContent = totalExpInfo.mainStr;
-          if (dcPct) dcPct.textContent = '';
-        }
-      };
-
-      const R = 44, CIRC = 2 * Math.PI * R, svgNS = 'http://www.w3.org/2000/svg';
-      const track = document.createElementNS(svgNS, 'circle');
-      track.setAttribute('cx', '60'); track.setAttribute('cy', '60'); track.setAttribute('r', String(R));
-      track.setAttribute('fill', 'none'); track.setAttribute('stroke', 'var(--surface2)'); track.setAttribute('stroke-width', '14');
-      svg.appendChild(track);
-
-      if (!sortedCats.length || totalWeight <= 0) {
-        setCenterDefault();
-        legend.appendChild(el('div', { className: 'bg-empty-note' }, ['За выбранный период расходов пока нет']));
-      } else {
-        let offsetAcc = 0;
-        const gapLen = sortedCats.length > 1 ? 2.5 : 0;
-
-        sortedCats.forEach(([catName, info], idx) => {
-          const ratio = info.arcWeight / totalWeight;
-          const pct = Math.max(1, Math.round(ratio * 100));
-          const segLen = Math.max(2, ratio * CIRC - gapLen);
-          const col = getCategoryColor(catName);
-
-          const seg = document.createElementNS(svgNS, 'circle');
-          seg.setAttribute('cx', '60'); seg.setAttribute('cy', '60'); seg.setAttribute('r', String(R));
-          seg.setAttribute('class', 'bg-donut-seg' + (bgCatFilter === catName ? ' active' : ''));
-          seg.setAttribute('stroke', col);
-          seg.setAttribute('stroke-dasharray', `${segLen} ${CIRC}`);
-          seg.setAttribute('stroke-dashoffset', String(-offsetAcc));
-          if (bgCatFilter && bgCatFilter !== catName) seg.style.opacity = '0.35';
-
-          seg.addEventListener('mouseenter', () => { bgHoveredCat = catName; setCenterDefault(); });
-          seg.addEventListener('mouseleave', () => { bgHoveredCat = null; setCenterDefault(); });
-          seg.addEventListener('click', () => {
-            bgCatFilter = (bgCatFilter === catName) ? '' : catName;
-            bgTypeFilter = bgCatFilter ? 'expense' : 'all';
-            renderBudgetView();
-            switchBudgetSubView('list');
-          });
-
-          svg.appendChild(seg);
-          offsetAcc += ratio * CIRC;
-
-          const row = el('div', { className: 'sc-cl-row' + (bgCatFilter === catName ? ' on' : '') }, [
-            el('div', { className: 'sc-cl-top' }, [
-              el('div', { className: 'sc-cl-left' }, [
-                el('span', { className: 'eclient-dot', style: `background:${col}` }),
-                el('span', { className: 'sc-cl-name' }, [catName]),
-                idx === 0 ? el('span', { className: 'bg-top-tag' }, ['Топ']) : null,
-                el('span', { className: 'sc-cl-cnt' }, [pluralOpsRu(info.count)])
-              ]),
-              el('div', { className: 'sc-cl-right' }, [
-                el('span', { className: 'sc-cl-pct' }, [`${pct}%`]),
-                el('span', { className: 'sc-cl-amt' }, [info.sumInfo.mainStr])
-              ])
-            ]),
-            el('div', { className: 'sc-cl-track' }, [
-              el('div', { className: 'sc-cl-fill', style: `width:${pct}%;background:${col};` })
-            ])
-          ]);
-          row.addEventListener('mouseenter', () => { bgHoveredCat = catName; setCenterDefault(); });
-          row.addEventListener('mouseleave', () => { bgHoveredCat = null; setCenterDefault(); });
-          row.addEventListener('click', () => {
-            bgCatFilter = (bgCatFilter === catName) ? '' : catName;
-            bgTypeFilter = bgCatFilter ? 'expense' : 'all';
-            renderBudgetView();
-            switchBudgetSubView('list');
-          });
-          legend.appendChild(row);
-        });
-        setCenterDefault();
-      }
-    }
-
-    // Income structure breakdown card
-    const incBox = document.getElementById('bg-inc-breakdown');
-    const incTitle = document.getElementById('bg-inc-an-title');
-    const incSub = document.getElementById('bg-inc-an-sub');
-    if (incBox) {
-      incBox.innerHTML = '';
-      const incByCat = new Map();
-      if (periodOrdersIncome.length > 0) {
-        const ordSumInfo = summarizeBudgetGroup(periodOrdersIncome);
-        const w = ordSumInfo.baseTot !== null ? ordSumInfo.baseTot : periodOrdersIncome.reduce((s, e) => s + (toB(e.amount, e.currency) ?? e.amount), 0);
-        incByCat.set('Заказы', { sumInfo: ordSumInfo, weight: w, count: periodOrdersIncome.length, isOrders: true });
-      }
-      const manGroups = new Map();
-      manualIncomeList.forEach(x => {
-        const c = x.category || 'Прочее';
-        if (!manGroups.has(c)) manGroups.set(c, []);
-        manGroups.get(c).push(x);
-      });
-      manGroups.forEach((items, cName) => {
-        const sInfo = summarizeBudgetGroup(items);
-        const w = sInfo.baseTot !== null ? sInfo.baseTot : items.reduce((s, x) => s + (toB(x.amount, x.currency) ?? x.amount), 0);
-        incByCat.set(cName, { sumInfo: sInfo, weight: w, count: items.length, isOrders: false });
-      });
-
-      const sortedInc = [...incByCat.entries()].sort((a, b) => b[1].weight - a[1].weight);
-      const totalIncW = sortedInc.reduce((s, [, info]) => s + info.weight, 0);
-      const totalIncSumInfo = summarizeBudgetGroup([...periodOrdersIncome, ...manualIncomeList]);
-      const totalIncOps = periodOrdersIncome.length + manualIncomeList.length;
-
-      if (incTitle) incTitle.textContent = `Структура доходов · ${totalIncSumInfo.mainStr}`;
-      if (incSub) incSub.textContent = totalIncOps > 0 ? `${sortedInc.length} источн. · ${pluralOpsRu(totalIncOps)}` : 'За выбранный период';
-
-      if (!sortedInc.length || totalIncW <= 0) {
-        incBox.appendChild(el('div', { className: 'bg-empty-note' }, ['За выбранный период доходов пока нет']));
-      } else {
-        sortedInc.forEach(([name, info]) => {
-          const pct = Math.max(1, Math.round((info.weight / totalIncW) * 100));
-          const col = info.isOrders ? 'var(--blue)' : getCategoryColor(name);
-          const row = el('div', { className: 'sc-cl-row' }, [
-            el('div', { className: 'sc-cl-top' }, [
-              el('div', { className: 'sc-cl-left' }, [
-                el('span', { className: 'eclient-dot', style: `background:${col}` }),
-                el('span', { className: 'sc-cl-name' }, [name]),
-                el('span', { className: 'sc-cl-cnt' }, [pluralOpsRu(info.count)])
-              ]),
-              el('div', { className: 'sc-cl-right' }, [
-                el('span', { className: 'sc-cl-pct' }, [`${pct}%`]),
-                el('span', { className: 'sc-cl-amt bg-amt-inc' }, [`+${info.sumInfo.mainStr}`])
-              ])
-            ]),
-            el('div', { className: 'sc-cl-track' }, [
-              el('div', { className: 'sc-cl-fill', style: `width:${pct}%;background:${col};` })
-            ])
-          ]);
-          row.addEventListener('click', () => {
-            if (info.isOrders) { bgCatFilter = ''; bgTypeFilter = 'orders'; }
-            else { bgCatFilter = name; bgTypeFilter = 'income'; }
-            renderBudgetView();
-            switchBudgetSubView('list');
-          });
-          incBox.appendChild(row);
-        });
-      }
-    }
-  }
-
-  function renderRecurringBar() {
-    const wrap = document.getElementById('bg-recur-chips');
-    if (!wrap) return;
-    wrap.innerHTML = '';
-
-    if (!budgetRecurring.length) {
-      wrap.appendChild(el('span', { className: 'bg-empty-note' }, ['Нет сохранённых шаблонов']));
-      return;
-    }
-
-    budgetRecurring.forEach((tpl, idx) => {
-      const col = getCategoryColor(tpl.category);
-      const chip = el('div', { className: 'bg-rchip', title: `Добавить в 1 клик: ${tpl.category} (${fmtCur(tpl.amount, tpl.currency)})` }, [
-        el('span', { className: 'eclient-dot', style: `background:${col}` }),
-        el('span', {}, [`${tpl.note || tpl.category} · ${fmtCur(tpl.amount, tpl.currency)}`])
-      ]);
-      const delX = el('span', { className: 'bg-rchip-del', title: 'Удалить шаблон' }, ['×']);
-      delX.addEventListener('click', ev => {
-        ev.stopPropagation();
-        const removed = budgetRecurring[idx];
-        if (removed && removed.id) recordDeletedIds([removed.id]);
-        budgetRecurring.splice(idx, 1);
-        saveBudgetState();
-        renderBudgetView();
-      });
-      chip.appendChild(delX);
-
-      chip.addEventListener('click', () => {
-        const snapshot = budgetEntries.map(x => ({ ...x }));
-        const newItem = {
-          id: gid(),
-          type: tpl.type === 'income' ? 'income' : 'expense',
-          category: tpl.category,
-          amount: tpl.amount,
-          currency: tpl.currency || baseCur,
-          note: tpl.note || '',
-          date: today(),
-          updatedAt: Date.now()
-        };
-        _flashIds.add(newItem.id);
-        budgetEntries.unshift(newItem);
-        saveBudgetState();
-        renderBudgetView();
-        showToast(`Добавлено: ${newItem.note || newItem.category} (${fmtCur(newItem.amount, newItem.currency)})`, () => {
-          recordDeletedIds([newItem.id]);
-          budgetEntries = snapshot;
-          saveBudgetState();
-          renderBudgetView();
-        });
-      });
-
-      wrap.appendChild(chip);
-    });
-  }
-
-  function computeNetBalanceSnapshot(periodBudget, periodOrdersIncome) {
-    const allInc = [...periodOrdersIncome, ...periodBudget.filter(x => x.type === 'income')];
-    const allExp = periodBudget.filter(x => x.type === 'expense');
-    const incInfo = summarizeBudgetGroup(allInc);
-    const expInfo = summarizeBudgetGroup(allExp);
-    const adjItems = periodBudget.filter(x => x.isAdjustment);
-    const adjSignedBase = adjItems.reduce((s, x) => {
-      const val = toB(x.amount, x.currency) ?? x.amount;
-      return s + (x.type === 'income' ? val : -val);
-    }, 0);
-    const netBase = (incInfo.baseTot !== null && expInfo.baseTot !== null)
-      ? Math.round((incInfo.baseTot - expInfo.baseTot) * 100) / 100
-      : null;
-    return { incInfo, expInfo, netBase, adjItems, adjSignedBase: Math.round(adjSignedBase * 100) / 100 };
-  }
-
-  function getNetPaidOrdersInPeriod() {
-    return entries.filter(isPaidInPeriod).map(e => ({
-      id: e.id,
-      name: e.name,
-      desc: e.desc,
-      note: e.note,
-      date: e.date,
-      paidAt: e.paidAt,
-      paid: e.paid,
-      currency: e.currency,
-      amount: getEntryNetAmount(e),
-      grossAmount: e.amount,
-      origFeePct: getEntryFeePct(e)
-    }));
-  }
-
-  function buildUnifiedLedgerItems(periodBudget, periodOrdersIncome) {
-    const manualMapped = periodBudget.map(x => ({
-      kind: 'manual',
-      id: x.id,
-      date: x.date || '',
-      title: x.note || x.category,
-      subTitle: x.note ? '' : '',
-      category: x.category || 'Прочее',
-      type: x.type,
-      isAdjustment: Boolean(x.isAdjustment),
-      amount: x.amount,
-      currency: x.currency
-    }));
-
-    const ordersMapped = periodOrdersIncome.map(e => {
+  // Paid orders automatically land on the primary card account in user's baseCur
+  function getPaidOrdersInBaseForCard(onlyCurrentPeriod = false) {
+    const primaryCard = getPrimaryCardAccount();
+    const cardId = primaryCard ? primaryCard.id : 'acc_card';
+    const cardCur = primaryCard ? primaryCard.currency : baseCur;
+    return entries.filter(e => e && e.paid && (!onlyCurrentPeriod || isPaidInPeriod(e))).map(e => {
+      const netOrig = getEntryNetAmount(e);
+      const amtInCardCur = convertBetweenCurs(netOrig, e.currency, cardCur);
       const { text: cleanNote } = extractUrlFromNote(e.note);
       const titleParts = [];
       if (e.name) titleParts.push(e.name);
@@ -14269,736 +14244,1266 @@ const TwitterPlanner = (() => {
       else if (e.desc) titleParts.push(e.desc);
       return {
         kind: 'order',
-        id: e.id,
-        date: getEntryPaidDate(e),
-        title: titleParts.join(' · ') || e.desc || 'Заказ',
-        clientName: e.name || '',
-        category: 'Заказы',
+        id: 'ord_' + e.id,
+        orderId: e.id,
         type: 'income',
-        isAdjustment: false,
-        amount: e.amount,
-        grossAmount: e.grossAmount || e.amount,
-        origFeePct: e.origFeePct || 0,
-        currency: e.currency
+        accountId: cardId,
+        amount: amtInCardCur,
+        currency: cardCur,
+        origAmount: netOrig,
+        origCurrency: e.currency,
+        category: 'Заказы',
+        note: titleParts.join(' · ') || e.desc || 'Заказ',
+        date: getEntryPaidDate(e)
       };
     });
-
-    return [...manualMapped, ...ordersMapped].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   }
 
-  function toggleBgCatDropdown() {
-    const dd = document.getElementById('bg-cat-dd');
-    const btn = document.getElementById('bg-cat-dd-btn');
-    if (!dd || !btn) return;
-    const open = !dd.classList.contains('on');
-    closeAllPeriodDds();
-    if (!open) return;
+  function getAccountBalance(accId) {
+    const acc = getAcc(accId);
+    if (!acc) return 0;
+    let bal = Number(acc.openingBalance) || 0;
+    budgetEntries.forEach(t => {
+      if (t.type === 'income' && t.accountId === accId) bal += Number(t.amount) || 0;
+      else if (t.type === 'expense' && t.accountId === accId) bal -= Number(t.amount) || 0;
+      else if (t.type === 'transfer') {
+        if (t.accountId === accId) bal -= Number(t.amount) || 0;
+        if (t.toAccountId === accId) bal += Number(t.toAmount ?? t.amount) || 0;
+      }
+    });
+    const primaryCard = getPrimaryCardAccount();
+    if (primaryCard && primaryCard.id === accId) {
+      getPaidOrdersInBaseForCard(false).forEach(o => { bal += Number(o.amount) || 0; });
+    }
+    return Math.round(bal * 100) / 100;
+  }
 
-    const periodBudget = budgetEntries.filter(x => matchesPeriod(x.date));
-    const cats = [...new Set(periodBudget.map(x => x.category).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ru'));
+  function switchBudgetSubView(sub) {
+    bgSubView = (sub === 'sav' || sub === 'an') ? sub : 'ops';
+    ['ops', 'sav', 'an'].forEach(k => {
+      document.getElementById(`bg-pane-${k}`)?.classList.toggle('is-hidden', bgSubView !== k);
+      const btn = document.getElementById(`bg-sub-${k}`);
+      if (btn) { btn.classList.toggle('on', bgSubView === k); btn.setAttribute('aria-selected', String(bgSubView === k)); }
+    });
+    if (bgSubView !== 'ops') { bgSelIds.clear(); updateBgSelDock(); }
+    renderBudgetView();
+  }
 
-    dd.innerHTML = '';
-    const allOpt = el('div', { className: 'period-dd-item' + (!bgCatFilter ? ' on' : ''), role: 'option' }, ['Все категории']);
-    allOpt.addEventListener('click', () => { bgCatFilter = ''; closeAllPeriodDds(); renderBudgetView(); });
-    dd.appendChild(allOpt);
+  function renderSubsIndicator() {
+    const todayDay = new Date().getDate();
+    const soon = budgetRecurring.some(s => ((s.dayOfMonth - todayDay + 31) % 31) <= 7);
+    document.getElementById('bg-subs-dot')?.classList.toggle('on', soon);
+    setText('bg-subs-lbl', budgetRecurring.length ? `Подписки · ${budgetRecurring.length}` : 'Подписки');
+  }
 
-    cats.forEach(c => {
-      const opt = el('div', { className: 'period-dd-item' + (bgCatFilter === c ? ' on' : ''), role: 'option' }, [c]);
-      opt.addEventListener('click', () => { bgCatFilter = c; closeAllPeriodDds(); renderBudgetView(); });
-      dd.appendChild(opt);
+  function renderAccountsStrip() {
+    const strip = document.getElementById('bg-acc-strip');
+    if (!strip) return;
+    strip.innerHTML = '';
+
+    let totalBase = 0;
+    const byCur = {};
+    bgMeta.accounts.forEach(a => {
+      const b = getAccountBalance(a.id);
+      totalBase += toBaseSafe(b, a.currency);
+      byCur[a.currency] = Math.round(((byCur[a.currency] || 0) + b) * 100) / 100;
     });
 
-    dd.classList.add('on');
-    btn.setAttribute('aria-expanded', 'true');
+    const allCard = document.createElement('div');
+    allCard.className = 'bg-acc-card' + (!bgAccFilter ? ' on' : '');
+    allCard.innerHTML = `
+      <div class="bg-acc-top"><span class="bg-acc-name">Все счета</span></div>
+      <div class="bg-acc-val">${fmtB(totalBase)}</div>
+      <div class="bg-acc-sub">${Object.entries(byCur).map(([c, v]) => fmtCur(v, c)).join(' · ')}</div>
+    `;
+    allCard.onclick = () => { bgAccFilter = ''; bgSelIds.clear(); renderBudgetView(); };
+    strip.appendChild(allCard);
+
+    const primaryCard = getPrimaryCardAccount();
+    bgMeta.accounts.forEach(a => {
+      const bal = getAccountBalance(a.id);
+      const isPrimary = primaryCard && primaryCard.id === a.id;
+      const card = document.createElement('div');
+      card.className = 'bg-acc-card' + (bgAccFilter === a.id ? ' on' : '');
+      card.innerHTML = `
+        <div class="bg-acc-top">
+          <span class="bg-acc-name"><i class="eclient-dot" style="background:${a.color || 'var(--blue)'}"></i>${escHtml(a.name)}</span>
+        </div>
+        <div class="bg-acc-val">${fmtCur(bal, a.currency)}</div>
+        <div class="bg-acc-sub">${a.currency !== baseCur ? `≈ ${fmtB(toBaseSafe(bal, a.currency))}` : (isPrimary ? 'Сюда падают заказы' : 'Счёт')}</div>
+        <div class="bg-acc-acts">
+          <button type="button" class="bg-acc-ico" data-act="rec" title="Сверить остаток">✓</button>
+          <button type="button" class="bg-acc-ico" data-act="edit" title="Изменить счёт">⋯</button>
+        </div>
+      `;
+      card.onclick = e => {
+        if (e.target.closest('[data-act="rec"]')) { e.stopPropagation(); openReconcileModal(a.id); return; }
+        if (e.target.closest('[data-act="edit"]')) { e.stopPropagation(); openAccModal(a.id); return; }
+        bgAccFilter = (bgAccFilter === a.id) ? '' : a.id;
+        bgSelIds.clear(); renderBudgetView();
+      };
+      strip.appendChild(card);
+    });
+
+    const addBtn = document.createElement('button');
+    addBtn.type = 'button'; addBtn.className = 'bg-acc-add'; addBtn.title = 'Добавить счёт'; addBtn.textContent = '+';
+    addBtn.onclick = () => openAccModal(null);
+    strip.appendChild(addBtn);
+  }
+
+  function getUnifiedPeriodItems() {
+    const manual = budgetEntries.filter(x => matchesPeriod(x.date)).map(x => ({ ...x, kind: 'manual' }));
+    const orders = getPaidOrdersInBaseForCard(true);
+    return [...manual, ...orders].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  }
+
+  function getFilteredLedger() {
+    const q = bgSearchQ.trim().toLowerCase();
+    return getUnifiedPeriodItems().filter(t => {
+      if (bgTypeFilter !== 'all' && t.type !== bgTypeFilter) return false;
+      if (bgAccFilter && t.accountId !== bgAccFilter && t.toAccountId !== bgAccFilter) return false;
+      if (bgCatFilter && t.category !== bgCatFilter) return false;
+      if (q) {
+        const a1 = getAcc(t.accountId)?.name || '', a2 = t.toAccountId ? (getAcc(t.toAccountId)?.name || '') : '';
+        if (!`${t.note || ''} ${t.category || ''} ${a1} ${a2}`.toLowerCase().includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderOpsSubView() {
+    renderAccountsStrip();
+
+    const allPeriod = getUnifiedPeriodItems().filter(t => !bgAccFilter || t.accountId === bgAccFilter);
+    let incBase = 0, expBase = 0;
+    allPeriod.forEach(t => {
+      if (t.isAdjustment) return;
+      if (t.type === 'income') incBase += toBaseSafe(t.amount, t.currency);
+      else if (t.type === 'expense') expBase += toBaseSafe(t.amount, t.currency);
+    });
+    incBase = Math.round(incBase * 100) / 100;
+    expBase = Math.round(expBase * 100) / 100;
+    const flow = Math.round((incBase - expBase) * 100) / 100;
+
+    setText('bg-mm-inc', `+${fmtB(incBase)}`);
+    setText('bg-mm-exp', `−${fmtB(expBase)}`);
+    const flowEl = document.getElementById('bg-mm-flow');
+    if (flowEl) {
+      flowEl.textContent = `${flow > 0 ? '+' : ''}${fmtB(flow)}`;
+      flowEl.className = 'bg-mm-val ' + (flow > 0 ? 'pos' : (flow < 0 ? 'neg' : ''));
+    }
+    const savePct = incBase > 0 ? Math.round(((incBase - expBase) / incBase) * 100) : 0;
+    const spEl = document.getElementById('bg-mm-save-pct');
+    if (spEl) {
+      spEl.textContent = incBase > 0 ? `${savePct}%` : '';
+      spEl.className = 'bg-mm-tag ' + (savePct >= 20 ? 'pos' : (savePct < 0 ? 'neg' : ''));
+    }
+
+    const limBase = bgMeta.monthlyLimit > 0 ? toBaseSafe(bgMeta.monthlyLimit, baseCur) : 0;
+    const remEl = document.getElementById('bg-mm-rem');
+    const dayEl = document.getElementById('bg-mm-per-day');
+    const barEl = document.getElementById('bg-mm-bar');
+    if (limBase > 0) {
+      const rem = Math.round((limBase - expBase) * 100) / 100;
+      const pct = Math.min(100, Math.round((expBase / limBase) * 100));
+      if (remEl) { remEl.textContent = fmtB(rem); remEl.className = 'bg-mm-val ' + (rem < 0 ? 'neg' : (pct >= 85 ? 'warn' : '')); }
+      const now = new Date(), isCur = effectiveYm() === cmYM();
+      const daysLeft = isCur ? Math.max(1, new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate() - now.getDate() + 1) : 1;
+      if (dayEl) {
+        dayEl.textContent = isCur ? `${fmtB(Math.max(0, rem / daysLeft))}/д` : `${pct}%`;
+        dayEl.className = 'bg-mm-tag ' + (rem < 0 ? 'neg' : (pct >= 85 ? 'warn' : 'pos'));
+      }
+      if (barEl) { barEl.style.width = `${pct}%`; barEl.className = 'bg-prog-fill ' + (rem < 0 ? 'neg' : (pct >= 85 ? 'warn' : '')); }
+    } else {
+      if (remEl) { remEl.textContent = 'Задать лимит'; remEl.className = 'bg-mm-val'; }
+      if (dayEl) { dayEl.textContent = ''; dayEl.className = 'bg-mm-tag'; }
+      if (barEl) { barEl.style.width = '0%'; barEl.className = 'bg-prog-fill'; }
+    }
+
+    // Type tab counts
+    const baseNoType = getUnifiedPeriodItems().filter(t => (!bgAccFilter || t.accountId === bgAccFilter || t.toAccountId === bgAccFilter) && (!bgCatFilter || t.category === bgCatFilter));
+    setText('bt-cnt-all', String(baseNoType.length));
+    setText('bt-cnt-exp', String(baseNoType.filter(t => t.type === 'expense').length));
+    setText('bt-cnt-inc', String(baseNoType.filter(t => t.type === 'income').length));
+    setText('bt-cnt-trf', String(baseNoType.filter(t => t.type === 'transfer').length));
+    document.querySelectorAll('#bg-type-tabs .ord-st-tab').forEach(b => {
+      const on = b.dataset.bt === bgTypeFilter;
+      b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on));
+    });
+
+    const tags = document.getElementById('bg-atags');
+    if (tags) {
+      tags.innerHTML = '';
+      if (bgCatFilter) {
+        const b = document.createElement('div'); b.className = 'atag'; b.setAttribute('role', 'button');
+        b.innerHTML = `<i class="eclient-dot" style="background:${catColor(bgCatFilter)}"></i>${escHtml(bgCatFilter)} ×`;
+        b.onclick = () => { bgCatFilter = ''; bgSelIds.clear(); renderOpsSubView(); };
+        tags.appendChild(b);
+      }
+    }
+
+    const list = getFilteredLedger();
+    const box = document.getElementById('bg-ledger-box');
+    if (!box) return;
+    box.innerHTML = '';
+
+    if (!list.length) {
+      box.innerHTML = '<div class="empty"><div class="empty-title">Операций не найдено</div><div class="empty-sub">Добавьте расход, доход, перевод или переключите период.</div></div>';
+      updateBgSelDock();
+      return;
+    }
+
+    const groups = new Map();
+    list.forEach(t => { const d = t.date || 'Без даты'; if (!groups.has(d)) groups.set(d, []); groups.get(d).push(t); });
+    const td = today();
+    const ydDate = new Date(); ydDate.setDate(ydDate.getDate() - 1);
+    const yd = `${ydDate.getFullYear()}-${Z(ydDate.getMonth()+1)}-${Z(ydDate.getDate())}`;
+
+    groups.forEach((items, dayIso) => {
+      let dExp = 0, dInc = 0;
+      items.forEach(t => {
+        if (t.isAdjustment) return;
+        if (t.type === 'expense') dExp += toBaseSafe(t.amount, t.currency);
+        else if (t.type === 'income') dInc += toBaseSafe(t.amount, t.currency);
+      });
+      let dayTitle = dayIso;
+      if (dayIso === td) dayTitle = 'Сегодня';
+      else if (dayIso === yd) dayTitle = 'Вчера';
+      else if (dayIso.length === 10) {
+        const [yy, mm, dd] = dayIso.split('-').map(Number);
+        dayTitle = new Date(yy, mm - 1, dd).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', weekday: 'short' });
+      }
+      const hdr = document.createElement('div');
+      hdr.className = 'bg-day-hdr';
+      const parts = [];
+      if (dInc > 0) parts.push(`<span class="pos">+${fmtB(dInc)}</span>`);
+      if (dExp > 0) parts.push(`−${fmtB(dExp)}`);
+      hdr.innerHTML = `<span>${dayTitle}</span><span class="bg-day-sum">${parts.join(' · ') || 'Переводы'}</span>`;
+      box.appendChild(hdr);
+
+      items.forEach(t => {
+        const isManual = t.kind === 'manual';
+        const isSel = isManual && bgSelIds.has(t.id);
+        const row = document.createElement('div');
+        row.className = 'bg-tx-row' + (isSel ? ' sel' : '');
+        const acc = getAcc(t.accountId), toAcc = t.toAccountId ? getAcc(t.toAccountId) : null;
+        const title = t.type === 'transfer' ? (t.note || `${acc?.name || ''} → ${toAcc?.name || ''}`) : (t.note || t.category || 'Операция');
+        const sub = t.type === 'transfer'
+          ? `${acc?.name || ''} → ${toAcc?.name || ''}`
+          : (t.kind === 'order' ? `Оплаченный заказ${t.origCurrency && t.origCurrency !== t.currency ? ` (${fmtCur(t.origAmount, t.origCurrency)})` : ''}` : (t.note ? t.category : (acc?.name || '')));
+
+        let amtHtml = '';
+        if (t.type === 'income') {
+          const origSub = (t.kind === 'order' && t.origCurrency && t.origCurrency !== t.currency)
+            ? `<span class="bg-tx-amt-sub">${fmtCur(t.origAmount, t.origCurrency)}</span>` : '';
+          amtHtml = `<div class="bg-tx-amt inc">+${fmtCur(t.amount, t.currency)}${origSub}</div>`;
+        } else if (t.type === 'expense') {
+          amtHtml = `<div class="bg-tx-amt">−${fmtCur(t.amount, t.currency)}</div>`;
+        } else {
+          const same = t.currency === (t.toCurrency || t.currency);
+          amtHtml = `<div class="bg-tx-amt trf">${fmtCur(t.amount, t.currency)}${same ? '' : `<span class="bg-tx-amt-sub">→ ${fmtCur(t.toAmount, t.toCurrency)}</span>`}</div>`;
+        }
+
+        row.innerHTML = `
+          <div>${isManual ? `<button type="button" class="ord-chk${isSel ? ' on' : ''}" data-chk="1">${isSel ? ICONS.check : ''}</button>` : ''}</div>
+          <div class="bg-tx-main"><div class="bg-tx-title">${escHtml(title)}</div><div class="bg-tx-sub">${escHtml(sub)}</div></div>
+          <div class="bg-tx-cat-cell"><button type="button" class="bg-cat-tag" data-cat-click="1"><i class="eclient-dot" style="background:${catColor(t.category)}"></i>${escHtml(t.category || 'Прочее')}</button></div>
+          <div class="bg-tx-acc-cell"><span class="bg-acc-pill">${escHtml(t.type === 'transfer' ? `${acc?.name || ''} → ${toAcc?.name || ''}` : (acc?.name || ''))}</span></div>
+          ${amtHtml}
+        `;
+        row.onclick = e => {
+          if (isManual && e.target.closest('[data-chk]')) {
+            e.stopPropagation();
+            if (bgSelIds.has(t.id)) bgSelIds.delete(t.id); else bgSelIds.add(t.id);
+            renderOpsSubView(); return;
+          }
+          if (e.target.closest('[data-cat-click]')) {
+            e.stopPropagation();
+            bgCatFilter = (bgCatFilter === t.category) ? '' : t.category;
+            bgSelIds.clear(); renderOpsSubView(); return;
+          }
+          if (isManual && bgSelIds.size > 0) {
+            if (bgSelIds.has(t.id)) bgSelIds.delete(t.id); else bgSelIds.add(t.id);
+            renderOpsSubView(); return;
+          }
+          if (t.kind === 'order' && typeof window.openOrderEditDrawer === 'function') {
+            window.openOrderEditDrawer(t.orderId);
+          } else if (isManual) {
+            openBudgetModal(t.id);
+          }
+        };
+        box.appendChild(row);
+      });
+    });
+    updateBgSelDock();
+  }
+
+  function updateBgSelDock() {
+    const dock = document.getElementById('bg-sel-dock');
+    if (!dock) return;
+    const vis = new Set(getFilteredLedger().filter(t => t.kind === 'manual').map(t => t.id));
+    [...bgSelIds].forEach(id => { if (!vis.has(id)) bgSelIds.delete(id); });
+    if (!bgSelIds.size || bgSubView !== 'ops') { dock.classList.remove('on'); return; }
+    let sum = 0;
+    budgetEntries.forEach(t => {
+      if (!bgSelIds.has(t.id)) return;
+      if (t.type === 'income') sum += toBaseSafe(t.amount, t.currency);
+      else if (t.type === 'expense') sum -= toBaseSafe(t.amount, t.currency);
+    });
+    setText('bg-sel-cnt', `Выбрано: ${bgSelIds.size}`);
+    setText('bg-sel-sum', `${sum > 0 ? '+' : ''}${fmtB(sum)}`);
+    dock.classList.add('on');
+  }
+
+  /* ── SUB-VIEW 2: SAVINGS ── */
+  function renderSavingsSubView() {
+    let totalSavedBase = 0, totalTargetBase = 0;
+    bgMeta.goals.forEach(g => {
+      totalSavedBase += toBaseSafe(g.saved || 0, g.currency);
+      totalTargetBase += toBaseSafe(g.target || 0, g.currency);
+    });
+    const remBase = Math.max(0, Math.round((totalTargetBase - totalSavedBase) * 100) / 100);
+    const pctAll = totalTargetBase > 0 ? Math.min(100, Math.round((totalSavedBase / totalTargetBase) * 100)) : 0;
+
+    let savedInPeriod = 0;
+    budgetEntries.forEach(t => {
+      if (!matchesPeriod(t.date)) return;
+      if (t.isGoalOp || t.category === 'Накопления') {
+        const v = toBaseSafe(t.amount, t.currency);
+        if (t.type === 'expense') savedInPeriod += v;
+        else if (t.type === 'income') savedInPeriod -= v;
+      }
+    });
+    savedInPeriod = Math.round(savedInPeriod * 100) / 100;
+
+    setText('bg-sav-tot', fmtB(totalSavedBase));
+    setText('bg-sav-tgt', fmtB(totalTargetBase));
+    setText('bg-sav-rem', fmtB(remBase));
+    const moEl = document.getElementById('bg-sav-mo');
+    if (moEl) {
+      moEl.textContent = `${savedInPeriod > 0 ? '+' : ''}${fmtB(savedInPeriod)}`;
+      moEl.className = 'bg-mm-val ' + (savedInPeriod > 0 ? 'pos' : (savedInPeriod < 0 ? 'neg' : ''));
+    }
+    const pctEl = document.getElementById('bg-sav-pct');
+    if (pctEl) { pctEl.textContent = `${pctAll}%`; pctEl.className = 'bg-mm-tag ' + (pctAll >= 100 ? 'pos' : ''); }
+    const barEl = document.getElementById('bg-sav-bar');
+    if (barEl) barEl.style.width = `${pctAll}%`;
+    setText('bg-sav-cnt', `Целей: ${bgMeta.goals.length}`);
+
+    const grid = document.getElementById('bg-sav-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    if (!bgMeta.goals.length) {
+      const empty = el('div', { className: 'empty', style: 'grid-column:1/-1;' }, [
+        el('div', { className: 'empty-title' }, ['Пока нет целей накоплений']),
+        el('div', { className: 'empty-sub' }, ['Добавьте цель — подушку безопасности, технику или поездку — и пополняйте её с любого счёта.'])
+      ]);
+      const btn = el('button', { className: 'empty-btn', type: 'button' }, ['+ Новая цель']);
+      btn.onclick = () => openGoalModal(null);
+      empty.appendChild(btn);
+      grid.appendChild(empty);
+      return;
+    }
+
+    bgMeta.goals.forEach(g => {
+      const pct = g.target > 0 ? Math.min(100, Math.round(((g.saved || 0) / g.target) * 100)) : 0;
+      const rem = Math.max(0, Math.round(((g.target || 0) - (g.saved || 0)) * 100) / 100);
+      const col = g.color || 'var(--blue)';
+      const card = document.createElement('div');
+      card.className = 'bg-sav-card';
+      card.innerHTML = `
+        <div class="bg-sav-top">
+          <div class="bg-sav-name"><i class="eclient-dot" style="background:${col};width:8px;height:8px;"></i><span>${escHtml(g.name)}</span></div>
+          <span class="bg-mm-tag ${pct >= 100 ? 'pos' : ''}">${pct}%</span>
+        </div>
+        <div class="bg-sav-nums">
+          <span class="bg-sav-cur">${fmtCur(g.saved || 0, g.currency)}</span>
+          <span class="bg-sav-tgt">из ${fmtCur(g.target || 0, g.currency)}</span>
+        </div>
+        <div class="bg-prog-track"><div class="bg-prog-fill" style="width:${pct}%;background:${pct >= 100 ? 'var(--success)' : col}"></div></div>
+        <div class="bg-sav-meta">
+          <span>${rem > 0 ? `Осталось ${fmtCur(rem, g.currency)}` : 'Цель достигнута'}</span>
+          <span>${escHtml(g.note || '')}</span>
+        </div>
+        <div class="bg-sav-foot">
+          <div class="bg-sav-foot-l">
+            <button type="button" class="bg-mini-btn blue" data-act="add">+ Пополнить</button>
+            <button type="button" class="bg-mini-btn" data-act="sub">Снять</button>
+          </div>
+          <button type="button" class="bg-mini-btn" data-act="edit">Изменить</button>
+        </div>
+      `;
+      card.querySelector('[data-act="add"]').onclick = () => openGoalOpModal(g.id, 'add');
+      card.querySelector('[data-act="sub"]').onclick = () => openGoalOpModal(g.id, 'sub');
+      card.querySelector('[data-act="edit"]').onclick = () => openGoalModal(g.id);
+      grid.appendChild(card);
+    });
+  }
+
+  /* ── SUB-VIEW 3: ANALYTICS ── */
+  function renderAnalyticsSubView() {
+    document.querySelectorAll('[data-bg-cm]').forEach(b => b.classList.toggle('on', b.dataset.bgCm === bgChartMode));
+    if (bgChartMode === 'pace') renderPaceChart();
+    else renderMonthsChart();
+
+    const expTxs = budgetEntries.filter(t => t.type === 'expense' && !t.isAdjustment && matchesPeriod(t.date));
+    const catMap = new Map();
+    let totalExp = 0;
+    expTxs.forEach(t => {
+      const v = toBaseSafe(t.amount, t.currency);
+      totalExp += v;
+      const c = t.category || 'Прочее';
+      catMap.set(c, (catMap.get(c) || 0) + v);
+    });
+    const sorted = [...catMap.entries()].sort((a, b) => b[1] - a[1]);
+
+    const svg = document.getElementById('bg-donut-svg');
+    if (svg) {
+      svg.innerHTML = '';
+      const R = 48, C = 2 * Math.PI * R;
+      setText('bg-dc-lbl', 'Расходы');
+      setText('bg-dc-val', fmtB(totalExp));
+      setText('bg-dc-pct', sorted.length ? `${sorted.length} катег.` : '');
+
+      if (totalExp > 0) {
+        let off = 0;
+        sorted.forEach(([c, v]) => {
+          const frac = v / totalExp, len = Math.max(2, frac * C - 2);
+          const seg = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          seg.setAttribute('class', 'bg-donut-seg');
+          seg.setAttribute('cx', '60'); seg.setAttribute('cy', '60'); seg.setAttribute('r', String(R));
+          seg.setAttribute('stroke', catColor(c));
+          seg.setAttribute('stroke-dasharray', `${len} ${C}`);
+          seg.setAttribute('stroke-dashoffset', String(-off));
+          seg.onmouseenter = () => { setText('bg-dc-lbl', c); setText('bg-dc-val', fmtB(v)); setText('bg-dc-pct', `${Math.round(frac * 100)}%`); };
+          seg.onmouseleave = () => { setText('bg-dc-lbl', 'Расходы'); setText('bg-dc-val', fmtB(totalExp)); setText('bg-dc-pct', `${sorted.length} катег.`); };
+          svg.appendChild(seg);
+          off += frac * C;
+        });
+      } else {
+        const bg = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        bg.setAttribute('cx', '60'); bg.setAttribute('cy', '60'); bg.setAttribute('r', String(R));
+        bg.setAttribute('fill', 'none'); bg.setAttribute('stroke', 'var(--surface2)'); bg.setAttribute('stroke-width', '14');
+        svg.appendChild(bg);
+      }
+    }
+
+    const cList = document.getElementById('bg-cat-list');
+    if (!cList) return;
+    cList.innerHTML = '';
+    sorted.forEach(([c, v]) => {
+      const share = totalExp > 0 ? Math.round((v / totalExp) * 100) : 0;
+      const lim = bgMeta.catLimits[c] || 0;
+      const barPct = lim > 0 ? Math.min(100, Math.round((v / lim) * 100)) : share;
+      const isOver = lim > 0 && v > lim;
+      const row = document.createElement('div');
+      row.className = 'bg-cat-row';
+      row.innerHTML = `
+        <div class="bg-cat-row-top">
+          <div class="bg-cat-row-l"><i class="eclient-dot" style="background:${catColor(c)}"></i><span class="bg-cat-row-name">${escHtml(c)}</span><span style="font-size:11.5px;color:var(--text3)">${share}%</span></div>
+          <div class="bg-cat-row-r">
+            <button type="button" class="bg-cat-lim-btn${isOver ? ' over' : ''}" data-lim="1">${lim > 0 ? `Лимит ${fmtB(lim)}` : '+ Лимит'}</button>
+            <strong>${fmtB(v)}</strong>
+          </div>
+        </div>
+        <div class="bg-prog-track"><div class="bg-prog-fill" style="width:${barPct}%;background:${isOver ? 'var(--danger)' : catColor(c)}"></div></div>
+      `;
+      row.onclick = e => {
+        if (e.target.closest('[data-lim]')) {
+          e.stopPropagation();
+          openBgPrompt(`Лимит: ${c}`, `Месячный лимит в ${baseCur}`, lim > 0 ? String(lim) : '', val => {
+            const n = pAmt(val); if (isNaN(n) || n <= 0) delete bgMeta.catLimits[c]; else bgMeta.catLimits[c] = n;
+            saveBudgetState(); renderAnalyticsSubView();
+          }, lim > 0 ? () => { delete bgMeta.catLimits[c]; saveBudgetState(); renderAnalyticsSubView(); } : null);
+          return;
+        }
+        bgCatFilter = c; switchBudgetSubView('ops');
+      };
+      cList.appendChild(row);
+    });
+    if (!sorted.length) cList.innerHTML = '<div class="empty"><div class="empty-title">Нет расходов за период</div></div>';
+  }
+
+  function renderPaceChart() {
+    const eff = effectiveYm();
+    const targetYm = eff === 'all' ? cmYM() : eff;
+    const [yy, mm] = targetYm.split('-').map(Number);
+    const daysInM = new Date(yy, mm, 0).getDate();
+    const pYmStr = prevMonthYm(targetYm);
+    const curD = new Array(daysInM).fill(0), prevD = new Array(daysInM).fill(0);
+    budgetEntries.forEach(t => {
+      if (t.type !== 'expense' || t.isAdjustment || !t.date) return;
+      const v = toBaseSafe(t.amount, t.currency);
+      const d = Math.min(daysInM, Math.max(1, parseInt(t.date.slice(8, 10), 10) || 1));
+      if (t.date.startsWith(targetYm)) curD[d - 1] += v;
+      else if (t.date.startsWith(pYmStr)) prevD[d - 1] += v;
+    });
+    const curCum = [], prevCum = [];
+    let s1 = 0, s2 = 0;
+    const todayDay = targetYm === cmYM() ? new Date().getDate() : daysInM;
+    for (let i = 0; i < daysInM; i++) { s1 += curD[i]; s2 += prevD[i]; if (i < todayDay) curCum.push(s1); prevCum.push(s2); }
+    const limBase = bgMeta.monthlyLimit || 0;
+
+    setText('bg-chart-title', `Темп расходов · ${formatMonthLabel(targetYm)}`);
+    setText('bg-chart-sub', `Текущий: ${fmtB(curCum[curCum.length - 1] || 0)} · прошлый месяц: ${fmtB(s2)}`);
+    const leg = document.getElementById('bg-chart-legend');
+    if (leg) leg.innerHTML = `<span><i class="eclient-dot" style="background:var(--blue)"></i>Текущий</span><span><i class="eclient-dot" style="background:var(--text3)"></i>Прошлый</span><span><i class="eclient-dot" style="background:var(--warning)"></i>Лимит</span>`;
+
+    const cv = document.getElementById('bg-cv-main');
+    if (!cv) return;
+    const wrap = cv.parentElement;
+    const W = Math.max(280, wrap.clientWidth || 700), H = Math.max(200, wrap.clientHeight || 230);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = W * dpr; cv.height = H * dpr;
+    const ctx = cv.getContext('2d');
+    ctx.save(); ctx.scale(dpr, dpr); ctx.clearRect(0, 0, W, H);
+
+    const padL = 8, padR = 48, padT = 14, padB = 22, pW = W - padL - padR, pH = H - padT - padB;
+    const maxV = Math.max(limBase, prevCum[prevCum.length - 1] || 0, curCum[curCum.length - 1] || 0, 100) * 1.08;
+    const cs = getComputedStyle(document.documentElement);
+    const cBlue = cs.getPropertyValue('--blue').trim(), cWarn = cs.getPropertyValue('--warning').trim(), cTxt3 = cs.getPropertyValue('--text3').trim(), cGrid = cs.getPropertyValue('--border2').trim();
+    const xOf = i => padL + (i / Math.max(1, daysInM - 1)) * pW;
+    const yOf = v => padT + pH - (v / maxV) * pH;
+
+    ctx.font = '600 10.5px -apple-system, sans-serif'; ctx.fillStyle = cTxt3; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    [0, 0.5, 1].forEach(f => {
+      const y = yOf(maxV * f);
+      ctx.beginPath(); ctx.strokeStyle = cGrid; ctx.lineWidth = 1; ctx.setLineDash(f === 0 ? [] : [2, 3]);
+      ctx.moveTo(padL, y); ctx.lineTo(padL + pW, y); ctx.stroke();
+      ctx.fillText(fmtShortAxis(maxV * f), W - 2, y);
+    });
+    ctx.setLineDash([]);
+    if (limBase > 0) { ctx.beginPath(); ctx.strokeStyle = cWarn; ctx.lineWidth = 1.5; ctx.setLineDash([5, 4]); ctx.moveTo(xOf(0), yOf(0)); ctx.lineTo(xOf(daysInM - 1), yOf(limBase)); ctx.stroke(); ctx.setLineDash([]); }
+    if (prevCum.length) { ctx.beginPath(); ctx.strokeStyle = cTxt3; ctx.lineWidth = 1.6; prevCum.forEach((v, i) => i === 0 ? ctx.moveTo(xOf(i), yOf(v)) : ctx.lineTo(xOf(i), yOf(v))); ctx.stroke(); }
+    if (curCum.length) {
+      ctx.beginPath(); curCum.forEach((v, i) => i === 0 ? ctx.moveTo(xOf(i), yOf(v)) : ctx.lineTo(xOf(i), yOf(v)));
+      ctx.strokeStyle = cBlue; ctx.lineWidth = 2.5; ctx.stroke();
+      ctx.lineTo(xOf(curCum.length - 1), yOf(0)); ctx.lineTo(xOf(0), yOf(0)); ctx.closePath();
+      const gr = ctx.createLinearGradient(0, padT, 0, padT + pH); gr.addColorStop(0, cBlue + '36'); gr.addColorStop(1, cBlue + '00');
+      ctx.fillStyle = gr; ctx.fill();
+      ctx.beginPath(); ctx.arc(xOf(curCum.length - 1), yOf(curCum[curCum.length - 1]), 4.2, 0, Math.PI * 2); ctx.fillStyle = cBlue; ctx.fill();
+    }
+    ctx.textAlign = 'center'; ctx.fillStyle = cTxt3;
+    [1, 10, 20, daysInM].forEach(d => ctx.fillText(String(d), xOf(d - 1), H - 8));
+    ctx.restore();
+  }
+
+  function renderMonthsChart() {
+    setText('bg-chart-title', 'Сравнение за 6 месяцев');
+    setText('bg-chart-sub', 'Доходы (включая заказы), расходы и чистый остаток');
+    const leg = document.getElementById('bg-chart-legend');
+    if (leg) leg.innerHTML = `<span><i class="eclient-dot" style="background:var(--success)"></i>Доходы</span><span><i class="eclient-dot" style="background:var(--danger)"></i>Расходы</span><span><i class="eclient-dot" style="background:var(--blue)"></i>Отложено</span>`;
+
+    const cv = document.getElementById('bg-cv-main');
+    if (!cv) return;
+    const wrap = cv.parentElement;
+    const W = Math.max(280, wrap.clientWidth || 700), H = Math.max(200, wrap.clientHeight || 230);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = W * dpr; cv.height = H * dpr;
+    const ctx = cv.getContext('2d');
+    ctx.save(); ctx.scale(dpr, dpr); ctx.clearRect(0, 0, W, H);
+
+    const allOrders = getPaidOrdersInBaseForCard(false);
+    const now = new Date(), months = [];
+    for (let o = -5; o <= 0; o++) {
+      const d = new Date(now.getFullYear(), now.getMonth() + o, 1);
+      const ym = `${d.getFullYear()}-${Z(d.getMonth() + 1)}`;
+      let inc = 0, exp = 0;
+      budgetEntries.forEach(t => {
+        if (t.isAdjustment || !t.date || !t.date.startsWith(ym)) return;
+        if (t.type === 'income') inc += toBaseSafe(t.amount, t.currency);
+        else if (t.type === 'expense') exp += toBaseSafe(t.amount, t.currency);
+      });
+      allOrders.forEach(oItem => {
+        if (oItem.date && oItem.date.startsWith(ym)) inc += toBaseSafe(oItem.amount, oItem.currency);
+      });
+      months.push({ lbl: MONTHS_SHORT[d.getMonth()], inc, exp, sav: Math.max(0, inc - exp) });
+    }
+    const padL = 10, padR = 48, padT = 14, padB = 24, pW = W - padL - padR, pH = H - padT - padB;
+    const maxV = Math.max(...months.flatMap(m => [m.inc, m.exp]), 100) * 1.1;
+    const cs = getComputedStyle(document.documentElement);
+    const cSuc = cs.getPropertyValue('--success').trim(), cDan = cs.getPropertyValue('--danger').trim(), cBlu = cs.getPropertyValue('--blue').trim(), cTxt3 = cs.getPropertyValue('--text3').trim(), cGrid = cs.getPropertyValue('--border2').trim();
+
+    ctx.font = '600 10.5px -apple-system, sans-serif'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillStyle = cTxt3;
+    [0, 0.5, 1].forEach(f => {
+      const y = padT + pH * (1 - f);
+      ctx.beginPath(); ctx.strokeStyle = cGrid; ctx.lineWidth = 1; ctx.setLineDash(f === 0 ? [] : [2, 3]);
+      ctx.moveTo(padL, y); ctx.lineTo(padL + pW, y); ctx.stroke();
+      ctx.fillText(fmtShortAxis(maxV * f), W - 2, y);
+    });
+    ctx.setLineDash([]);
+    const grpW = pW / months.length, barW = Math.min(22, Math.max(8, (grpW - 22) / 3));
+    months.forEach((m, idx) => {
+      const cx = padL + grpW * idx + grpW / 2, baseY = padT + pH;
+      const startX = cx - (barW * 3 + 6) / 2;
+      [[m.inc, cSuc], [m.exp, cDan], [m.sav, cBlu]].forEach(([v, col], bi) => {
+        const bh = (v / maxV) * pH; if (bh <= 0.5) return;
+        ctx.fillStyle = col;
+        if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(startX + bi * (barW + 3), baseY - bh, barW, bh, [4, 4, 0, 0]); ctx.fill(); }
+        else ctx.fillRect(startX + bi * (barW + 3), baseY - bh, barW, bh);
+      });
+      ctx.fillStyle = cTxt3; ctx.textAlign = 'center'; ctx.fillText(m.lbl, cx, H - 9);
+    });
+    ctx.restore();
   }
 
   function renderBudgetView() {
-    setText('bg-period-title', getPeriodTitle());
-    setText('bg-cat-dd-lbl', bgCatFilter || 'Все');
-
-    document.getElementById('bg-tile-inc')?.classList.toggle('is-active', bgTypeFilter === 'income');
-    document.getElementById('bg-kpi-exp-card')?.classList.toggle('is-active', bgTypeFilter === 'expense');
-
-    const periodOrdersIncome = getNetPaidOrdersInPeriod();
-    const ordersIncInfo = summarizeBudgetGroup(periodOrdersIncome);
-
-    const periodBudget = budgetEntries.filter(x => matchesPeriod(x.date));
-    const regularBudget = periodBudget.filter(x => !x.isAdjustment);
-    const manualIncomeList = regularBudget.filter(x => x.type === 'income');
-    const expenseList = regularBudget.filter(x => x.type === 'expense');
-
-    const manualIncInfo = summarizeBudgetGroup(manualIncomeList);
-    const totalIncInfo = summarizeBudgetGroup([...periodOrdersIncome, ...manualIncomeList]);
-    const totalExpInfo = summarizeBudgetGroup(expenseList);
-
-    const { incInfo: netIncInfo, expInfo: netExpInfo, netBase, adjItems, adjSignedBase } = computeNetBalanceSnapshot(periodBudget, periodOrdersIncome);
-
-    const expItemsByCat = new Map();
-    expenseList.forEach(x => {
-      const cat = x.category || 'Прочее';
-      if (!expItemsByCat.has(cat)) expItemsByCat.set(cat, []);
-      expItemsByCat.get(cat).push(x);
-    });
-
-    const expByCat = new Map();
-    expItemsByCat.forEach((catItems, catName) => {
-      const sumInfo = summarizeBudgetGroup(catItems);
-      const arcWeight = sumInfo.baseTot !== null
-        ? sumInfo.baseTot
-        : catItems.reduce((s, x) => s + (toB(x.amount, x.currency) ?? x.amount), 0);
-      expByCat.set(catName, { sumInfo, arcWeight, count: catItems.length });
-    });
-
-    const sortedExpCats = [...expByCat.entries()].sort((a, b) => b[1].arcWeight - a[1].arcWeight);
-    const topCat = sortedExpCats.length ? sortedExpCats[0] : null;
-    const totalArcWeight = sortedExpCats.reduce((s, [, info]) => s + info.arcWeight, 0);
-
-    // KPI 1: Net balance
-    const netEl = document.getElementById('bg-val-net');
-    const subNetEl = document.getElementById('bg-sub-net');
-    if (netEl) {
-      if (netBase !== null) {
-        netEl.textContent = (netBase > 0 ? '+' : '') + fmtB(netBase);
-        netEl.classList.toggle('pos', netBase > 0);
-        netEl.classList.toggle('neg', netBase < 0);
-
-        if (subNetEl) {
-          const allCurs = [...new Set([...netIncInfo.curKeys, ...netExpInfo.curKeys])];
-          if (allCurs.length > 1) {
-            subNetEl.textContent = allCurs.map(c => {
-              const diff = Math.round(((netIncInfo.byCur[c] || 0) - (netExpInfo.byCur[c] || 0)) * 100) / 100;
-              return (diff > 0 ? '+' : '') + fmtCur(diff, c);
-            }).join(' · ');
-          } else if (adjItems.length > 0 && Math.abs(adjSignedBase) >= 0.01) {
-            subNetEl.textContent = `Корректировка: ${adjSignedBase > 0 ? '+' : ''}${fmtB(adjSignedBase)}`;
-          } else {
-            subNetEl.textContent = 'Доходы − расходы';
-          }
-        }
-      } else {
-        const allCurs = [...new Set([...netIncInfo.curKeys, ...netExpInfo.curKeys])];
-        const perCurDiffs = allCurs.map(c => ({ cur: c, diff: Math.round(((netIncInfo.byCur[c] || 0) - (netExpInfo.byCur[c] || 0)) * 100) / 100 }));
-        netEl.textContent = perCurDiffs.length ? perCurDiffs.map(x => (x.diff > 0 ? '+' : '') + fmtCur(x.diff, x.cur)).join(' · ') : fmtB(0);
-        const hasPos = perCurDiffs.some(x => x.diff > 0), hasNeg = perCurDiffs.some(x => x.diff < 0);
-        netEl.classList.toggle('pos', hasPos && !hasNeg);
-        netEl.classList.toggle('neg', hasNeg && !hasPos);
-        if (subNetEl) subNetEl.textContent = 'Укажите курс в настройках для общего итога';
-      }
-    }
-
-    // KPI 2: Income
-    const totalIncCnt = periodOrdersIncome.length + manualIncomeList.length;
-    setText('bg-inc-cnt', totalIncCnt > 0 ? pluralOpsRu(totalIncCnt) : '');
-    setText('bg-val-inc', totalIncInfo.mainStr);
-    setText('bg-sub-inc', manualIncomeList.length > 0
-      ? `Заказы: ${ordersIncInfo.mainStr} · Личные: ${manualIncInfo.mainStr}`
-      : `Заказы: ${ordersIncInfo.mainStr}`);
-
-    // KPI 3: Expenses
-    setText('bg-exp-cnt', expenseList.length > 0 ? pluralOpsRu(expenseList.length) : '');
-    setText('bg-val-exp', totalExpInfo.mainStr);
-    if (topCat && expenseList.length > 0) {
-      const topPct = totalArcWeight > 0 ? Math.round((topCat[1].arcWeight / totalArcWeight) * 100) : 0;
-      setText('bg-sub-exp', `Топ: ${topCat[0]} (${topPct}%)`);
-    } else {
-      setText('bg-sub-exp', 'Нет трат за период');
-    }
-
-    renderRecurringBar();
-    renderDonutAndCategories(expByCat, totalExpInfo, periodOrdersIncome, manualIncomeList);
-    renderBudgetTable(periodBudget, periodOrdersIncome);
+    setText('bg-period-title', formatMonthLabel(effectiveYm()));
+    renderSubsIndicator();
+    if (bgSubView === 'ops') renderOpsSubView();
+    else if (bgSubView === 'sav') renderSavingsSubView();
+    else renderAnalyticsSubView();
   }
   window.renderBudgetView = renderBudgetView;
 
-  function renderBudgetTableRow(item) {
-    const isInc = item.type === 'income';
-    const isOrder = item.kind === 'order';
-    const ds = formatShortRuDate(item.date);
-    const col = isOrder && item.clientName ? getClientColor(item.clientName) : getCategoryColor(item.category);
-    const shouldFlash = _flashIds.has(item.id);
-    if (shouldFlash) _flashIds.delete(item.id);
-
-    const row = el('div', {
-      className: 'bg-row' + (shouldFlash ? ' flash-glow' : ''),
-      data: isOrder ? { ordId: item.id } : { bgId: item.id },
-      tabindex: '0'
-    });
-
-    // Col 1: Operation / Note
-    const mainCell = el('div', { className: 'ord-cell-main' }, [
-      el('div', { className: 'ord-main-txt' }, [
-        el('span', { className: 'eclient-dot', style: `background:${col}` }),
-        el('span', { className: 'ord-client sel-txt', title: item.title }, [item.title])
-      ])
-    ]);
-    row.appendChild(mainCell);
-
-    // Col 2: Category Pill
-    const catCell = el('div', { className: 'ord-cell-type bg-cell-cat' });
-    catCell.appendChild(el('button', {
-      className: 'bg-cat-tag',
-      type: 'button',
-      data: { act: 'bg-cat', cat: item.category, isOrd: isOrder ? '1' : '' },
-      title: `Фильтр по категории: ${item.category}`
-    }, [
-      el('span', { className: 'eclient-dot', style: `background:${getCategoryColor(item.category)}` }),
-      el('span', { className: 'bg-cat-tag-txt' }, [item.category])
-    ]));
-    row.appendChild(catCell);
-
-    // Col 3: Type Badge
-    let typeCls = 'is-exp', typeTxt = 'Расход';
-    if (item.isAdjustment) { typeCls = 'is-adj'; typeTxt = 'Корректировка'; }
-    else if (isOrder) { typeCls = 'is-ord'; typeTxt = 'Из заказов'; }
-    else if (isInc) { typeCls = 'is-inc'; typeTxt = 'Доход'; }
-    row.appendChild(el('div', { className: 'bg-cell-type' }, [
-      el('span', { className: `bg-type-pill ${typeCls}` }, [typeTxt])
-    ]));
-
-    // Col 4: Date
-    row.appendChild(el('div', { className: 'ord-cell-date' }, [ds || '—']));
-
-    // Col 5: Right-aligned Amount (+ gross & % subline for orders with commission)
-    const hasFee = isOrder && item.origFeePct > 0;
-    const amtCell = el('div', {
-      className: 'ord-cell-amt sel-txt' + (isInc ? ' bg-amt-inc' : ''),
-      title: hasFee ? `Счёт клиенту: ${fmtCur(item.grossAmount, item.currency)} · Комиссия: ${formatFeePct(item.origFeePct)}%` : ''
-    }, [
-      el('div', {}, [`${isInc ? '+' : '−'}${fmtCur(item.amount, item.currency)}`]),
-      hasFee ? el('span', { className: 'ord-amt-sub' }, [`${fmtCur(item.grossAmount, item.currency)} · −${formatFeePct(item.origFeePct)}%`]) : null
-    ]);
-    row.appendChild(amtCell);
-
-    return row;
+  /* ── MODALS: TX, ACCOUNTS, RECONCILE, SUBS, SETTINGS, GOALS, IMPORT ── */
+  function populateAccSelect(selId, selectedId = null) {
+    const sel = document.getElementById(selId);
+    if (!sel) return;
+    sel.innerHTML = bgMeta.accounts.map(a => `<option value="${a.id}">${escHtml(a.name)} (${a.currency})</option>`).join('');
+    if (selectedId && bgMeta.accounts.some(a => a.id === selectedId)) sel.value = selectedId;
   }
 
-  function renderBudgetTable(periodBudget, periodOrdersIncome) {
-    const listEl = document.getElementById('bg-list');
-    const theadEl = document.getElementById('bg-thead');
-    const atagsEl = document.getElementById('bg-atags');
-    const clrSearchBtn = document.getElementById('bg-search-clear');
-    if (!listEl) return;
-
-    if (clrSearchBtn) clrSearchBtn.classList.toggle('on', bgSearchQuery.length > 0);
-
-    // Active category tag
-    if (atagsEl) {
-      atagsEl.innerHTML = '';
-      if (bgCatFilter) {
-        const tag = el('div', { className: 'atag' }, [
-          el('span', { className: 'eclient-dot', style: `background:${getCategoryColor(bgCatFilter)}` }),
-          `${bgCatFilter} ×`
-        ]);
-        tag.addEventListener('click', () => { bgCatFilter = ''; renderBudgetView(); });
-        atagsEl.appendChild(tag);
-      }
-    }
-
-    const q = bgSearchQuery.trim().toLowerCase();
-    const allUnified = buildUnifiedLedgerItems(periodBudget, periodOrdersIncome).filter(item => {
-      if (bgCatFilter) {
-        if (bgCatFilter === 'Заказы' && item.kind !== 'order') return false;
-        if (bgCatFilter !== 'Заказы' && item.category !== bgCatFilter) return false;
-      }
-      if (q) {
-        const hay = `${item.title} ${item.category} ${item.kind === 'order' ? 'заказы' : ''}`.toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    });
-
-    // Update tab counters
-    let cExp = 0, cInc = 0, cOrd = 0;
-    allUnified.forEach(item => {
-      if (item.kind === 'order') { cOrd++; cInc++; }
-      else if (item.type === 'income') cInc++;
-      else cExp++;
-    });
-    setText('bt-cnt-all', String(allUnified.length));
-    setText('bt-cnt-exp', String(cExp));
-    setText('bt-cnt-inc', String(cInc));
-    setText('bt-cnt-ord', String(cOrd));
-
-    document.querySelectorAll('#bg-type-tabs .ord-st-tab').forEach(btn => {
-      const on = btn.dataset.bt === bgTypeFilter;
-      btn.classList.toggle('on', on);
-      btn.setAttribute('aria-selected', String(on));
-    });
-
-    const filtered = allUnified.filter(item => {
-      if (bgTypeFilter === 'expense') return item.type === 'expense';
-      if (bgTypeFilter === 'income') return item.type === 'income';
-      if (bgTypeFilter === 'orders') return item.kind === 'order';
-      return true;
-    });
-
-    listEl.innerHTML = '';
-
-    if (!filtered.length) {
-      theadEl?.classList.add('is-hidden');
-      const empty = el('div', { className: 'empty' });
-      const emptySvg = el('div', { className: 'empty-ico' });
-      emptySvg.innerHTML = ICONS.emptyBox;
-      empty.appendChild(emptySvg);
-      empty.appendChild(el('div', { className: 'empty-title' }, ['Операций не найдено']));
-      empty.appendChild(el('div', { className: 'empty-sub' }, [
-        (periodBudget.length || periodOrdersIncome.length)
-          ? 'Попробуйте сменить вкладку, категорию или период.'
-          : 'Добавьте расход, личный доход или загрузите выписку .json.'
-      ]));
-      if (!periodBudget.length && !periodOrdersIncome.length) {
-        const ebtn = el('button', { className: 'empty-btn', type: 'button' }, ['+ Добавить операцию']);
-        ebtn.addEventListener('click', () => openBudgetModal());
-        empty.appendChild(ebtn);
-      }
-      listEl.appendChild(empty);
-      return;
-    }
-
-    theadEl?.classList.remove('is-hidden');
-    const frag = document.createDocumentFragment();
-    filtered.forEach(item => frag.appendChild(renderBudgetTableRow(item)));
-    listEl.appendChild(frag);
-  }
-
-  /* Budget Drawer Logic */
-  function setBgModalType(type) {
-    bgFormType = type === 'income' ? 'income' : 'expense';
+  function setBgFormType(tp) {
+    bgFormType = (tp === 'income' || tp === 'transfer') ? tp : 'expense';
     document.getElementById('bg-type-exp').className = 'fst-btn' + (bgFormType === 'expense' ? ' active-unpaid' : '');
     document.getElementById('bg-type-inc').className = 'fst-btn' + (bgFormType === 'income' ? ' active-paid' : '');
-    rebuildBudgetCategoryChips();
+    document.getElementById('bg-type-trf').className = 'fst-btn' + (bgFormType === 'transfer' ? ' active-sent' : '');
+    document.getElementById('bg-std-fields')?.classList.toggle('is-hidden', bgFormType === 'transfer');
+    document.getElementById('bg-trf-fields')?.classList.toggle('is-hidden', bgFormType !== 'transfer');
+    rebuildBgCatChips();
+    updateTrfRateHint();
   }
 
-  function rebuildBudgetCategoryChips() {
-    const chipsWrap = document.getElementById('bg-qchips-cat');
-    if (!chipsWrap) return;
-    const defaults = bgFormType === 'income' ? DEFAULT_INC_CATS : DEFAULT_EXP_CATS;
-    const fromHist = budgetEntries.filter(x => x.type === bgFormType && !x.isAdjustment).map(x => x.category);
-    const cats = [...new Set([...defaults, ...fromHist])];
-    const query = (document.getElementById('bg-f-cat')?.value || '').trim().toLowerCase();
-
-    chipsWrap.innerHTML = '';
-    (query ? cats.filter(c => c.toLowerCase().includes(query) && c.toLowerCase() !== query).slice(0, 7) : cats.slice(0, 7))
-      .forEach(c => {
-        const ch = el('button', { type: 'button', className: 'qchip' }, [
-          el('span', { className: 'eclient-dot', style: `background:${getCategoryColor(c)}` }), c
-        ]);
-        ch.addEventListener('click', () => {
-          const inp = document.getElementById('bg-f-cat');
-          if (inp) { inp.value = c; rebuildBudgetCategoryChips(); }
-        });
-        chipsWrap.appendChild(ch);
-      });
+  function rebuildBgCatChips() {
+    const wrap = document.getElementById('bg-qchips-cat');
+    if (!wrap) return;
+    const configured = bgMeta.categories.filter(c => c.type === (bgFormType === 'income' ? 'income' : 'expense')).map(c => c.name);
+    const fromHist = budgetEntries.filter(t => t.type === bgFormType && !t.isAdjustment).map(t => t.category);
+    const all = [...new Set([...configured, ...fromHist])].filter(Boolean);
+    wrap.innerHTML = '';
+    all.forEach(c => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'qchip';
+      b.innerHTML = `<i class="eclient-dot" style="background:${catColor(c)}"></i>${escHtml(c)}`;
+      b.onclick = () => { const inp = document.getElementById('bg-f-cat'); if (inp) inp.value = c; };
+      wrap.appendChild(b);
+    });
   }
 
+  function updateTrfRateHint() {
+    const a1 = getAcc(document.getElementById('bg-trf-from')?.value), a2 = getAcc(document.getElementById('bg-trf-to')?.value);
+    setText('bg-trf-from-cur', a1?.currency || '₽');
+    setText('bg-trf-to-cur', a2?.currency || '₽');
+    const v1 = pAmt(document.getElementById('bg-trf-from-amt')?.value || ''), v2 = pAmt(document.getElementById('bg-trf-to-amt')?.value || '');
+    const hint = document.getElementById('bg-trf-rate-hint');
+    if (!hint) return;
+    if (a1 && a2 && a1.currency !== a2.currency && v1 > 0 && v2 > 0) hint.textContent = `Курс обмена: 1 ${a1.currency} = ${Math.round((v2 / v1) * 1000) / 1000} ${a2.currency}`;
+    else if (a1 && a2 && a1.id === a2.id) hint.textContent = 'Выберите разные счета для перевода';
+    else hint.textContent = '';
+  }
+
+  function openBudgetModal(id = null) {
+    bgEditId = id;
+    const item = id ? budgetEntries.find(x => x.id === id) : null;
+    const defAcc = bgAccFilter || getPrimaryCardAccount()?.id;
+    populateAccSelect('bg-f-acc', item?.accountId || defAcc);
+    populateAccSelect('bg-trf-from', item?.accountId || defAcc);
+    populateAccSelect('bg-trf-to', item?.toAccountId || bgMeta.accounts.find(a => a.id !== defAcc)?.id || defAcc);
+    setText('bg-m-title', item ? 'Редактировать операцию' : 'Новая операция');
+    setText('bg-bsub', item ? 'Сохранить' : '+ Добавить');
+    document.getElementById('bg-bdel')?.classList.toggle('is-hidden', !item);
+    setBgFormType(item ? item.type : 'expense');
+    setText('bg-f-cur-lbl', getAcc(document.getElementById('bg-f-acc')?.value)?.currency || baseCur);
+    document.getElementById('bg-f-amt').value = item && item.type !== 'transfer' ? String(item.amount) : '';
+    document.getElementById('bg-f-cat').value = item && item.type !== 'transfer' ? (item.category || '') : '';
+    document.getElementById('bg-f-date').value = item?.date || today();
+    document.getElementById('bg-trf-from-amt').value = item && item.type === 'transfer' ? String(item.amount) : '';
+    document.getElementById('bg-trf-to-amt').value = item && item.type === 'transfer' ? String(item.toAmount ?? item.amount) : '';
+    document.getElementById('bg-trf-date').value = item?.date || today();
+    document.getElementById('bg-f-note').value = item?.note || '';
+    setText('bg-ahint', '');
+    updateTrfRateHint();
+    openBgModal('bg-mov');
+    setTimeout(() => document.getElementById(bgFormType === 'transfer' ? 'bg-trf-from-amt' : 'bg-f-amt')?.focus(), 70);
+  }
   window.openBudgetModal = openBudgetModal;
-  function openBudgetModal(editItemId = null, forceTplMode = false) {
-    bgEditId = editItemId;
-    const catInp = document.getElementById('bg-f-cat');
-    const amtInp = document.getElementById('bg-f-amt');
-    const curSel = document.getElementById('bg-f-cur');
-    const noteInp = document.getElementById('bg-f-note');
-    const dateInp = document.getElementById('bg-f-date');
-    const tplChk = document.getElementById('bg-f-istpl');
-    const delBtn = document.getElementById('bg-bdel');
-    const subBtn = document.getElementById('bg-bsub');
-    const hint = document.getElementById('bg-ahint');
-
-    if (hint) { hint.textContent = ''; hint.className = 'ahint'; }
-    if (catInp) catInp.style.borderColor = '';
-    if (amtInp) amtInp.style.borderColor = '';
-
-    if (editItemId) {
-      const item = budgetEntries.find(x => x.id === editItemId);
-      if (!item) return;
-      setBgModalType(item.type);
-      setText('bg-m-title', 'Редактирование операции');
-      catInp.value = item.category;
-      amtInp.value = String(item.amount);
-      curSel.value = item.currency;
-      noteInp.value = item.note || '';
-      dateInp.value = item.date || today();
-      tplChk.checked = false;
-      delBtn.classList.remove('is-hidden');
-      subBtn.textContent = 'Сохранить';
-    } else {
-      setBgModalType('expense');
-      setText('bg-m-title', forceTplMode ? 'Новый быстрый шаблон' : 'Новая операция');
-      catInp.value = '';
-      amtInp.value = '';
-      curSel.value = baseCur;
-      noteInp.value = '';
-      dateInp.value = today();
-      tplChk.checked = Boolean(forceTplMode);
-      delBtn.classList.add('is-hidden');
-      subBtn.textContent = '+ Добавить';
-    }
-
-    document.getElementById('bg-mov').classList.add('on');
-    setTimeout(() => catInp?.focus(), 70);
-  }
-
-  function closeBudgetModal() {
-    bgEditId = null;
-    document.getElementById('bg-mov').classList.remove('on');
-  }
 
   function submitBudgetForm() {
-    const catInp = document.getElementById('bg-f-cat');
-    const amtInp = document.getElementById('bg-f-amt');
-    const curSel = document.getElementById('bg-f-cur');
-    const noteInp = document.getElementById('bg-f-note');
-    const dateInp = document.getElementById('bg-f-date');
-    const tplChk = document.getElementById('bg-f-istpl');
-    const hint = document.getElementById('bg-ahint');
-
-    const category = (catInp?.value || '').trim();
-    const parsedAmt = pAmt(amtInp?.value || '');
-    const currency = curSel?.value || baseCur;
-    const note = (noteInp?.value || '').trim();
-    const date = dateInp?.value || today();
-
-    if (!category || isNaN(parsedAmt) || parsedAmt <= 0) {
-      if (catInp) catInp.style.borderColor = !category ? 'var(--danger)' : '';
-      if (amtInp) amtInp.style.borderColor = (isNaN(parsedAmt) || parsedAmt <= 0) ? 'var(--danger)' : '';
-      if (hint && parsedAmt <= 0) { hint.textContent = 'Введите сумму больше нуля'; hint.className = 'ahint err'; }
-      return;
-    }
-
+    const note = (document.getElementById('bg-f-note')?.value || '').trim();
     const now = Date.now();
-    if (tplChk && tplChk.checked) {
-      const exists = budgetRecurring.some(t => t.category === category && t.amount === parsedAmt && t.note === note);
-      if (!exists) {
-        const newTpl = { id: gid(), type: bgFormType, category, amount: parsedAmt, currency, note, updatedAt: now };
-        budgetRecurring.push(newTpl);
-      }
-    }
-
-    const isAdj = category === 'Корректировка';
-
-    if (bgEditId) {
-      const item = budgetEntries.find(x => x.id === bgEditId);
-      if (item) {
-        item.type = bgFormType;
-        item.category = category;
-        item.amount = parsedAmt;
-        item.currency = currency;
-        item.note = note;
-        item.date = date;
-        item.updatedAt = now;
-        if (isAdj) item.isAdjustment = true;
-        else delete item.isAdjustment;
-        _flashIds.add(item.id);
-      }
+    if (bgFormType === 'transfer') {
+      const fromId = document.getElementById('bg-trf-from').value, toId = document.getElementById('bg-trf-to').value;
+      const a1 = getAcc(fromId), a2 = getAcc(toId);
+      const v1 = pAmt(document.getElementById('bg-trf-from-amt').value);
+      let v2 = pAmt(document.getElementById('bg-trf-to-amt').value);
+      if (a1.id === a2.id) { showToast('Выберите разные счета'); return; }
+      if (isNaN(v1) || v1 <= 0) { showToast('Укажите сумму списания'); return; }
+      if (a1.currency === a2.currency && (isNaN(v2) || v2 <= 0)) v2 = v1;
+      if (isNaN(v2) || v2 <= 0) { showToast('Укажите сумму зачисления'); return; }
+      const rec = { id: bgEditId || gid(), type: 'transfer', accountId: fromId, toAccountId: toId, amount: v1, currency: a1.currency, toAmount: v2, toCurrency: a2.currency, category: 'Перевод', note, date: document.getElementById('bg-trf-date').value || today(), updatedAt: now };
+      if (bgEditId) { const i = budgetEntries.findIndex(x => x.id === bgEditId); if (i >= 0) budgetEntries[i] = rec; }
+      else budgetEntries.unshift(rec);
     } else {
-      const newId = gid();
-      const newEntry = { id: newId, type: bgFormType, category, amount: parsedAmt, currency, note, date, updatedAt: now };
-      if (isAdj) newEntry.isAdjustment = true;
-      budgetEntries.unshift(newEntry);
-      _flashIds.add(newId);
+      const acc = getAcc(document.getElementById('bg-f-acc').value);
+      const v = pAmt(document.getElementById('bg-f-amt').value);
+      const cat = (document.getElementById('bg-f-cat').value || '').trim() || (bgFormType === 'income' ? 'Прочее' : 'Расход');
+      if (isNaN(v) || v <= 0) { showToast('Введите сумму больше нуля'); return; }
+      const rec = { id: bgEditId || gid(), type: bgFormType, accountId: acc.id, amount: v, currency: acc.currency, category: cat, note, date: document.getElementById('bg-f-date').value || today(), updatedAt: now };
+      if (bgEditId) { const i = budgetEntries.findIndex(x => x.id === bgEditId); if (i >= 0) budgetEntries[i] = rec; }
+      else budgetEntries.unshift(rec);
     }
-
-    saveBudgetState();
-    closeBudgetModal();
-    renderBudgetView();
+    saveBudgetState(); closeBgModal('bg-mov'); renderBudgetView();
   }
 
-  function deleteCurrentBudgetEntry() {
-    if (!bgEditId) return;
-    const targetId = bgEditId;
-    const snapshot = budgetEntries.map(x => ({ ...x }));
-    recordDeletedIds([targetId]);
-    budgetEntries = budgetEntries.filter(x => x.id !== targetId);
-    saveBudgetState();
-    closeBudgetModal();
-    renderBudgetView();
-    showToast('Запись удалена', () => {
-      deletedIds.delete(String(targetId));
-      lsS('ff_deleted_ids', JSON.stringify([...deletedIds]));
-      budgetEntries = snapshot;
-      saveBudgetState();
-      renderBudgetView();
+  function openAccModal(id = null) {
+    editAccId = id;
+    const acc = id ? getAcc(id) : null;
+    setText('bg-acc-title', acc ? 'Редактировать счёт' : 'Новый счёт');
+    document.getElementById('bg-acc-name').value = acc?.name || '';
+    document.getElementById('bg-acc-cur').value = acc?.currency || baseCur;
+    document.getElementById('bg-acc-open').value = acc ? String(acc.openingBalance || 0) : '0';
+    document.getElementById('bg-acc-del')?.classList.toggle('is-hidden', !acc || bgMeta.accounts.length <= 1);
+    openBgModal('bg-acc-mov');
+  }
+
+  function openReconcileModal(id) {
+    recAccId = id;
+    const acc = getAcc(id), curBal = getAccountBalance(id);
+    setText('bg-adj-title', `Сверка · ${acc.name}`);
+    setText('bg-adj-cur-val', fmtCur(curBal, acc.currency));
+    setText('bg-adj-cur-lbl', acc.currency);
+    document.getElementById('bg-adj-actual').value = String(curBal);
+    openBgModal('bg-adj-mov');
+    setTimeout(() => document.getElementById('bg-adj-actual')?.select(), 60);
+  }
+
+  function renderSubsModal() {
+    const list = document.getElementById('bg-subs-list');
+    if (!list) return;
+    list.innerHTML = '';
+    const todayDay = new Date().getDate();
+    let totalBase = 0;
+    const sorted = [...budgetRecurring].sort((a, b) => a.dayOfMonth - b.dayOfMonth);
+    sorted.forEach(s => {
+      totalBase += toBaseSafe(s.amount, s.currency);
+      const diff = (s.dayOfMonth - todayDay + 31) % 31;
+      const isSoon = diff <= 7;
+      const item = document.createElement('div');
+      item.className = 'bg-sub-item' + (isSoon ? ' soon' : '');
+      item.innerHTML = `
+        <div class="bg-sub-left">
+          <div class="bg-sub-name"><i class="eclient-dot" style="background:${catColor(s.category)}"></i>${escHtml(s.name)}</div>
+          <div class="bg-sub-meta">${s.dayOfMonth}-го · ${escHtml(getAcc(s.accountId)?.name || '')}${isSoon ? (diff === 0 ? ' · сегодня' : ` · через ${diff} дн.`) : ''}</div>
+        </div>
+        <div class="bg-sub-right">
+          <span class="bg-sub-amt">${fmtCur(s.amount, s.currency)}</span>
+          <button type="button" class="bg-mini-btn blue" data-act="pay">Провести</button>
+          <button type="button" class="bg-mini-btn" data-act="edit">⋯</button>
+        </div>
+      `;
+      item.querySelector('[data-act="pay"]').onclick = () => {
+        const snap = budgetEntries.map(x => ({ ...x }));
+        const nid = gid();
+        budgetEntries.unshift({ id: nid, type: 'expense', accountId: s.accountId, amount: s.amount, currency: s.currency, category: s.category || 'Подписки', note: s.name, date: today(), updatedAt: Date.now() });
+        saveBudgetState(); renderBudgetView();
+        showToast(`Проведено: ${s.name} (${fmtCur(s.amount, s.currency)})`, () => { recordDeletedIds([nid]); budgetEntries = snap; saveBudgetState(); renderBudgetView(); });
+      };
+      item.querySelector('[data-act="edit"]').onclick = () => openSubEditModal(s.id);
+      list.appendChild(item);
+    });
+    if (!sorted.length) list.innerHTML = '<div class="empty"><div class="empty-title">Нет подписок</div></div>';
+    setText('bg-subs-sub', `Фикс-нагрузка: ${fmtB(totalBase)} / мес`);
+  }
+
+  function openSubEditModal(id = null) {
+    editSubId = id;
+    const s = id ? budgetRecurring.find(x => x.id === id) : null;
+    populateAccSelect('bg-sub-acc', s?.accountId || getPrimaryCardAccount()?.id);
+    setText('bg-sub-edit-title', s ? 'Редактировать подписку' : 'Новая подписка');
+    document.getElementById('bg-sub-name').value = s?.name || '';
+    document.getElementById('bg-sub-day').value = s?.dayOfMonth || 1;
+    document.getElementById('bg-sub-amt').value = s ? String(s.amount) : '';
+    document.getElementById('bg-sub-cat').value = s?.category || 'Подписки';
+    setText('bg-sub-cur', getAcc(document.getElementById('bg-sub-acc').value)?.currency || baseCur);
+    document.getElementById('bg-sub-del')?.classList.toggle('is-hidden', !s);
+    openBgModal('bg-sub-edit-mov');
+  }
+
+  function openBgCfgModal(tab = 'cats') {
+    cfgTab = tab;
+    document.getElementById('bg-cfg-limit').value = bgMeta.monthlyLimit > 0 ? String(bgMeta.monthlyLimit) : '';
+    setText('bg-cfg-lim-cur', baseCur);
+    syncBgCfgTabs();
+    renderBgCatManager();
+    openBgModal('bg-cfg-mov');
+  }
+
+  function syncBgCfgTabs() {
+    document.querySelectorAll('[data-bg-ctab]').forEach(b => b.classList.toggle('on', b.dataset.bgCtab === cfgTab));
+    document.getElementById('bg-cfg-pane-cats')?.classList.toggle('is-hidden', cfgTab !== 'cats');
+    document.getElementById('bg-cfg-pane-lim')?.classList.toggle('is-hidden', cfgTab !== 'lim');
+  }
+
+  function renderBgCatManager() {
+    document.getElementById('bg-cm-exp').className = 'fst-btn' + (cmType === 'expense' ? ' active-unpaid' : '');
+    document.getElementById('bg-cm-inc').className = 'fst-btn' + (cmType === 'income' ? ' active-paid' : '');
+    const list = document.getElementById('bg-cm-list');
+    if (!list) return;
+    list.innerHTML = '';
+    const items = bgMeta.categories.filter(c => c.type === cmType);
+    items.forEach(c => {
+      const row = document.createElement('div');
+      row.className = 'bg-cat-mgr-row';
+      row.innerHTML = `<div class="bg-cat-mgr-l"><i class="eclient-dot" style="background:${c.color}"></i><span>${escHtml(c.name)}</span></div><button type="button" class="bg-cat-mgr-del" title="Удалить">×</button>`;
+      row.querySelector('.bg-cat-mgr-del').onclick = () => {
+        bgMeta.categories = bgMeta.categories.filter(x => !(x.type === cmType && x.name === c.name));
+        saveBudgetState(); renderBgCatManager(); rebuildBgCatChips(); renderBudgetView();
+      };
+      list.appendChild(row);
+    });
+    if (!items.length) list.innerHTML = '<div class="empty" style="padding:18px;">Нет категорий</div>';
+
+    const sw = document.getElementById('bg-cm-swatches');
+    sw.innerHTML = '';
+    PALETTE.forEach(col => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'bg-swatch' + (cmColor === col ? ' on' : '');
+      b.style.background = col;
+      b.onclick = () => { cmColor = col; renderBgCatManager(); };
+      sw.appendChild(b);
     });
   }
 
-  function bindBudgetEvents() {
-    // Sub-view switcher ([ Операции | Категории ])
-    document.getElementById('bg-sub-list')?.addEventListener('click', () => switchBudgetSubView('list'));
-    document.getElementById('bg-sub-cats')?.addEventListener('click', () => switchBudgetSubView('cats'));
+  function renderGoalSwatches() {
+    const sw = document.getElementById('bg-goal-swatches');
+    if (!sw) return;
+    sw.innerHTML = '';
+    PALETTE.forEach(col => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'bg-swatch' + (goalColor === col ? ' on' : '');
+      b.style.background = col;
+      b.onclick = () => { goalColor = col; renderGoalSwatches(); };
+      sw.appendChild(b);
+    });
+  }
 
-    // Delegated clicks on full-width ledger table
-    document.getElementById('bg-list')?.addEventListener('click', ev => {
-      const catBtn = ev.target.closest('[data-act="bg-cat"]');
-      if (catBtn) {
-        ev.stopPropagation();
-        const c = catBtn.dataset.cat || '';
-        if (catBtn.dataset.isOrd === '1') {
-          bgTypeFilter = (bgTypeFilter === 'orders') ? 'all' : 'orders';
-        } else {
-          bgCatFilter = (bgCatFilter === c) ? '' : c;
+  function openGoalModal(id = null) {
+    editGoalId = id;
+    const g = id ? bgMeta.goals.find(x => x.id === id) : null;
+    goalColor = g?.color || PALETTE[bgMeta.goals.length % PALETTE.length];
+    setText('bg-goal-title', g ? 'Редактировать цель' : 'Новая цель');
+    document.getElementById('bg-goal-name').value = g?.name || '';
+    document.getElementById('bg-goal-cur').value = g?.currency || baseCur;
+    document.getElementById('bg-goal-saved').value = g ? String(g.saved || 0) : '0';
+    document.getElementById('bg-goal-target').value = g ? String(g.target || '') : '';
+    document.getElementById('bg-goal-note').value = g?.note || '';
+    document.getElementById('bg-goal-del')?.classList.toggle('is-hidden', !g);
+    renderGoalSwatches();
+    openBgModal('bg-goal-mov');
+  }
+
+  function syncGoalOpUI() {
+    const isAdd = gopMode === 'add';
+    const g = bgMeta.goals.find(x => x.id === gopGoalId);
+    document.getElementById('bg-gop-add').className = 'fst-btn' + (isAdd ? ' active-paid' : '');
+    document.getElementById('bg-gop-sub').className = 'fst-btn' + (!isAdd ? ' active-unpaid' : '');
+    setText('bg-gop-title', `${isAdd ? 'Пополнить' : 'Снять'} · ${g?.name || ''}`);
+    setText('bg-gop-acc-lbl', isAdd ? 'Списать со счёта' : 'Зачислить на счёт');
+    setText('bg-gop-save', isAdd ? 'Пополнить' : 'Снять');
+    const accVal = document.getElementById('bg-gop-acc').value;
+    setText('bg-gop-cur', accVal === '__none__' ? (g?.currency || baseCur) : (getAcc(accVal)?.currency || baseCur));
+  }
+
+  function openGoalOpModal(id, mode = 'add') {
+    gopGoalId = id;
+    gopMode = mode === 'sub' ? 'sub' : 'add';
+    const g = bgMeta.goals.find(x => x.id === id);
+    if (!g) return;
+    const sel = document.getElementById('bg-gop-acc');
+    sel.innerHTML = bgMeta.accounts.map(a => `<option value="${a.id}">${escHtml(a.name)} (${a.currency})</option>`).join('') +
+      `<option value="__none__">Без привязки к счёту</option>`;
+    const matchAcc = bgMeta.accounts.find(a => a.currency === g.currency);
+    sel.value = matchAcc ? matchAcc.id : (bgMeta.accounts[0]?.id || '__none__');
+    document.getElementById('bg-gop-amt').value = '';
+    document.getElementById('bg-gop-date').value = today();
+    syncGoalOpUI();
+    openBgModal('bg-gop-mov');
+    setTimeout(() => document.getElementById('bg-gop-amt')?.focus(), 60);
+  }
+
+  function openBgPrompt(title, lbl, val, onOk, onClear = null) {
+    prOkCb = onOk; prClearCb = onClear;
+    setText('bg-pr-title', title);
+    setText('bg-pr-lbl', lbl);
+    document.getElementById('bg-pr-inp').value = val || '';
+    document.getElementById('bg-pr-clear')?.classList.toggle('is-hidden', !onClear);
+    openBgModal('bg-pr-mov');
+    setTimeout(() => document.getElementById('bg-pr-inp')?.focus(), 60);
+  }
+
+  function parseAndImportBudgetText(rawText, accId) {
+    const trimmed = String(rawText || '').trim();
+    if (!trimmed) return;
+    const acc = getAcc(accId);
+    const sigs = new Set(budgetEntries.map(t => `${t.date}|${t.amount}|${t.note}`));
+    let added = 0;
+
+    if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+      try {
+        const parsed = JSON.parse(trimmed);
+        const list = Array.isArray(parsed) ? parsed : (parsed.budgetEntries || parsed.transactions || []);
+        if (Array.isArray(list) && list.length) {
+          list.forEach(x => {
+            const amt = Number(x.amount); if (!(amt > 0)) return;
+            const dt = String(x.date || today()).slice(0, 10), nt = String(x.note || '').trim();
+            const sig = `${dt}|${amt}|${nt}`; if (sigs.has(sig)) return; sigs.add(sig);
+            budgetEntries.unshift({
+              id: gid(), type: x.type === 'income' ? 'income' : 'expense',
+              accountId: x.accountId && bgMeta.accounts.some(a => a.id === x.accountId) ? x.accountId : acc.id,
+              amount: Math.round(amt * 100) / 100, currency: CURS.includes(x.currency) ? x.currency : acc.currency,
+              category: String(x.category || 'Прочее').trim(), note: nt, date: dt, updatedAt: Date.now()
+            });
+            added++;
+          });
+          saveBudgetState(); closeBgModal('bg-imp-mov'); renderBudgetView();
+          showToast(`Импортировано операций: ${added}`); return;
         }
-        renderBudgetView();
-        return;
-      }
-      const row = ev.target.closest('.bg-row');
-      if (!row) return;
-      if (row.dataset.bgId) {
-        openBudgetModal(row.dataset.bgId);
-      } else if (row.dataset.ordId && typeof window.openOrderEditDrawer === 'function') {
-        window.openOrderEditDrawer(row.dataset.ordId);
-      }
+      } catch (e) {}
+    }
+
+    trimmed.split(/\r?\n/).map(l => l.trim()).filter(Boolean).forEach(line => {
+      const sep = line.includes('\t') ? '\t' : (line.includes(';') ? ';' : ',');
+      const cols = line.split(sep).map(c => c.replace(/^"|"$/g, '').trim());
+      if (cols.length < 2) return;
+      let dateStr = '', amtVal = NaN, cat = '', note = '';
+      cols.forEach(c => {
+        if (!dateStr && /^\d{4}-\d{2}-\d{2}/.test(c)) { dateStr = c.slice(0, 10); return; }
+        if (!dateStr && /^\d{2}\.\d{2}\.\d{4}/.test(c)) { const [dd, mm, yy] = c.slice(0, 10).split('.'); dateStr = `${yy}-${mm}-${dd}`; return; }
+        const numTest = parseFloat(c.replace(/\s+/g, '').replace(',', '.').replace(/[₽$€]/g, ''));
+        if (isNaN(amtVal) && !isNaN(numTest) && /^[-+−]?\s*[\d\s.,]+[₽$€]?$/.test(c)) { amtVal = c.trim().startsWith('−') ? -Math.abs(numTest) : numTest; return; }
+        if (!cat && c) cat = c; else if (c) note = note ? `${note} · ${c}` : c;
+      });
+      if (isNaN(amtVal) || amtVal === 0) return;
+      const dt = dateStr || today(), absAmt = Math.round(Math.abs(amtVal) * 100) / 100;
+      const sig = `${dt}|${absAmt}|${note || cat}`; if (sigs.has(sig)) return; sigs.add(sig);
+      budgetEntries.unshift({
+        id: gid(), type: amtVal > 0 ? 'income' : 'expense', accountId: acc.id, amount: absAmt, currency: acc.currency,
+        category: cat || (amtVal > 0 ? 'Прочее' : 'Расход'), note, date: dt, updatedAt: Date.now()
+      });
+      added++;
     });
+    saveBudgetState(); closeBgModal('bg-imp-mov'); renderBudgetView();
+    showToast(added ? `Импортировано операций: ${added}` : 'Новых операций не найдено');
+  }
 
-    // Currency cycle strictly on the net balance number
-    document.getElementById('bg-val-net')?.addEventListener('click', e => { e.stopPropagation(); cycleBaseCur(); });
+  /* ── CLOUD SYNC & VAULT HOOKS ── */
+  window._restoreBudgetFromVault = (vEntries, vRecur, vMeta) => {
+    if (vMeta && typeof vMeta === 'object' && (!bgMeta.updatedAt || (Number(vMeta.updatedAt) || 0) > bgMeta.updatedAt)) {
+      bgMeta = normalizeMeta(vMeta);
+      lsS(LS_META, JSON.stringify(bgMeta));
+    }
+    if (budgetEntries.length === 0 && Array.isArray(vEntries) && vEntries.length > 0) {
+      budgetEntries = normalizeBudgetList(vEntries, bgMeta.accounts);
+      window._budgetEntries = budgetEntries;
+      lsS(LS_ENTRIES, JSON.stringify(budgetEntries));
+    }
+    if (budgetRecurring.length === 0 && Array.isArray(vRecur) && vRecur.length > 0) {
+      budgetRecurring = normalizeSubsList(vRecur, bgMeta.accounts);
+      window._budgetRecurring = budgetRecurring;
+      lsS(LS_RECUR, JSON.stringify(budgetRecurring));
+    }
+    renderBudgetView();
+  };
 
-    // KPI Card filter clicks
-    const toggleTypeFilter = target => {
-      bgTypeFilter = (bgTypeFilter === target) ? 'all' : target;
-      renderBudgetView();
+  window._mergeCloudBudget = (cEntries, cRecur, delIdsArr = [], preferLocalOnTie = false, cMeta = null) => {
+    const delSet = new Set(Array.isArray(delIdsArr) ? delIdsArr.map(String) : []);
+    if (cMeta && typeof cMeta === 'object') {
+      const cNorm = normalizeMeta(cMeta);
+      if ((cNorm.updatedAt || 0) > (bgMeta.updatedAt || 0) || (!preferLocalOnTie && (cNorm.updatedAt || 0) >= (bgMeta.updatedAt || 0))) {
+        bgMeta = cNorm;
+        lsS(LS_META, JSON.stringify(bgMeta));
+      }
+    }
+    if (Array.isArray(cEntries)) {
+      const normCloud = normalizeBudgetList(cEntries, bgMeta.accounts);
+      budgetEntries = mergeRecordsByUpdatedAt(budgetEntries, normCloud, delSet, preferLocalOnTie);
+      window._budgetEntries = budgetEntries;
+      lsS(LS_ENTRIES, JSON.stringify(budgetEntries));
+    }
+    if (Array.isArray(cRecur)) {
+      const normRecur = normalizeSubsList(cRecur, bgMeta.accounts);
+      budgetRecurring = mergeRecordsByUpdatedAt(budgetRecurring, normRecur, delSet, preferLocalOnTie);
+      window._budgetRecurring = budgetRecurring;
+      lsS(LS_RECUR, JSON.stringify(budgetRecurring));
+    }
+    renderBudgetView();
+  };
+
+  window._importBudgetData = (newEntries, newRecur, replaceMode = true, silent = false, newMeta = null) => {
+    if (newMeta && typeof newMeta === 'object') {
+      bgMeta = normalizeMeta(newMeta);
+      lsS(LS_META, JSON.stringify(bgMeta));
+    }
+    const normE = normalizeBudgetList(newEntries, bgMeta.accounts);
+    const normR = normalizeSubsList(newRecur, bgMeta.accounts);
+    let added = normE.length;
+    if (replaceMode) {
+      budgetEntries = normE;
+      if (Array.isArray(newRecur)) budgetRecurring = normR;
+    } else {
+      const exIds = new Set(budgetEntries.map(x => x.id));
+      const fresh = normE.filter(x => !exIds.has(x.id));
+      added = fresh.length;
+      budgetEntries = [...fresh, ...budgetEntries];
+      const exR = new Set(budgetRecurring.map(x => x.id));
+      budgetRecurring = [...budgetRecurring, ...normR.filter(x => !exR.has(x.id))];
+    }
+    saveBudgetState(silent);
+    renderBudgetView();
+    return { added };
+  };
+
+  /* ── EVENT BINDINGS ── */
+  function bindBudgetEvents() {
+    document.getElementById('bg-sub-ops')?.addEventListener('click', () => switchBudgetSubView('ops'));
+    document.getElementById('bg-sub-sav')?.addEventListener('click', () => switchBudgetSubView('sav'));
+    document.getElementById('bg-sub-an')?.addEventListener('click', () => switchBudgetSubView('an'));
+    document.getElementById('bg-period-btn')?.addEventListener('click', e => { e.stopPropagation(); toggleSharedPeriodDd('bg-period-dd', 'bg-period-btn'); });
+
+    document.getElementById('btn-bg-add')?.addEventListener('click', () => openBudgetModal(null));
+    document.getElementById('btn-bg-subs')?.addEventListener('click', () => { renderSubsModal(); openBgModal('bg-subs-mov'); });
+    document.getElementById('btn-bg-sub-add')?.addEventListener('click', () => openSubEditModal(null));
+    document.getElementById('btn-bg-cfg')?.addEventListener('click', () => openBgCfgModal('cats'));
+    document.getElementById('btn-bg-manage-cats')?.addEventListener('click', () => openBgCfgModal('cats'));
+    document.getElementById('bg-mm-lim-cell')?.addEventListener('click', () => openBgCfgModal('lim'));
+
+    ['bg-mm-inc-cell', 'bg-mm-exp-cell', 'bg-mm-flow-cell', 'bg-sav-tot-cell', 'bg-sav-tgt-cell', 'bg-sav-rem-cell', 'bg-sav-mo-cell']
+      .forEach(id => document.getElementById(id)?.addEventListener('click', cycleBaseCur));
+
+    const openImp = () => {
+      populateAccSelect('bg-imp-acc', bgAccFilter || getPrimaryCardAccount()?.id);
+      document.getElementById('bg-imp-paste').value = '';
+      openBgModal('bg-imp-mov');
     };
-    const incCard = document.getElementById('bg-tile-inc');
-    const expCard = document.getElementById('bg-kpi-exp-card');
-    incCard?.addEventListener('click', () => toggleTypeFilter('income'));
-    expCard?.addEventListener('click', () => toggleTypeFilter('expense'));
-    incCard?.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleTypeFilter('income'); } });
-    expCard?.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleTypeFilter('expense'); } });
-
-    // Type tabs above table
-    document.querySelectorAll('#bg-type-tabs .ord-st-tab').forEach(btn => {
-      btn.addEventListener('click', () => {
-        bgTypeFilter = btn.dataset.bt || 'all';
-        renderBudgetView();
-      });
+    document.getElementById('btn-bg-imp')?.addEventListener('click', openImp);
+    document.getElementById('btn-bg-imp-mob')?.addEventListener('click', openImp);
+    document.getElementById('bg-imp-paste-btn')?.addEventListener('click', () => parseAndImportBudgetText(document.getElementById('bg-imp-paste').value, document.getElementById('bg-imp-acc').value));
+    document.getElementById('bg-imp-file-btn')?.addEventListener('click', () => document.getElementById('bg-imp-file-inp')?.click());
+    document.getElementById('bg-imp-file-inp')?.addEventListener('change', e => {
+      const f = e.target.files?.[0]; if (!f) return;
+      const r = new FileReader(); r.onload = ev => parseAndImportBudgetText(ev.target.result, document.getElementById('bg-imp-acc').value);
+      r.readAsText(f); e.target.value = '';
     });
 
-    // Category dropdown above table
-    document.getElementById('bg-cat-dd-btn')?.addEventListener('click', e => {
-      e.stopPropagation();
-      toggleBgCatDropdown();
+    const sInp = document.getElementById('bg-search'), sClr = document.getElementById('bg-search-clear');
+    sInp?.addEventListener('input', () => {
+      bgSearchQ = sInp.value;
+      sClr?.classList.toggle('on', Boolean(bgSearchQ));
+      if (bgSubView !== 'ops') switchBudgetSubView('ops'); else renderOpsSubView();
     });
+    sClr?.addEventListener('click', () => { if (sInp) sInp.value = ''; bgSearchQ = ''; sClr.classList.remove('on'); renderOpsSubView(); });
 
-    document.getElementById('btn-bg-add')?.addEventListener('click', () => openBudgetModal());
-    document.getElementById('btn-bg-imp')?.addEventListener('click', trigImport);
-    document.getElementById('btn-bg-imp-mob')?.addEventListener('click', trigImport);
-    document.getElementById('btn-bg-add-tpl')?.addEventListener('click', () => openBudgetModal(null, true));
-    document.getElementById('bg-m-close')?.addEventListener('click', closeBudgetModal);
-    document.getElementById('bg-mov')?.addEventListener('click', e => { if (e.target === document.getElementById('bg-mov')) closeBudgetModal(); });
+    document.querySelectorAll('#bg-type-tabs .ord-st-tab').forEach(b => b.addEventListener('click', () => { bgTypeFilter = b.dataset.bt; renderOpsSubView(); }));
+    document.querySelectorAll('[data-bg-cm]').forEach(b => b.addEventListener('click', () => { bgChartMode = b.dataset.bgCm; renderAnalyticsSubView(); }));
 
-    document.getElementById('bg-type-exp')?.addEventListener('click', () => setBgModalType('expense'));
-    document.getElementById('bg-type-inc')?.addEventListener('click', () => setBgModalType('income'));
-    document.getElementById('bg-bsub')?.addEventListener('click', submitBudgetForm);
-    document.getElementById('bg-bdel')?.addEventListener('click', deleteCurrentBudgetEntry);
-
-    document.getElementById('bg-tpl-save-row')?.addEventListener('click', e => {
-      if (e.target.tagName !== 'INPUT') {
-        const chk = document.getElementById('bg-f-istpl');
-        if (chk) chk.checked = !chk.checked;
-      }
-    });
-
-    document.getElementById('bg-f-cat')?.addEventListener('input', rebuildBudgetCategoryChips);
-    document.getElementById('bg-f-amt')?.addEventListener('input', () => {
-      const v = document.getElementById('bg-f-amt').value;
-      const h = document.getElementById('bg-ahint');
-      if (!h) return;
-      const parsed = pAmt(v);
-      if (/[+\-*/()]/.test(v) && !isNaN(parsed) && parsed > 0) {
-        h.textContent = `= ${parsed.toLocaleString('ru-RU')}`;
-        h.className = 'ahint';
-      } else {
-        h.textContent = '';
-      }
-    });
-
-    document.getElementById('bg-mov')?.addEventListener('keydown', e => {
-      if (e.key === 'Enter') {
-        if (e.target.tagName === 'TEXTAREA' && !e.metaKey && !e.ctrlKey) return;
-        e.preventDefault(); submitBudgetForm();
-      }
-    });
-
-    const bgSearchInp = document.getElementById('bg-search');
-    bgSearchInp?.addEventListener('input', e => {
-      bgSearchQuery = e.target.value || '';
-      if (bgSubView !== 'list') switchBudgetSubView('list');
-      renderBudgetTable(budgetEntries.filter(x => matchesPeriod(x.date)), getNetPaidOrdersInPeriod());
-    });
-    document.getElementById('bg-search-clear')?.addEventListener('click', () => {
-      bgSearchQuery = '';
-      if (bgSearchInp) { bgSearchInp.value = ''; bgSearchInp.focus(); }
-      renderBudgetTable(budgetEntries.filter(x => matchesPeriod(x.date)), getNetPaidOrdersInPeriod());
-    });
-    document.getElementById('bg-clear-cat')?.addEventListener('click', () => { bgCatFilter = ''; renderBudgetView(); });
-
-    // Shared Period Dropdown in Budget Toolbar
-    document.getElementById('bg-period-btn')?.addEventListener('click', e => {
-      e.stopPropagation();
-      toggleSharedPeriodDd('bg-period-dd', 'bg-period-btn');
-    });
-
-    /* Balance Reconciliation / Adjustment Modal */
-    function getDefaultAdjustmentDate() {
-      const td = today();
-      if (matchesPeriod(td)) return td;
-      const eff = effectiveYm();
-      if (eff && eff !== 'all' && eff.length === 7) return `${eff}-01`;
-      return td;
-    }
-
-    function getCurrentBalanceInCurrency(targetCur) {
-      const periodOrdersIncome = getNetPaidOrdersInPeriod();
-      const periodBudget = budgetEntries.filter(x => matchesPeriod(x.date));
-      const allInc = [...periodOrdersIncome, ...periodBudget.filter(x => x.type === 'income')];
-      const allExp = periodBudget.filter(x => x.type === 'expense');
-
-      const toTarget = (amt, cur) => {
-        if (cur === targetCur) return amt;
-        const inBase = toB(amt, cur);
-        if (inBase === null) return null;
-        if (targetCur === baseCur) return inBase;
-        const rBack = rates[rateKey(targetCur, baseCur)];
-        return (rBack && rBack > 0) ? Math.round((inBase / rBack) * 100) / 100 : null;
-      };
-
-      let sum = 0;
-      for (const item of allInc) { const v = toTarget(item.amount, item.currency); if (v === null) return null; sum += v; }
-      for (const item of allExp) { const v = toTarget(item.amount, item.currency); if (v === null) return null; sum -= v; }
-      return Math.round(sum * 100) / 100;
-    }
-
-    function updateAdjPreview() {
-      const curSel = document.getElementById('bg-adj-cur');
-      const actInp = document.getElementById('bg-adj-actual');
-      const curValEl = document.getElementById('bg-adj-cur-val');
-      const deltaEl = document.getElementById('bg-adj-delta-val');
-      if (!curSel || !actInp || !curValEl || !deltaEl) return;
-
-      const c = curSel.value || baseCur;
-      const curBal = getCurrentBalanceInCurrency(c);
-      curValEl.textContent = curBal !== null ? fmtCur(curBal, c) : 'Нет курса';
-
-      const parsedActual = pAmt(actInp.value);
-      if (curBal === null || isNaN(parsedActual)) {
-        deltaEl.textContent = '—';
-        deltaEl.className = 'bg-adj-diff-val';
-        return;
-      }
-      const delta = Math.round((parsedActual - curBal) * 100) / 100;
-      if (Math.abs(delta) < 0.01) {
-        deltaEl.textContent = `0 ${c} (сходится)`;
-        deltaEl.className = 'bg-adj-diff-val';
-      } else {
-        deltaEl.textContent = `${delta > 0 ? '+' : '−'}${fmtCur(Math.abs(delta), c)}`;
-        deltaEl.className = 'bg-adj-diff-val ' + (delta > 0 ? 'pos' : 'neg');
-      }
-    }
-
-    function openBalanceAdjModal() {
-      const curSel = document.getElementById('bg-adj-cur');
-      const actInp = document.getElementById('bg-adj-actual');
-      const dateInp = document.getElementById('bg-adj-date');
-      const noteInp = document.getElementById('bg-adj-note');
-      const resetBtn = document.getElementById('bg-adj-reset');
-
-      if (curSel) curSel.value = baseCur;
-      const curBal = getCurrentBalanceInCurrency(baseCur);
-      if (actInp) actInp.value = curBal !== null ? String(curBal) : '';
-      if (dateInp) dateInp.value = getDefaultAdjustmentDate();
-      if (noteInp) noteInp.value = '';
-
-      const periodAdjs = budgetEntries.filter(x => x.isAdjustment && matchesPeriod(x.date));
-      if (resetBtn) resetBtn.classList.toggle('is-hidden', periodAdjs.length === 0);
-
-      updateAdjPreview();
-      document.getElementById('bg-adj-mov')?.classList.add('on');
-      setTimeout(() => { if (actInp) { actInp.focus(); actInp.select(); } }, 70);
-    }
-
-    function closeBalanceAdjModal() { document.getElementById('bg-adj-mov')?.classList.remove('on'); }
-
-    function submitBalanceAdjustment() {
-      const c = document.getElementById('bg-adj-cur')?.value || baseCur;
-      const curBal = getCurrentBalanceInCurrency(c);
-      const parsedActual = pAmt(document.getElementById('bg-adj-actual')?.value || '');
-      if (curBal === null || isNaN(parsedActual)) { showToast('Укажите корректный фактический остаток'); return; }
-
-      const delta = Math.round((parsedActual - curBal) * 100) / 100;
-      if (Math.abs(delta) < 0.01) { closeBalanceAdjModal(); showToast('Остаток уже сходится'); return; }
-
-      const snapshot = budgetEntries.map(x => ({ ...x }));
-      const newId = gid();
-      const adjEntry = {
-        id: newId,
-        type: delta > 0 ? 'income' : 'expense',
-        category: 'Корректировка',
-        isAdjustment: true,
-        amount: Math.abs(delta),
-        currency: c,
-        note: (document.getElementById('bg-adj-note')?.value || '').trim() || 'Сверка остатка',
-        date: document.getElementById('bg-adj-date')?.value || getDefaultAdjustmentDate(),
-        updatedAt: Date.now()
-      };
-      _flashIds.add(newId);
-      budgetEntries.unshift(adjEntry);
-      saveBudgetState();
-      closeBalanceAdjModal();
-      renderBudgetView();
-
-      showToast(`Баланс скорректирован (${delta > 0 ? '+' : '−'}${fmtCur(Math.abs(delta), c)})`, () => {
-        recordDeletedIds([newId]);
-        budgetEntries = snapshot;
-        saveBudgetState();
-        renderBudgetView();
-      });
-    }
-
-    document.getElementById('btn-bg-reconcile')?.addEventListener('click', e => { e.stopPropagation(); openBalanceAdjModal(); });
-    document.getElementById('bg-adj-close')?.addEventListener('click', closeBalanceAdjModal);
-    document.getElementById('bg-adj-mov')?.addEventListener('click', e => { if (e.target === document.getElementById('bg-adj-mov')) closeBalanceAdjModal(); });
-    document.getElementById('bg-adj-actual')?.addEventListener('input', updateAdjPreview);
-    document.getElementById('bg-adj-cur')?.addEventListener('change', () => {
-      const c = document.getElementById('bg-adj-cur')?.value || baseCur;
-      const b = getCurrentBalanceInCurrency(c);
-      const actInp = document.getElementById('bg-adj-actual');
-      if (actInp && b !== null) actInp.value = String(b);
-      updateAdjPreview();
-    });
-    document.getElementById('bg-adj-sub')?.addEventListener('click', submitBalanceAdjustment);
-    document.getElementById('bg-adj-mov')?.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); submitBalanceAdjustment(); } });
-    document.getElementById('bg-adj-reset')?.addEventListener('click', () => {
-      const toRemove = budgetEntries.filter(x => x.isAdjustment && matchesPeriod(x.date));
-      if (!toRemove.length) return;
-      const snapshot = budgetEntries.map(x => ({ ...x }));
-      const remIds = toRemove.map(x => x.id);
-      recordDeletedIds(remIds);
-      budgetEntries = budgetEntries.filter(x => !(x.isAdjustment && matchesPeriod(x.date)));
-      saveBudgetState();
-      closeBalanceAdjModal();
-      renderBudgetView();
-      showToast('Корректировки за период сброшены', () => {
-        remIds.forEach(id => deletedIds.delete(String(id)));
+    // Selection dock
+    document.getElementById('bg-sd-clr')?.addEventListener('click', () => { bgSelIds.clear(); renderOpsSubView(); });
+    document.getElementById('bg-sd-del')?.addEventListener('click', async () => {
+      const cnt = bgSelIds.size;
+      if (!cnt) return;
+      if (!(await showConfirm('Удалить операции', `Удалить выбранные операции (${cnt} шт.)?`))) return;
+      const snap = budgetEntries.map(x => ({ ...x }));
+      const removed = [...bgSelIds];
+      recordDeletedIds(removed);
+      budgetEntries = budgetEntries.filter(x => !bgSelIds.has(x.id));
+      bgSelIds.clear(); saveBudgetState(); renderOpsSubView();
+      showToast(`Удалено операций: ${cnt}`, () => {
+        removed.forEach(id => deletedIds.delete(String(id)));
         lsS('ff_deleted_ids', JSON.stringify([...deletedIds]));
-        budgetEntries = snapshot;
-        saveBudgetState();
-        renderBudgetView();
+        budgetEntries = snap; saveBudgetState(); renderOpsSubView();
       });
+    });
+    document.getElementById('bg-sd-cat')?.addEventListener('click', () => {
+      openBgPrompt('Сменить категорию', `Новая категория для ${bgSelIds.size} оп.`, '', val => {
+        const c = val.trim(); if (!c) return;
+        const now = Date.now();
+        budgetEntries.forEach(t => { if (bgSelIds.has(t.id) && t.type !== 'transfer') { t.category = c; t.updatedAt = now; } });
+        bgSelIds.clear(); saveBudgetState(); renderOpsSubView();
+      });
+    });
+
+    // Tx drawer
+    document.getElementById('bg-m-close')?.addEventListener('click', () => closeBgModal('bg-mov'));
+    document.getElementById('bg-type-exp')?.addEventListener('click', () => setBgFormType('expense'));
+    document.getElementById('bg-type-inc')?.addEventListener('click', () => setBgFormType('income'));
+    document.getElementById('bg-type-trf')?.addEventListener('click', () => setBgFormType('transfer'));
+    document.getElementById('bg-f-acc')?.addEventListener('change', () => setText('bg-f-cur-lbl', getAcc(document.getElementById('bg-f-acc').value)?.currency || baseCur));
+    document.getElementById('bg-f-amt')?.addEventListener('input', () => {
+      const raw = document.getElementById('bg-f-amt').value, v = pAmt(raw);
+      setText('bg-ahint', (/[+\-*/()]/.test(raw) && !isNaN(v)) ? `= ${v.toLocaleString('ru-RU')}` : '');
+    });
+    ['bg-trf-from', 'bg-trf-to', 'bg-trf-from-amt', 'bg-trf-to-amt'].forEach(id => {
+      document.getElementById(id)?.addEventListener('input', updateTrfRateHint);
+      document.getElementById(id)?.addEventListener('change', updateTrfRateHint);
+    });
+    document.getElementById('bg-bsub')?.addEventListener('click', submitBudgetForm);
+    document.getElementById('bg-bdel')?.addEventListener('click', async () => {
+      if (!bgEditId) return;
+      if (!(await showConfirm('Удалить операцию', 'Удалить эту операцию из учёта?'))) return;
+      const snap = budgetEntries.map(x => ({ ...x }));
+      const tid = bgEditId;
+      recordDeletedIds([tid]);
+      budgetEntries = budgetEntries.filter(x => x.id !== tid);
+      saveBudgetState(); closeBgModal('bg-mov'); renderBudgetView();
+      showToast('Операция удалена', () => { deletedIds.delete(String(tid)); lsS('ff_deleted_ids', JSON.stringify([...deletedIds])); budgetEntries = snap; saveBudgetState(); renderBudgetView(); });
+    });
+
+    // Accounts & Reconcile
+    document.getElementById('bg-acc-save')?.addEventListener('click', () => {
+      const name = document.getElementById('bg-acc-name').value.trim();
+      const cur = document.getElementById('bg-acc-cur').value;
+      const openBal = pAmt(document.getElementById('bg-acc-open').value || '0');
+      if (!name) { showToast('Укажите название счёта'); return; }
+      if (editAccId) { const a = getAcc(editAccId); a.name = name; a.currency = cur; a.openingBalance = isNaN(openBal) ? 0 : openBal; }
+      else bgMeta.accounts.push({ id: gid(), name, currency: cur, openingBalance: isNaN(openBal) ? 0 : openBal, color: PALETTE[bgMeta.accounts.length % PALETTE.length] });
+      saveBudgetState(); closeBgModal('bg-acc-mov'); renderBudgetView();
+    });
+    document.getElementById('bg-acc-del')?.addEventListener('click', () => {
+      if (!editAccId || bgMeta.accounts.length <= 1) return;
+      bgMeta.accounts = bgMeta.accounts.filter(a => a.id !== editAccId);
+      if (bgAccFilter === editAccId) bgAccFilter = '';
+      saveBudgetState(); closeBgModal('bg-acc-mov'); renderBudgetView();
+    });
+    document.getElementById('bg-adj-sub')?.addEventListener('click', () => {
+      const acc = getAcc(recAccId), actual = pAmt(document.getElementById('bg-adj-actual').value);
+      if (isNaN(actual)) { showToast('Введите корректную сумму'); return; }
+      acc.openingBalance = Math.round(((Number(acc.openingBalance) || 0) + (actual - getAccountBalance(recAccId))) * 100) / 100;
+      saveBudgetState(); closeBgModal('bg-adj-mov'); renderBudgetView();
+      showToast(`Остаток «${acc.name}» синхронизирован`);
+    });
+
+    // Subscriptions
+    document.getElementById('bg-sub-acc')?.addEventListener('change', () => setText('bg-sub-cur', getAcc(document.getElementById('bg-sub-acc').value)?.currency || baseCur));
+    document.getElementById('bg-sub-save')?.addEventListener('click', () => {
+      const name = document.getElementById('bg-sub-name').value.trim();
+      const day = Math.max(1, Math.min(31, parseInt(document.getElementById('bg-sub-day').value, 10) || 1));
+      const amt = pAmt(document.getElementById('bg-sub-amt').value);
+      const acc = getAcc(document.getElementById('bg-sub-acc').value);
+      const cat = document.getElementById('bg-sub-cat').value.trim() || 'Подписки';
+      if (!name || isNaN(amt) || amt <= 0) { showToast('Заполните название и сумму'); return; }
+      const obj = { id: editSubId || gid(), name, dayOfMonth: day, amount: amt, currency: acc.currency, accountId: acc.id, category: cat, updatedAt: Date.now() };
+      if (editSubId) { const i = budgetRecurring.findIndex(x => x.id === editSubId); if (i >= 0) budgetRecurring[i] = obj; }
+      else budgetRecurring.push(obj);
+      saveBudgetState(); closeBgModal('bg-sub-edit-mov'); renderSubsModal(); renderSubsIndicator();
+    });
+    document.getElementById('bg-sub-del')?.addEventListener('click', () => {
+      if (editSubId) recordDeletedIds([editSubId]);
+      budgetRecurring = budgetRecurring.filter(x => x.id !== editSubId);
+      saveBudgetState(); closeBgModal('bg-sub-edit-mov'); renderSubsModal(); renderSubsIndicator();
+    });
+
+    // Config: Categories & Monthly Limit
+    document.querySelectorAll('[data-bg-ctab]').forEach(b => b.addEventListener('click', () => { cfgTab = b.dataset.bgCtab; syncBgCfgTabs(); }));
+    document.getElementById('bg-cm-exp')?.addEventListener('click', () => { cmType = 'expense'; renderBgCatManager(); });
+    document.getElementById('bg-cm-inc')?.addEventListener('click', () => { cmType = 'income'; renderBgCatManager(); });
+    const addCat = () => {
+      const inp = document.getElementById('bg-cm-inp');
+      const name = (inp?.value || '').trim();
+      if (!name) return;
+      if (bgMeta.categories.some(c => c.type === cmType && c.name.toLowerCase() === name.toLowerCase())) { showToast('Такая категория уже есть'); return; }
+      bgMeta.categories.push({ name, type: cmType, color: cmColor });
+      cmColor = PALETTE[(PALETTE.indexOf(cmColor) + 1) % PALETTE.length];
+      inp.value = '';
+      saveBudgetState(); renderBgCatManager(); rebuildBgCatChips(); renderBudgetView();
+      showToast(`Категория «${name}» добавлена`);
+    };
+    document.getElementById('bg-cm-add')?.addEventListener('click', addCat);
+    document.getElementById('bg-cm-inp')?.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addCat(); } });
+    document.getElementById('bg-cfg-lim-save')?.addEventListener('click', () => {
+      const v = pAmt(document.getElementById('bg-cfg-limit').value);
+      bgMeta.monthlyLimit = (!isNaN(v) && v > 0) ? v : 0;
+      saveBudgetState(); closeBgModal('bg-cfg-mov'); renderBudgetView();
+      showToast(bgMeta.monthlyLimit > 0 ? `Лимит месяца: ${fmtB(bgMeta.monthlyLimit)}` : 'Лимит месяца сброшен');
+    });
+
+    // Goals
+    document.getElementById('btn-bg-add-goal')?.addEventListener('click', () => openGoalModal(null));
+    document.getElementById('bg-goal-save')?.addEventListener('click', () => {
+      const name = document.getElementById('bg-goal-name').value.trim();
+      const cur = document.getElementById('bg-goal-cur').value;
+      const saved = pAmt(document.getElementById('bg-goal-saved').value || '0') || 0;
+      const target = pAmt(document.getElementById('bg-goal-target').value);
+      const note = document.getElementById('bg-goal-note').value.trim();
+      if (!name || isNaN(target) || target <= 0) { showToast('Укажите название и сумму цели'); return; }
+      const obj = { id: editGoalId || gid(), name, saved: Math.max(0, saved), target, currency: cur, color: goalColor, note };
+      if (editGoalId) { const i = bgMeta.goals.findIndex(x => x.id === editGoalId); if (i >= 0) bgMeta.goals[i] = obj; }
+      else bgMeta.goals.push(obj);
+      saveBudgetState(); closeBgModal('bg-goal-mov'); renderSavingsSubView();
+    });
+    document.getElementById('bg-goal-del')?.addEventListener('click', () => {
+      bgMeta.goals = bgMeta.goals.filter(x => x.id !== editGoalId);
+      saveBudgetState(); closeBgModal('bg-goal-mov'); renderSavingsSubView();
+    });
+
+    document.getElementById('bg-gop-add')?.addEventListener('click', () => { gopMode = 'add'; syncGoalOpUI(); });
+    document.getElementById('bg-gop-sub')?.addEventListener('click', () => { gopMode = 'sub'; syncGoalOpUI(); });
+    document.getElementById('bg-gop-acc')?.addEventListener('change', syncGoalOpUI);
+    document.getElementById('bg-gop-save')?.addEventListener('click', () => {
+      const g = bgMeta.goals.find(x => x.id === gopGoalId);
+      const amt = pAmt(document.getElementById('bg-gop-amt').value);
+      const accVal = document.getElementById('bg-gop-acc').value;
+      const dt = document.getElementById('bg-gop-date').value || today();
+      if (!g || isNaN(amt) || amt <= 0) { showToast('Введите сумму больше нуля'); return; }
+      const srcCur = accVal === '__none__' ? g.currency : (getAcc(accVal)?.currency || g.currency);
+      const deltaInGoalCur = convertBetweenCurs(amt, srcCur, g.currency);
+      const snapGoals = JSON.parse(JSON.stringify(bgMeta.goals));
+      const snapTxs = budgetEntries.map(x => ({ ...x }));
+      let createdTxId = null;
+
+      if (gopMode === 'add') {
+        g.saved = Math.round(((g.saved || 0) + deltaInGoalCur) * 100) / 100;
+        if (accVal !== '__none__') {
+          createdTxId = gid();
+          budgetEntries.unshift({ id: createdTxId, type: 'expense', accountId: accVal, amount: amt, currency: srcCur, category: 'Накопления', isGoalOp: true, note: `В цель: ${g.name}`, date: dt, updatedAt: Date.now() });
+        }
+      } else {
+        g.saved = Math.max(0, Math.round(((g.saved || 0) - deltaInGoalCur) * 100) / 100);
+        if (accVal !== '__none__') {
+          createdTxId = gid();
+          budgetEntries.unshift({ id: createdTxId, type: 'income', accountId: accVal, amount: amt, currency: srcCur, category: 'Накопления', isGoalOp: true, note: `Из цели: ${g.name}`, date: dt, updatedAt: Date.now() });
+        }
+      }
+      saveBudgetState(); closeBgModal('bg-gop-mov'); renderBudgetView();
+      showToast(`${gopMode === 'add' ? 'Пополнено' : 'Снято'}: ${g.name} (${fmtCur(deltaInGoalCur, g.currency)})`, () => {
+        if (createdTxId) recordDeletedIds([createdTxId]);
+        bgMeta.goals = snapGoals; budgetEntries = snapTxs; saveBudgetState(); renderBudgetView();
+      });
+    });
+
+    // Prompt & global close
+    document.getElementById('bg-pr-ok')?.addEventListener('click', () => { const cb = prOkCb; closeBgModal('bg-pr-mov'); if (cb) cb(document.getElementById('bg-pr-inp').value); });
+    document.getElementById('bg-pr-clear')?.addEventListener('click', () => { const cb = prClearCb; closeBgModal('bg-pr-mov'); if (cb) cb(); });
+
+    document.querySelectorAll('[data-bg-close]').forEach(b => b.addEventListener('click', () => closeBgModal(b.dataset.bgClose)));
+    BG_MODAL_IDS.forEach(id => {
+      const ov = document.getElementById(id);
+      ov?.addEventListener('click', e => { if (e.target === ov) closeBgModal(id); });
     });
 
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
-        if (document.getElementById('bg-mov')?.classList.contains('on')) closeBudgetModal();
-        if (document.getElementById('bg-adj-mov')?.classList.contains('on')) closeBalanceAdjModal();
+        const open = BG_MODAL_IDS.map(id => document.getElementById(id)).filter(el => el && el.classList.contains('on'));
+        if (open.length) { open[open.length - 1].classList.remove('on'); }
       }
+    });
+    window.addEventListener('resize', () => {
+      if (document.body.classList.contains('budget-mode') && bgSubView === 'an') renderAnalyticsSubView();
     });
   }
 
   bindBudgetEvents();
   renderBudgetView();
-
-
-})();
-</script>
+})();</script>
 <script id="channels-script">
 /* ══════════════════════════════════════════════════════════════════
    CHANNELS & THUMBNAIL REFERENCES MODULE (FIREBASE CLOUD SYNCED)
