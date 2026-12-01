@@ -3295,6 +3295,7 @@ html[data-theme="dark"] .ch-pin-btn:hover{background:rgba(255,55,95,0.15);color:
         <div class="ord-sub-sw" role="tablist" aria-label="Вид раздела Учёт">
           <button type="button" class="ord-sub-btn on" id="bg-sub-ops" role="tab" aria-selected="true">Операции</button>
           <button type="button" class="ord-sub-btn" id="bg-sub-sav" role="tab" aria-selected="false">Накопления</button>
+          <button type="button" class="ord-sub-btn" id="bg-sub-dbt" role="tab" aria-selected="false">Долги</button>
           <button type="button" class="ord-sub-btn" id="bg-sub-an" role="tab" aria-selected="false">Аналитика</button>
         </div>
         <div class="mo-title-wrap">
@@ -3311,10 +3312,6 @@ html[data-theme="dark"] .ch-pin-btn:hover{background:rgba(255,55,95,0.15);color:
           <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           <input type="text" id="bg-search" placeholder="Поиск операций..." aria-label="Поиск в учёте"/>
           <button type="button" class="bg-search-clear" id="bg-search-clear" title="Очистить поиск" aria-label="Очистить поиск">×</button>
-          <span class="search-cap-sep mob-only" aria-hidden="true"></span>
-          <button type="button" class="tb-ico-btn mob-inline" id="btn-bg-imp-mob" title="Импорт CSV / Google Таблицы / JSON" aria-label="Импорт">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-          </button>
         </div>
 
         <button type="button" class="bg-pill-btn" id="btn-bg-subs" title="Подписки и регулярные платежи">
@@ -3323,11 +3320,7 @@ html[data-theme="dark"] .ch-pin-btn:hover{background:rgba(255,55,95,0.15);color:
           <span id="bg-subs-lbl">Подписки</span>
         </button>
 
-        <button type="button" class="tb-ico-btn" id="btn-bg-imp" title="Импорт CSV / Google Таблицы / JSON" aria-label="Импорт">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-        </button>
-
-        <button type="button" class="tb-ico-btn" id="btn-bg-cfg" title="Лимит месяца и свои категории" aria-label="Параметры учёта">
+        <button type="button" class="tb-ico-btn" id="btn-bg-cfg" title="Настройки учёта: категории, лимит, импорт и экспорт" aria-label="Параметры учёта">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
         </button>
 
@@ -3410,6 +3403,37 @@ html[data-theme="dark"] .ch-pin-btn:hover{background:rgba(255,55,95,0.15);color:
         </div>
 
         <div class="bg-sav-grid" id="bg-sav-grid"></div>
+      </div>
+
+      <!-- SUB-VIEW 3: ДОЛГИ -->
+      <div class="ord-pane is-hidden" id="bg-pane-dbt">
+        <div class="bg-month-bar">
+          <div class="bg-month-metrics">
+            <div class="bg-mm-cell is-click" id="bg-dbt-oweme-cell" title="Клик — сменить валюту">
+              <span class="bg-mm-lbl">Мне должны</span>
+              <span class="bg-mm-val pos" id="bg-dbt-oweme">0 ₽</span>
+            </div>
+            <div class="bg-mm-cell is-click" id="bg-dbt-iowe-cell" title="Клик — сменить валюту">
+              <span class="bg-mm-lbl">Я должен</span>
+              <span class="bg-mm-val neg" id="bg-dbt-iowe">0 ₽</span>
+            </div>
+            <div class="bg-mm-cell is-click" id="bg-dbt-net-cell" title="Клик — сменить валюту">
+              <span class="bg-mm-lbl">Баланс долгов</span>
+              <span class="bg-mm-val" id="bg-dbt-net">0 ₽</span>
+            </div>
+            <div class="bg-mm-cell">
+              <span class="bg-mm-lbl">Активных</span>
+              <span class="bg-mm-val" id="bg-dbt-active">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cl-topbar">
+          <span class="cl-topbar-meta" id="bg-dbt-cnt">Долгов: 0</span>
+          <button type="button" class="ch-btn-ghost" id="btn-bg-add-debt">+ Новый долг</button>
+        </div>
+
+        <div class="bg-sav-grid" id="bg-dbt-grid"></div>
       </div>
 
       <!-- SUB-VIEW 3: АНАЛИТИКА -->
@@ -4254,7 +4278,7 @@ html[data-theme="dark"] .ch-pin-btn:hover{background:rgba(255,55,95,0.15);color:
   </div>
 </div>
 
-<!-- Modal: Budget Config (Monthly Limit + Custom Categories) -->
+<!-- Modal: Budget Config (Categories + Monthly Limit + Import/Export) -->
 <div class="moverlay" id="bg-cfg-mov" role="dialog" aria-modal="true" aria-labelledby="bg-cfg-title">
   <div class="modal">
     <div class="sheet-handle"></div>
@@ -4262,9 +4286,10 @@ html[data-theme="dark"] .ch-pin-btn:hover{background:rgba(255,55,95,0.15);color:
       <span class="mtitle" id="bg-cfg-title">Параметры учёта</span>
       <button class="mclose" data-bg-close="bg-cfg-mov" type="button" aria-label="Закрыть"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
-    <div class="stabs" style="margin:0 0 14px;">
+    <div class="stabs" style="margin:0 0 14px;grid-template-columns:1fr 1fr 1fr;">
       <button type="button" class="stab on" data-bg-ctab="cats">Категории</button>
-      <button type="button" class="stab" data-bg-ctab="lim">Лимит месяца</button>
+      <button type="button" class="stab" data-bg-ctab="lim">Лимит</button>
+      <button type="button" class="stab" data-bg-ctab="io">Импорт / Экспорт</button>
     </div>
     <div id="bg-cfg-pane-cats">
       <div class="fstatus-row">
@@ -4298,6 +4323,26 @@ html[data-theme="dark"] .ch-pin-btn:hover{background:rgba(255,55,95,0.15);color:
         </div>
       </div>
       <div class="fbtns"><button type="button" class="bsubmit" id="bg-cfg-lim-save">Сохранить лимит</button></div>
+    </div>
+    <div id="bg-cfg-pane-io" class="is-hidden">
+      <div class="fgrid single-col">
+        <div class="ff"><label for="bg-imp-acc">Счёт для импорта</label><select id="bg-imp-acc"></select></div>
+      </div>
+      <div class="fgrid single-col">
+        <div class="ff">
+          <label for="bg-imp-paste">Строки из CSV / Google Таблиц (Дата · Сумма · Категория · Комментарий)</label>
+          <textarea class="drawer-textarea" id="bg-imp-paste" rows="3" placeholder="2026-11-28;-850;Еда;Пятёрочка&#10;2026-11-27;-490;Транспорт;Такси"></textarea>
+        </div>
+      </div>
+      <div class="fbtns">
+        <button class="bsubmit" id="bg-imp-paste-btn" type="button">Импорт текста</button>
+        <button class="bcancel" id="bg-imp-file-btn" type="button">Файл .csv / .json</button>
+        <input type="file" id="bg-imp-file-inp" accept=".csv,.tsv,.txt,.json" class="is-hidden"/>
+      </div>
+      <div class="fbtns" style="margin-top:8px;">
+        <button class="bcancel" id="bg-exp-csv-btn" type="button" style="flex:1;">Экспорт .csv</button>
+        <button class="bcancel" id="bg-exp-json-btn" type="button" style="flex:1;">Экспорт .json</button>
+      </div>
     </div>
   </div>
 </div>
@@ -4363,28 +4408,71 @@ html[data-theme="dark"] .ch-pin-btn:hover{background:rgba(255,55,95,0.15);color:
   </div>
 </div>
 
-<!-- Modal: Import CSV / Google Sheets / JSON into Budget -->
-<div class="moverlay" id="bg-imp-mov" role="dialog" aria-modal="true" aria-labelledby="bg-imp-title">
+<!-- Modal: Add / Edit Debt -->
+<div class="moverlay" id="bg-dbt-mov" role="dialog" aria-modal="true" aria-labelledby="bg-dbt-title">
   <div class="modal">
     <div class="sheet-handle"></div>
     <div class="mhdr">
-      <span class="mtitle" id="bg-imp-title">Импорт CSV / Google Таблицы / JSON</span>
-      <button class="mclose" data-bg-close="bg-imp-mov" type="button" aria-label="Закрыть"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      <span class="mtitle" id="bg-dbt-title">Новый долг</span>
+      <button class="mclose" data-bg-close="bg-dbt-mov" type="button" aria-label="Закрыть"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
-    <div class="fgrid single-col">
-      <div class="ff"><label for="bg-imp-acc">Счёт для импорта</label><select id="bg-imp-acc"></select></div>
-    </div>
-    <div class="fgrid single-col">
-      <div class="ff">
-        <label for="bg-imp-paste">Строки из Google Таблиц (Дата · Сумма · Категория · Комментарий)</label>
-        <textarea class="drawer-textarea" id="bg-imp-paste" rows="4" placeholder="2026-11-28	-850	Еда	Пятёрочка&#10;2026-11-27	-490	Транспорт	Такси"></textarea>
+    <div class="fstatus-row">
+      <span class="fstatus-lbl">Направление</span>
+      <div class="fstatus-toggle">
+        <button type="button" class="fst-btn active-paid" id="bg-dbt-dir-me">Мне должны</button>
+        <button type="button" class="fst-btn" id="bg-dbt-dir-i">Я должен</button>
       </div>
     </div>
-    <div class="fbtns">
-      <button class="bsubmit" id="bg-imp-paste-btn" type="button">Импортировать текст</button>
-      <button class="bcancel" id="bg-imp-file-btn" type="button">Файл .csv / .json</button>
-      <input type="file" id="bg-imp-file-inp" accept=".csv,.tsv,.txt,.json" class="is-hidden"/>
+    <div class="fgrid">
+      <div class="ff"><label for="bg-dbt-person">Человек</label><input type="text" id="bg-dbt-person" placeholder="Диана Б."/></div>
+      <div class="ff"><label for="bg-dbt-cur">Валюта</label><select id="bg-dbt-cur"><option>₽</option><option>$</option><option>€</option></select></div>
     </div>
+    <div class="fgrid">
+      <div class="ff"><label for="bg-dbt-total">Сумма долга</label><input type="text" id="bg-dbt-total" placeholder="18500" inputmode="decimal"/></div>
+      <div class="ff"><label for="bg-dbt-repaid">Уже возвращено</label><input type="text" id="bg-dbt-repaid" placeholder="0" inputmode="decimal"/></div>
+    </div>
+    <div class="fgrid single-col" id="bg-dbt-acc-wrap">
+      <div class="ff"><label for="bg-dbt-acc">Провести по счёту (при создании)</label><select id="bg-dbt-acc"></select></div>
+    </div>
+    <div class="fgrid single-col">
+      <div class="ff"><label for="bg-dbt-note">Заметка</label><input type="text" id="bg-dbt-note" placeholder="Срок возврата, детали..."/></div>
+    </div>
+    <div class="fbtns">
+      <button class="bsubmit" id="bg-dbt-save" type="button">Сохранить</button>
+      <button class="bcancel danger is-hidden" id="bg-dbt-del" type="button">Удалить</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Debt Repay / Add More -->
+<div class="moverlay" id="bg-dop-mov" role="dialog" aria-modal="true" aria-labelledby="bg-dop-title">
+  <div class="modal">
+    <div class="sheet-handle"></div>
+    <div class="mhdr">
+      <span class="mtitle" id="bg-dop-title">Операция по долгу</span>
+      <button class="mclose" data-bg-close="bg-dop-mov" type="button" aria-label="Закрыть"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="fstatus-row">
+      <span class="fstatus-lbl">Действие</span>
+      <div class="fstatus-toggle">
+        <button type="button" class="fst-btn active-paid" id="bg-dop-repay">Возврат</button>
+        <button type="button" class="fst-btn" id="bg-dop-more">Добавить к долгу</button>
+      </div>
+    </div>
+    <div class="fgrid">
+      <div class="ff"><label for="bg-dop-acc" id="bg-dop-acc-lbl">Счёт</label><select id="bg-dop-acc"></select></div>
+      <div class="ff">
+        <label for="bg-dop-amt">Сумма</label>
+        <div class="amt-cur-combo">
+          <input type="text" id="bg-dop-amt" placeholder="5000" inputmode="decimal"/>
+          <span class="combo-cur-lbl" id="bg-dop-cur">₽</span>
+        </div>
+      </div>
+    </div>
+    <div class="fgrid single-col">
+      <div class="ff"><label for="bg-dop-date">Дата</label><input type="date" id="bg-dop-date"/></div>
+    </div>
+    <div class="fbtns"><button class="bsubmit" id="bg-dop-save" type="button">Применить</button></div>
   </div>
 </div>
 
@@ -14018,6 +14106,7 @@ const TwitterPlanner = (() => {
     return {
       accounts: defaultAccounts(),
       goals: [],
+      debts: [],
       categories: DEFAULT_CATEGORIES.map(c => ({ ...c })),
       monthlyLimit: 0,
       catLimits: {},
@@ -14050,6 +14139,19 @@ const TwitterPlanner = (() => {
         }))
       : [];
 
+    const debts = Array.isArray(raw.debts)
+      ? raw.debts.filter(d => d && typeof d === 'object' && d.person && Number(d.total) > 0).map(d => ({
+          id: String(d.id || gid()),
+          person: String(d.person).trim(),
+          direction: d.direction === 'i_owe' ? 'i_owe' : 'owe_me',
+          total: Math.round(Number(d.total) * 100) / 100,
+          repaid: Math.max(0, Math.round((Number(d.repaid) || 0) * 100) / 100),
+          currency: CURS.includes(d.currency) ? d.currency : baseCur,
+          note: String(d.note || '').trim(),
+          writtenOff: Boolean(d.writtenOff)
+        }))
+      : [];
+
     const categories = Array.isArray(raw.categories) && raw.categories.length
       ? raw.categories.filter(c => c && typeof c === 'object' && c.name).map((c, i) => ({
           name: String(c.name).trim(),
@@ -14070,6 +14172,7 @@ const TwitterPlanner = (() => {
     return {
       accounts,
       goals,
+      debts,
       categories,
       monthlyLimit: (isFinite(lim) && lim > 0) ? Math.round(lim * 100) / 100 : 0,
       catLimits,
@@ -14117,6 +14220,7 @@ const TwitterPlanner = (() => {
         out.category = 'Корректировка';
       }
       if (x.isGoalOp) out.isGoalOp = true;
+      if (x.isDebtOp) out.isDebtOp = true;
       return out;
     });
   }
@@ -14170,9 +14274,10 @@ const TwitterPlanner = (() => {
   let editAccId = null, recAccId = null, editSubId = null;
   let cfgTab = 'cats', cmType = 'expense', cmColor = PALETTE[0];
   let editGoalId = null, goalColor = PALETTE[2], gopGoalId = null, gopMode = 'add';
+  let editDebtId = null, debtDir = 'owe_me', dopDebtId = null, dopMode = 'repay';
   let prOkCb = null, prClearCb = null;
 
-  const BG_MODAL_IDS = ['bg-mov', 'bg-acc-mov', 'bg-adj-mov', 'bg-subs-mov', 'bg-sub-edit-mov', 'bg-cfg-mov', 'bg-goal-mov', 'bg-gop-mov', 'bg-imp-mov', 'bg-pr-mov'];
+  const BG_MODAL_IDS = ['bg-mov', 'bg-acc-mov', 'bg-adj-mov', 'bg-subs-mov', 'bg-sub-edit-mov', 'bg-cfg-mov', 'bg-goal-mov', 'bg-gop-mov', 'bg-dbt-mov', 'bg-dop-mov', 'bg-pr-mov'];
   window._hasOpenBudgetModal = () => BG_MODAL_IDS.some(id => document.getElementById(id)?.classList.contains('on'));
 
   function openBgModal(id) { document.getElementById(id)?.classList.add('on'); }
@@ -14279,8 +14384,8 @@ const TwitterPlanner = (() => {
   }
 
   function switchBudgetSubView(sub) {
-    bgSubView = (sub === 'sav' || sub === 'an') ? sub : 'ops';
-    ['ops', 'sav', 'an'].forEach(k => {
+    bgSubView = (sub === 'sav' || sub === 'dbt' || sub === 'an') ? sub : 'ops';
+    ['ops', 'sav', 'dbt', 'an'].forEach(k => {
       document.getElementById(`bg-pane-${k}`)?.classList.toggle('is-hidden', bgSubView !== k);
       const btn = document.getElementById(`bg-sub-${k}`);
       if (btn) { btn.classList.toggle('on', bgSubView === k); btn.setAttribute('aria-selected', String(bgSubView === k)); }
@@ -14377,7 +14482,7 @@ const TwitterPlanner = (() => {
     const allPeriod = getUnifiedPeriodItems().filter(t => !bgAccFilter || t.accountId === bgAccFilter);
     let incBase = 0, expBase = 0;
     allPeriod.forEach(t => {
-      if (t.isAdjustment) return;
+      if (t.isAdjustment || t.isDebtOp) return;
       if (t.type === 'income') incBase += toBaseSafe(t.amount, t.currency);
       else if (t.type === 'expense') expBase += toBaseSafe(t.amount, t.currency);
     });
@@ -14462,7 +14567,7 @@ const TwitterPlanner = (() => {
     groups.forEach((items, dayIso) => {
       let dExp = 0, dInc = 0;
       items.forEach(t => {
-        if (t.isAdjustment) return;
+        if (t.isAdjustment || t.isDebtOp) return;
         if (t.type === 'expense') dExp += toBaseSafe(t.amount, t.currency);
         else if (t.type === 'income') dInc += toBaseSafe(t.amount, t.currency);
       });
@@ -14640,13 +14745,168 @@ const TwitterPlanner = (() => {
     });
   }
 
+  /* ── SUB-VIEW 3: DEBTS ── */
+  function renderDebtsSubView() {
+    let oweMeBase = 0, iOweBase = 0, activeCnt = 0;
+    bgMeta.debts.forEach(d => {
+      const rem = Math.max(0, Math.round(((d.total || 0) - (d.repaid || 0)) * 100) / 100);
+      if (rem > 0 && !d.writtenOff) {
+        activeCnt++;
+        const v = toBaseSafe(rem, d.currency);
+        if (d.direction === 'i_owe') iOweBase += v;
+        else oweMeBase += v;
+      }
+    });
+    oweMeBase = Math.round(oweMeBase * 100) / 100;
+    iOweBase = Math.round(iOweBase * 100) / 100;
+    const netBase = Math.round((oweMeBase - iOweBase) * 100) / 100;
+
+    setText('bg-dbt-oweme', fmtB(oweMeBase));
+    setText('bg-dbt-iowe', fmtB(iOweBase));
+    const netEl = document.getElementById('bg-dbt-net');
+    if (netEl) {
+      netEl.textContent = `${netBase > 0 ? '+' : ''}${fmtB(netBase)}`;
+      netEl.className = 'bg-mm-val ' + (netBase > 0 ? 'pos' : (netBase < 0 ? 'neg' : ''));
+    }
+    setText('bg-dbt-active', String(activeCnt));
+    setText('bg-dbt-cnt', `Долгов: ${bgMeta.debts.length}`);
+
+    const grid = document.getElementById('bg-dbt-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    if (!bgMeta.debts.length) {
+      const empty = el('div', { className: 'empty', style: 'grid-column:1/-1;' }, [
+        el('div', { className: 'empty-title' }, ['Пока нет записей о долгах']),
+        el('div', { className: 'empty-sub' }, ['Долги корректируют баланс карты, но не искажают статистику доходов и расходов за месяц.'])
+      ]);
+      const btn = el('button', { className: 'empty-btn', type: 'button' }, ['+ Новый долг']);
+      btn.onclick = () => openDebtModal(null);
+      empty.appendChild(btn);
+      grid.appendChild(empty);
+      return;
+    }
+
+    const sorted = [...bgMeta.debts].sort((a, b) => {
+      const rA = (a.writtenOff ? 0 : Math.max(0, a.total - a.repaid)) > 0 ? 1 : 0;
+      const rB = (b.writtenOff ? 0 : Math.max(0, b.total - b.repaid)) > 0 ? 1 : 0;
+      return rB - rA;
+    });
+
+    sorted.forEach(d => {
+      const rem = d.writtenOff ? 0 : Math.max(0, Math.round(((d.total || 0) - (d.repaid || 0)) * 100) / 100);
+      const pct = d.total > 0 ? Math.min(100, Math.round(((d.repaid || 0) / d.total) * 100)) : 0;
+      const isOweMe = d.direction !== 'i_owe';
+      const isClosed = rem <= 0 || d.writtenOff;
+      const col = isOweMe ? 'var(--success)' : 'var(--danger)';
+
+      const card = document.createElement('div');
+      card.className = 'bg-sav-card';
+      card.innerHTML = `
+        <div class="bg-sav-top">
+          <div class="bg-sav-name"><i class="eclient-dot" style="background:${col};width:8px;height:8px;"></i><span>${escHtml(d.person)}</span></div>
+          <span class="bg-mm-tag ${isClosed ? 'pos' : (isOweMe ? 'pos' : 'neg')}">${d.writtenOff ? 'Списан' : (isClosed ? 'Закрыт' : (isOweMe ? 'Мне должны' : 'Я должен'))}</span>
+        </div>
+        <div class="bg-sav-nums">
+          <span class="bg-sav-cur">${fmtCur(rem, d.currency)}</span>
+          <span class="bg-sav-tgt">из ${fmtCur(d.total, d.currency)}</span>
+        </div>
+        <div class="bg-prog-track"><div class="bg-prog-fill" style="width:${d.writtenOff ? 100 : pct}%;background:${isClosed ? 'var(--success)' : col}"></div></div>
+        <div class="bg-sav-meta">
+          <span>${d.writtenOff ? 'Списано в расходы' : `Возвращено ${fmtCur(d.repaid || 0, d.currency)} (${pct}%)`}</span>
+          <span>${escHtml(d.note || '')}</span>
+        </div>
+        <div class="bg-sav-foot">
+          <div class="bg-sav-foot-l">
+            ${!isClosed ? `<button type="button" class="bg-mini-btn blue" data-act="repay">${isOweMe ? 'Вернули' : 'Вернуть'}</button>` : ''}
+            ${!d.writtenOff ? `<button type="button" class="bg-mini-btn" data-act="more">+ Ещё</button>` : ''}
+            ${!isClosed && isOweMe ? `<button type="button" class="bg-mini-btn" data-act="writeoff" title="Списать остаток в обычный расход">Списать</button>` : ''}
+          </div>
+          <button type="button" class="bg-mini-btn" data-act="edit">Изменить</button>
+        </div>
+      `;
+      card.querySelector('[data-act="repay"]')?.addEventListener('click', () => openDebtOpModal(d.id, 'repay'));
+      card.querySelector('[data-act="more"]')?.addEventListener('click', () => openDebtOpModal(d.id, 'more'));
+      card.querySelector('[data-act="writeoff"]')?.addEventListener('click', async () => {
+        if (!(await showConfirm('Списать долг в расход', `Списать остаток ${fmtCur(rem, d.currency)} (${d.person}) в обычные расходы?`))) return;
+        d.writtenOff = true;
+        budgetEntries.unshift({
+          id: gid(), type: 'expense', accountId: getPrimaryCardAccount()?.id || bgMeta.accounts[0]?.id,
+          amount: rem, currency: d.currency, category: 'Долги', note: `Списан долг: ${d.person}`,
+          date: today(), updatedAt: Date.now()
+        });
+        saveBudgetState(); renderBudgetView();
+        showToast(`Долг «${d.person}» списан в расходы`);
+      });
+      card.querySelector('[data-act="edit"]')?.addEventListener('click', () => openDebtModal(d.id));
+      grid.appendChild(card);
+    });
+  }
+
+  function syncDebtDirUI() {
+    document.getElementById('bg-dbt-dir-me').className = 'fst-btn' + (debtDir === 'owe_me' ? ' active-paid' : '');
+    document.getElementById('bg-dbt-dir-i').className = 'fst-btn' + (debtDir === 'i_owe' ? ' active-unpaid' : '');
+  }
+
+  function openDebtModal(id = null) {
+    editDebtId = id;
+    const d = id ? bgMeta.debts.find(x => x.id === id) : null;
+    debtDir = d ? d.direction : 'owe_me';
+    setText('bg-dbt-title', d ? 'Редактировать долг' : 'Новый долг');
+    document.getElementById('bg-dbt-person').value = d?.person || '';
+    document.getElementById('bg-dbt-cur').value = d?.currency || baseCur;
+    document.getElementById('bg-dbt-total').value = d ? String(d.total) : '';
+    document.getElementById('bg-dbt-repaid').value = d ? String(d.repaid || 0) : '0';
+    document.getElementById('bg-dbt-note').value = d?.note || '';
+    document.getElementById('bg-dbt-acc-wrap')?.classList.toggle('is-hidden', Boolean(d));
+    if (!d) {
+      const sel = document.getElementById('bg-dbt-acc');
+      sel.innerHTML = `<option value="__none__">Не трогать баланс счёта</option>` +
+        bgMeta.accounts.map(a => `<option value="${a.id}">${escHtml(a.name)} (${a.currency})</option>`).join('');
+      sel.value = getPrimaryCardAccount()?.id || '__none__';
+    }
+    document.getElementById('bg-dbt-del')?.classList.toggle('is-hidden', !d);
+    syncDebtDirUI();
+    openBgModal('bg-dbt-mov');
+    setTimeout(() => document.getElementById('bg-dbt-person')?.focus(), 60);
+  }
+
+  function syncDebtOpUI() {
+    const d = bgMeta.debts.find(x => x.id === dopDebtId);
+    const isRepay = dopMode === 'repay';
+    const isOweMe = d?.direction !== 'i_owe';
+    document.getElementById('bg-dop-repay').className = 'fst-btn' + (isRepay ? ' active-paid' : '');
+    document.getElementById('bg-dop-more').className = 'fst-btn' + (!isRepay ? ' active-unpaid' : '');
+    setText('bg-dop-title', `${isRepay ? (isOweMe ? 'Вернули долг' : 'Вернуть долг') : 'Добавить к долгу'} · ${d?.person || ''}`);
+    const moneyIn = (isOweMe && isRepay) || (!isOweMe && !isRepay);
+    setText('bg-dop-acc-lbl', moneyIn ? 'Зачислить на счёт' : 'Списать со счёта');
+    const accVal = document.getElementById('bg-dop-acc').value;
+    setText('bg-dop-cur', accVal === '__none__' ? (d?.currency || baseCur) : (getAcc(accVal)?.currency || baseCur));
+  }
+
+  function openDebtOpModal(id, mode = 'repay') {
+    dopDebtId = id; dopMode = mode === 'more' ? 'more' : 'repay';
+    const d = bgMeta.debts.find(x => x.id === id);
+    if (!d) return;
+    const sel = document.getElementById('bg-dop-acc');
+    sel.innerHTML = bgMeta.accounts.map(a => `<option value="${a.id}">${escHtml(a.name)} (${a.currency})</option>`).join('') +
+      `<option value="__none__">Без привязки к счёту</option>`;
+    const matchAcc = bgMeta.accounts.find(a => a.currency === d.currency);
+    sel.value = matchAcc ? matchAcc.id : (bgMeta.accounts[0]?.id || '__none__');
+    const rem = Math.max(0, Math.round(((d.total || 0) - (d.repaid || 0)) * 100) / 100);
+    document.getElementById('bg-dop-amt').value = dopMode === 'repay' && rem > 0 ? String(rem) : '';
+    document.getElementById('bg-dop-date').value = today();
+    syncDebtOpUI();
+    openBgModal('bg-dop-mov');
+    setTimeout(() => document.getElementById('bg-dop-amt')?.focus(), 60);
+  }
+
   /* ── SUB-VIEW 3: ANALYTICS ── */
   function renderAnalyticsSubView() {
     document.querySelectorAll('[data-bg-cm]').forEach(b => b.classList.toggle('on', b.dataset.bgCm === bgChartMode));
     if (bgChartMode === 'pace') renderPaceChart();
     else renderMonthsChart();
 
-    const expTxs = budgetEntries.filter(t => t.type === 'expense' && !t.isAdjustment && matchesPeriod(t.date));
+    const expTxs = budgetEntries.filter(t => t.type === 'expense' && !t.isAdjustment && !t.isDebtOp && matchesPeriod(t.date));
     const catMap = new Map();
     let totalExp = 0;
     expTxs.forEach(t => {
@@ -14732,7 +14992,7 @@ const TwitterPlanner = (() => {
     const pYmStr = prevMonthYm(targetYm);
     const curD = new Array(daysInM).fill(0), prevD = new Array(daysInM).fill(0);
     budgetEntries.forEach(t => {
-      if (t.type !== 'expense' || t.isAdjustment || !t.date) return;
+      if (t.type !== 'expense' || t.isAdjustment || t.isDebtOp || !t.date) return;
       const v = toBaseSafe(t.amount, t.currency);
       const d = Math.min(daysInM, Math.max(1, parseInt(t.date.slice(8, 10), 10) || 1));
       if (t.date.startsWith(targetYm)) curD[d - 1] += v;
@@ -14810,7 +15070,7 @@ const TwitterPlanner = (() => {
       const ym = `${d.getFullYear()}-${Z(d.getMonth() + 1)}`;
       let inc = 0, exp = 0;
       budgetEntries.forEach(t => {
-        if (t.isAdjustment || !t.date || !t.date.startsWith(ym)) return;
+        if (t.isAdjustment || t.isDebtOp || !t.date || !t.date.startsWith(ym)) return;
         if (t.type === 'income') inc += toBaseSafe(t.amount, t.currency);
         else if (t.type === 'expense') exp += toBaseSafe(t.amount, t.currency);
       });
@@ -14852,6 +15112,7 @@ const TwitterPlanner = (() => {
     renderSubsIndicator();
     if (bgSubView === 'ops') renderOpsSubView();
     else if (bgSubView === 'sav') renderSavingsSubView();
+    else if (bgSubView === 'dbt') renderDebtsSubView();
     else renderAnalyticsSubView();
   }
   window.renderBudgetView = renderBudgetView;
@@ -15033,6 +15294,9 @@ const TwitterPlanner = (() => {
     cfgTab = tab;
     document.getElementById('bg-cfg-limit').value = bgMeta.monthlyLimit > 0 ? String(bgMeta.monthlyLimit) : '';
     setText('bg-cfg-lim-cur', baseCur);
+    populateAccSelect('bg-imp-acc', bgAccFilter || getPrimaryCardAccount()?.id);
+    const impTa = document.getElementById('bg-imp-paste');
+    if (impTa) impTa.value = '';
     syncBgCfgTabs();
     renderBgCatManager();
     openBgModal('bg-cfg-mov');
@@ -15042,6 +15306,7 @@ const TwitterPlanner = (() => {
     document.querySelectorAll('[data-bg-ctab]').forEach(b => b.classList.toggle('on', b.dataset.bgCtab === cfgTab));
     document.getElementById('bg-cfg-pane-cats')?.classList.toggle('is-hidden', cfgTab !== 'cats');
     document.getElementById('bg-cfg-pane-lim')?.classList.toggle('is-hidden', cfgTab !== 'lim');
+    document.getElementById('bg-cfg-pane-io')?.classList.toggle('is-hidden', cfgTab !== 'io');
   }
 
   function renderBgCatManager() {
@@ -15165,7 +15430,7 @@ const TwitterPlanner = (() => {
             });
             added++;
           });
-          saveBudgetState(); closeBgModal('bg-imp-mov'); renderBudgetView();
+          saveBudgetState(); closeBgModal('bg-cfg-mov'); renderBudgetView();
           showToast(`Импортировано операций: ${added}`); return;
         }
       } catch (e) {}
@@ -15192,7 +15457,7 @@ const TwitterPlanner = (() => {
       });
       added++;
     });
-    saveBudgetState(); closeBgModal('bg-imp-mov'); renderBudgetView();
+    saveBudgetState(); closeBgModal('bg-cfg-mov'); renderBudgetView();
     showToast(added ? `Импортировано операций: ${added}` : 'Новых операций не найдено');
   }
 
@@ -15267,6 +15532,7 @@ const TwitterPlanner = (() => {
   function bindBudgetEvents() {
     document.getElementById('bg-sub-ops')?.addEventListener('click', () => switchBudgetSubView('ops'));
     document.getElementById('bg-sub-sav')?.addEventListener('click', () => switchBudgetSubView('sav'));
+    document.getElementById('bg-sub-dbt')?.addEventListener('click', () => switchBudgetSubView('dbt'));
     document.getElementById('bg-sub-an')?.addEventListener('click', () => switchBudgetSubView('an'));
     document.getElementById('bg-period-btn')?.addEventListener('click', e => { e.stopPropagation(); toggleSharedPeriodDd('bg-period-dd', 'bg-period-btn'); });
 
@@ -15280,13 +15546,105 @@ const TwitterPlanner = (() => {
     ['bg-mm-inc-cell', 'bg-mm-exp-cell', 'bg-mm-flow-cell', 'bg-sav-tot-cell', 'bg-sav-tgt-cell', 'bg-sav-rem-cell', 'bg-sav-mo-cell']
       .forEach(id => document.getElementById(id)?.addEventListener('click', cycleBaseCur));
 
-    const openImp = () => {
-      populateAccSelect('bg-imp-acc', bgAccFilter || getPrimaryCardAccount()?.id);
-      document.getElementById('bg-imp-paste').value = '';
-      openBgModal('bg-imp-mov');
-    };
-    document.getElementById('btn-bg-imp')?.addEventListener('click', openImp);
-    document.getElementById('btn-bg-imp-mob')?.addEventListener('click', openImp);
+    ['bg-dbt-oweme-cell', 'bg-dbt-iowe-cell', 'bg-dbt-net-cell'].forEach(id => document.getElementById(id)?.addEventListener('click', cycleBaseCur));
+    document.getElementById('bg-exp-json-btn')?.addEventListener('click', () => {
+      const payload = { version: 2, exportedAt: new Date().toISOString(), budgetEntries, budgetRecurring, budgetMeta: bgMeta };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = `uchet-${today()}.json`; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+    document.getElementById('bg-exp-csv-btn')?.addEventListener('click', () => {
+      const rows = budgetEntries.map(t => {
+        const signed = t.type === 'expense' ? -Math.abs(t.amount) : Math.abs(t.amount);
+        return `${t.date};${signed};${(t.category || '').replace(/;/g, ',')};${(t.note || '').replace(/;/g, ',')}`;
+      });
+      const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = `uchet-${today()}.csv`; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    // Debts events
+    document.getElementById('btn-bg-add-debt')?.addEventListener('click', () => openDebtModal(null));
+    document.getElementById('bg-dbt-dir-me')?.addEventListener('click', () => { debtDir = 'owe_me'; syncDebtDirUI(); });
+    document.getElementById('bg-dbt-dir-i')?.addEventListener('click', () => { debtDir = 'i_owe'; syncDebtDirUI(); });
+    document.getElementById('bg-dbt-save')?.addEventListener('click', () => {
+      const person = document.getElementById('bg-dbt-person').value.trim();
+      const cur = document.getElementById('bg-dbt-cur').value;
+      const total = pAmt(document.getElementById('bg-dbt-total').value);
+      const repaid = pAmt(document.getElementById('bg-dbt-repaid').value || '0') || 0;
+      const note = document.getElementById('bg-dbt-note').value.trim();
+      if (!person || isNaN(total) || total <= 0) { showToast('Укажите человека и сумму долга'); return; }
+      if (editDebtId) {
+        const d = bgMeta.debts.find(x => x.id === editDebtId);
+        if (d) { d.person = person; d.direction = debtDir; d.total = total; d.repaid = Math.max(0, repaid); d.currency = cur; d.note = note; }
+      } else {
+        bgMeta.debts.push({ id: gid(), person, direction: debtDir, total, repaid: Math.max(0, repaid), currency: cur, note, writtenOff: false });
+        const accVal = document.getElementById('bg-dbt-acc').value;
+        if (accVal && accVal !== '__none__') {
+          const acc = getAcc(accVal);
+          const amtAcc = convertBetweenCurs(total, cur, acc.currency);
+          budgetEntries.unshift({
+            id: gid(), type: debtDir === 'owe_me' ? 'expense' : 'income', accountId: accVal,
+            amount: amtAcc, currency: acc.currency, category: 'Долги', isDebtOp: true,
+            note: debtDir === 'owe_me' ? `В долг: ${person}` : `Взял в долг: ${person}`,
+            date: today(), updatedAt: Date.now()
+          });
+        }
+      }
+      saveBudgetState(); closeBgModal('bg-dbt-mov'); renderBudgetView();
+    });
+    document.getElementById('bg-dbt-del')?.addEventListener('click', () => {
+      bgMeta.debts = bgMeta.debts.filter(x => x.id !== editDebtId);
+      saveBudgetState(); closeBgModal('bg-dbt-mov'); renderBudgetView();
+    });
+
+    document.getElementById('bg-dop-repay')?.addEventListener('click', () => { dopMode = 'repay'; syncDebtOpUI(); });
+    document.getElementById('bg-dop-more')?.addEventListener('click', () => { dopMode = 'more'; syncDebtOpUI(); });
+    document.getElementById('bg-dop-acc')?.addEventListener('change', syncDebtOpUI);
+    document.getElementById('bg-dop-save')?.addEventListener('click', () => {
+      const d = bgMeta.debts.find(x => x.id === dopDebtId);
+      const amt = pAmt(document.getElementById('bg-dop-amt').value);
+      const accVal = document.getElementById('bg-dop-acc').value;
+      const dt = document.getElementById('bg-dop-date').value || today();
+      if (!d || isNaN(amt) || amt <= 0) { showToast('Введите сумму больше нуля'); return; }
+      const srcCur = accVal === '__none__' ? d.currency : (getAcc(accVal)?.currency || d.currency);
+      const delta = convertBetweenCurs(amt, srcCur, d.currency);
+      const isOweMe = d.direction !== 'i_owe';
+      const snapDebts = JSON.parse(JSON.stringify(bgMeta.debts));
+      const snapTxs = budgetEntries.map(x => ({ ...x }));
+      let createdTxId = null;
+
+      if (dopMode === 'repay') {
+        d.repaid = Math.round(((d.repaid || 0) + delta) * 100) / 100;
+        if (accVal !== '__none__') {
+          createdTxId = gid();
+          budgetEntries.unshift({
+            id: createdTxId, type: isOweMe ? 'income' : 'expense', accountId: accVal,
+            amount: amt, currency: srcCur, category: 'Долги', isDebtOp: true,
+            note: isOweMe ? `Возврат долга: ${d.person}` : `Вернул долг: ${d.person}`,
+            date: dt, updatedAt: Date.now()
+          });
+        }
+      } else {
+        d.total = Math.round(((d.total || 0) + delta) * 100) / 100;
+        if (accVal !== '__none__') {
+          createdTxId = gid();
+          budgetEntries.unshift({
+            id: createdTxId, type: isOweMe ? 'expense' : 'income', accountId: accVal,
+            amount: amt, currency: srcCur, category: 'Долги', isDebtOp: true,
+            note: isOweMe ? `В долг: ${d.person}` : `Взял в долг: ${d.person}`,
+            date: dt, updatedAt: Date.now()
+          });
+        }
+      }
+      saveBudgetState(); closeBgModal('bg-dop-mov'); renderBudgetView();
+      showToast(`Долг «${d.person}» обновлён`, () => {
+        if (createdTxId) recordDeletedIds([createdTxId]);
+        bgMeta.debts = snapDebts; budgetEntries = snapTxs; saveBudgetState(); renderBudgetView();
+      });
+    });
     document.getElementById('bg-imp-paste-btn')?.addEventListener('click', () => parseAndImportBudgetText(document.getElementById('bg-imp-paste').value, document.getElementById('bg-imp-acc').value));
     document.getElementById('bg-imp-file-btn')?.addEventListener('click', () => document.getElementById('bg-imp-file-inp')?.click());
     document.getElementById('bg-imp-file-inp')?.addEventListener('change', e => {
