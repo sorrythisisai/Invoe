@@ -3678,6 +3678,208 @@ body>.xp-card-menu.on,body>.xp-preset-pop.on{z-index:9950!important}
 }
 
 </style>
+<style>
+/* Invoe – список по дням */
+html[data-theme=light]{--day-ink:#0869d9;--day-sent:#9c6100;--day-paid:#21804b;--day-dim:#676f79;--day-text:#1c2026;--day-divider:#e3e5e8;--mac-rail:#f5f6f8}
+html[data-theme=dark]{--day-ink:#74b6ff;--day-sent:#ecb357;--day-paid:#63cc91;--day-dim:#b2b2b6;--day-text:#f1f1f2;--day-divider:#393939}
+#compact-nav,.month-head button,.day-more,#day-actions button{display:inline-flex;align-items:center;justify-content:center;border:0;background:none;color:var(--day-dim);cursor:pointer;border-radius:7px}
+#compact-nav:hover,.month-head button:hover,.day-more:hover,#day-actions button:hover{background:var(--mac-fill)}
+#compact-nav{margin-left:auto;width:30px;height:30px;padding:0}
+.rail-nav{width:248px;min-width:248px;padding:24px 14px 14px;overflow-y:auto}
+.rail-top .rail-brand{padding:0 5px 0 12px;margin:0 0 34px;min-height:30px}
+.rail-top .rail-logo{width:29px;height:29px;font-size:14px;border-radius:8px}
+.rail-top .rail-brand-name{font-size:20px;letter-spacing:-.04em}
+.rail-top .finder-row,.rail-top #tab-channels,.rail-bottom #btn-settings{padding:5px 11px;min-height:38px;font-size:16px;font-weight:450;border-radius:8px;gap:10px}
+.rail-top .finder-row .finder-ico,.rail-top .finder-ico svg{width:24px;height:24px}
+.rail-top .finder-row+.finder-row{margin-top:0}
+.rail-top #xp-tab-planner{margin-top:28px}
+.rail-top #xp-tab-invoe{margin-top:0}
+html[data-theme] .rail-top .finder-cnt,html[data-theme] .rail-top .finder-row.on .finder-cnt{font-size:14px;background:transparent}
+.rail-bottom{flex-direction:row-reverse;align-items:center;margin-top:20px;justify-content:space-between}
+#btn-settings{flex:1}
+.rail-bottom #top-sync-btn{width:32px;min-width:32px;flex:none;justify-content:center}
+#top-sync-lbl{display:none}
+.narrow-rail .rail-nav{width:72px;min-width:72px}
+.narrow-rail .rail-nav .finder-txt,.narrow-rail .rail-nav .finder-cnt,.narrow-rail .rail-brand-name{display:none}
+.narrow-rail .rail-brand,.narrow-rail .rail-bottom{flex-direction:column;padding-inline:0}
+.narrow-rail #compact-nav{margin:auto}
+.narrow-rail .rail-top .rail-brand{margin-bottom:12px}
+.day-line{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--day-divider);margin:33px 0 8px;padding-bottom:3px}
+.day-line:first-child{margin-top:0}
+.day-line h2{color:var(--day-ink);font-size:17px;font-weight:600;letter-spacing:-.02em;margin:0}
+.day-line .day-more{width:38px;height:32px;color:var(--day-ink);letter-spacing:2px;font-size:13px;margin-right:-6px}
+#day-actions{position:fixed;z-index:510;padding:6px;background:var(--mac-paper);border:1px solid var(--mac-edge);border-radius:13px;box-shadow:var(--mac-popup)}
+#day-actions button{display:flex;width:100%;justify-content:start;font-size:14px;min-height:36px;padding:0 12px;color:var(--day-text)}
+#ord-thead,#list .ord-cell-date,#list .ord-row:after,#list .ord-quick-act,#list .ord-st-dot,#list .ord-sep,.search-cap-sep,#ord-st-tabs .ord-st-cnt,#ord-pane-list #val-await-cnt,#ord-pane-list #val-await-zero,#ord-pane-list #val-recv-trend,#list .ord-cell-type[hidden]{display:none}
+#list{display:block}
+#ord-pane-list .ord-table-bar{border:0;padding:0;margin:0 0 34px;overflow:visible}
+#ord-pane-list .ord-bar-right{display:flex;align-items:center}
+#ord-pane-list .ord-kpi-card,#ord-pane-list #kpi-await-card{border:0;padding:0;background:transparent;min-width:0;width:auto}
+#ord-pane-list .ord-kpi-card:before,#ord-pane-list .ord-kpi-card:after{display:none}
+#ord-pane-list .ord-kpi-card .bal-label{color:var(--day-dim);font-size:15px;font-weight:470}
+#ord-pane-list .ord-kpi-val{font-size:32px;font-weight:600;letter-spacing:-.038em;color:var(--day-text)}
+#ord-pane-list #await-filter-label:hover,#ord-pane-list .is-active #await-filter-label{color:var(--day-ink)}
+#ord-st-tabs .ord-st-tab{background:none;color:var(--day-dim);font-weight:500;font-size:15px;border:0;box-shadow:none;border-radius:16px;min-height:28px;height:28px;padding:0 14px}
+#ord-st-tabs .ord-st-tab:hover{background:var(--mac-fill)}
+#ord-st-tabs .ord-st-tab.on{background:#69737f;color:white}
+#ord-list-period-btn:not(.own-period),.month-head,.month-head #mo-title-btn svg{display:none}
+#ord-pane-list #filter-btn svg{width:21px;height:21px}
+#ord-pane-list #filter-btn{width:36px;height:34px;color:var(--day-dim);background:none}
+#ord-pane-list #filter-btn:hover{background:var(--mac-fill)}
+#ord-pane-list .fpanel{max-height:46vh;overflow:auto}
+#list .ord-row .ord-chk{display:flex;width:17px;height:17px;border:1.6px solid #b8c0ca;opacity:1;border-radius:5px;background:transparent;position:relative;align-items:center;justify-content:center}
+#list .ord-row .ord-chk.mark-sent:not(.on){border-color:#e9a429}
+#list .mark-sent:not(.on):before{content:'';width:9px;height:9px;border-radius:2px;background:#f6b738}
+#list .ord-row .ord-chk.mark-paid:not(.on){background:#37b471;border-color:#37b471}
+#list .mark-paid:not(.on):before{content:'';width:9px;height:5px;border:solid white;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+#list .ord-row .ord-chk.on{background:#0869d9;border-color:#0869d9;color:white}
+#list .ord-row.sel{background:var(--mac-selected);box-shadow:inset 3px 0 var(--day-ink)}
+#list .ord-row .ord-st-pill{color:var(--day-dim);font-size:14px;font-weight:450;padding:5px 6px;margin-left:-6px;white-space:normal;text-align:left}
+#list .ord-st-pill.st-paid{color:var(--day-paid)}
+#list .ord-st-pill.st-sent{color:var(--day-sent)}
+#list .ord-st-pill.st-late{color:var(--mac-error)}
+#list .ord-row .ord-client,#list .ord-row .ord-cell-amt{font-size:16px;font-weight:500;color:var(--day-text)}
+#list .ord-row .ord-proj,#list .ord-row .ord-type-tag{font-size:15px;font-weight:400;color:var(--mac-detail);padding:0}
+#list .ord-cell-main,#list .ord-cell-status,#list .ord-cell-amt{min-width:0}
+#list .ord-cell-type.hover-type{display:none}
+#list .ord-main-txt .ord-cell-type{display:flex;min-width:0;grid-column:auto;grid-row:auto}
+#list .ord-type-tag{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#list .ord-row .ord-chk:after{position:absolute;content:'';top:-9px;right:-7px;bottom:-9px;left:-7px}
+@media(min-width:769px){
+ #workspace-body .ws-inner,#workspace-body .vt-inner{max-width:940px;width:100%;margin-inline:auto}
+ #workspace-body .view-toolbar,#workspace-body .view-scroll{padding-inline:clamp(32px,calc(12vw - 72px),112px)}
+ #workspace-body .view-toolbar{height:80px;min-height:80px;box-shadow:none;border:none;padding-block:0;background:var(--mac-page)}
+ #workspace-body .view-toolbar:after{display:none}
+ #workspace-body .view-scroll{padding-top:14px}
+ #workspace-body .vt-inner{display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center}
+ #workspace-body .vt-inner .vt-left,#workspace-body .vt-inner .vt-right{flex:0 1 auto;width:auto;display:flex;align-items:center}
+ #workspace-body .ord-sub-sw{display:none}
+ #workspace-body[data-section=list] .month-head{display:flex;align-items:center;margin-left:-11px}
+ .month-head>button{height:36px;width:32px}
+ .month-head #mo-title-btn{background:none;padding-inline:10px;min-width:146px;justify-content:center}
+ .month-head #mo-title{font-size:17px;font-weight:600;letter-spacing:-.025em;color:var(--day-text)}
+ #workspace-body .vt-right .search-wrap{display:flex;width:36px;min-width:36px;height:36px;flex:none;background:none;border:0;box-shadow:none;padding:0;transition:width .16s}
+ #search-wrap .search-icon{width:21px;height:21px;position:absolute;left:8px;pointer-events:none;color:var(--day-dim)}
+ #workspace-body #search{width:100%;height:36px;padding:0 8px 0 32px;font-size:15px;cursor:pointer;opacity:0}
+ #workspace-body #search-wrap:focus-within,#workspace-body #search-wrap.filled{width:clamp(140px,18vw,230px);background:var(--mac-fill)}
+ #workspace-body #search-wrap:focus-within #search,#workspace-body #search-wrap.filled #search{opacity:1;cursor:text}
+ #workspace-body #btn-add{background:none;font-size:16px;font-weight:540;color:var(--day-ink);box-shadow:none;border:0;padding:0 4px 0 8px}
+ #workspace-body #btn-add svg{width:20px;height:20px}
+ #workspace-body #btn-add:hover{background:var(--mac-fill)}
+ #ord-pane-list .ord-kpi-row{display:grid;grid-template-columns:minmax(190px,max-content) minmax(0,1fr);column-gap:56px;margin:0 0 34px}
+ #ord-pane-list .ord-kpi-card{gap:4px}
+ #ord-pane-list .ord-kpi-top{min-height:22px;margin:0}
+ #ord-pane-list .ord-kpi-sub:empty{display:none}
+ #list .ord-row{display:grid;grid-template-columns:18px minmax(0,1fr) 17% minmax(98px,max-content);column-gap:14px;min-height:44px;padding:4px 0;align-items:center;box-sizing:border-box}
+ html[data-density=compact] #list .ord-row{min-height:36px;padding:1px 0}
+ #list .ord-row .ord-cell-amt{justify-self:end;max-width:175px}
+ #list .ord-main-txt{display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr);gap:12px;align-items:center}
+ #list .ord-main-txt .ord-client{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+ #list .ord-main-txt .ord-client:only-child{grid-column:1/-1}
+ #list .ord-cell-status{padding:0}
+}
+@media(min-width:769px) and (max-width:1100px){
+ .rail-nav{width:214px;min-width:214px;padding-inline:8px}
+ .rail-top .finder-row,.rail-top #tab-channels{font-size:14px;padding-inline:8px;gap:6px}
+ #list .ord-main-txt{display:flex;flex-direction:column;align-items:flex-start;gap:1px}
+ #list .ord-row{grid-template-columns:18px minmax(0,1fr) 116px minmax(84px,max-content);column-gap:10px;min-height:58px}
+ #list .ord-row .ord-proj{font-size:13px}
+ #ord-pane-list .ord-kpi-row{column-gap:18px}
+ #ord-st-tabs .ord-st-tab{padding-inline:8px;font-size:14px}
+ #workspace-body .vt-right #search-wrap:focus-within,#workspace-body .vt-right #search-wrap.filled{width:122px}
+}
+@media(max-width:768px){
+ #ord-pane-list .ord-kpi-card .bal-label{font-size:13px}
+ #ord-pane-list .ord-kpi-val{font-size:23px}
+ #ord-pane-list .ord-kpi-card .ord-kpi-top{min-height:20px}
+ #ord-pane-list .ord-table-bar{display:flex;flex-wrap:wrap;margin-bottom:12px;gap:6px}
+ #ord-pane-list .ord-bar-right{width:auto;margin-left:auto}
+ #ord-st-tabs{display:flex;flex-wrap:wrap;width:auto;gap:2px}
+ #ord-st-tabs .ord-st-tab{font-size:12.5px;padding:0 7px;min-width:0;flex:0 0 auto;height:34px;min-height:34px}
+ #list .day-line{margin:16px 0 4px}
+ #list .day-line h2{font-size:16px}
+ #list .ord-row{display:grid;grid-template-columns:20px minmax(0,1fr) auto;grid-template-rows:auto auto;gap:2px 10px;padding:9px 0;align-items:start}
+ #list .ord-row .ord-chk{grid-column:1;grid-row:1;margin-top:3px}
+ #list .ord-row .ord-cell-main{grid-column:2;grid-row:1}
+ #list .ord-row .ord-cell-status{grid-column:2/-1;grid-row:2}
+ #list .ord-row .ord-cell-amt{grid-column:3;grid-row:1}
+ #list .ord-row .ord-client,#list .ord-row .ord-cell-amt{font-size:15px}
+ #list .ord-row .ord-main-txt{display:flex;align-items:flex-start;flex-direction:column;gap:2px}
+ #list .ord-row .ord-proj,#list .ord-row .ord-type-tag{font-size:13px}
+ #list .ord-row .ord-st-pill{font-size:13px;padding-block:2px;min-height:30px}
+ #day-actions button{min-height:44px}
+}
+#list .day-line .day-more{margin-right:0;padding:0 2px;justify-content:flex-end}
+#list .ord-row .ord-st-pill .ord-st-dot{display:none}
+#list .ord-row .ord-st-pill{justify-content:flex-start}
+#list .ord-cell-amt .cur-sym{color:inherit;font-size:inherit;opacity:1}
+#ord-pane-list #ord-st-tabs .ord-st-tab{border-radius:18px}
+#order-month-filter{display:block;margin:6px 0 15px;width:100%;background:var(--mac-fill);font:inherit;font-size:14px;color:var(--day-text);border-radius:7px;border:0;padding:8px}
+#order-month-filter option{background:var(--mac-page)}
+#ord-pane-list .ord-bar-right .filter-wrap{height:auto}
+#workspace-body #search-wrap:focus-within{outline:2px solid var(--day-ink)}
+#workspace-body #search-wrap #search:focus{outline:none}
+#workspace-body #search-wrap .search-kbd{display:none}
+.rail-nav #top-sync-btn{font-size:0}
+#workspace-body .ord-cell-main .ord-main-txt{overflow:hidden}
+#list .ord-row .ord-proj{max-width:100%}
+#list .ord-row .ord-chk:hover{border-color:var(--day-ink)}
+#workspace-body .month-head #mo-title{font-size:17px!important}
+@media(min-width:769px){
+ #workspace-body .vt-inner .vt-right{margin-left:auto}
+ #workspace-body #btn-add svg{margin-right:4px}
+ #workspace-body #btn-add{gap:0}
+ #workspace-body .vt-right #search-wrap{margin-right:10px}
+ #workspace-body .view-scroll,#workspace-body .view-toolbar{padding-left:6.2vw;padding-right:6.2vw}
+ #workspace-body .ws-inner,#workspace-body .vt-inner{max-width:940px}
+ #workspace-body .ord-kpi-card .bal-label{padding-left:0}
+ #workspace-body #ord-pane-list .ord-table-bar{margin-bottom:36px}
+ #workspace-body #ord-pane-list .ord-kpi-row{margin-bottom:30px}
+ #workspace-body .vt-right #search-wrap:focus-within,#workspace-body .vt-right #search-wrap.filled{width:200px}
+ #workspace-body .section-heading{font-size:24px}
+ #workspace-body .cl-card-id .cl-name,#workspace-body .sc-cl-name{font-size:16px}
+}
+@media(min-width:769px) and (max-width:1100px){
+ #workspace-body .view-scroll,#workspace-body .view-toolbar{padding-inline:30px}
+ #workspace-body .vt-right #search-wrap:focus-within,#workspace-body .vt-right #search-wrap.filled{width:120px}
+ #workspace-body #btn-add{font-size:14px}
+ #workspace-body .month-head #mo-title-btn{min-width:124px;padding:0}
+ #workspace-body .month-head #mo-title{font-size:15px!important}
+}
+@media(max-width:768px){
+ #workspace-body #ord-pane-list .ord-table-bar{margin-bottom:0}
+ #list .ord-row .ord-chk:after{top:-10px;bottom:-10px;left:-10px;right:-10px}
+ #list .ord-row .ord-st-pill{min-height:34px}
+ #ord-pane-list #fpanel{max-height:68vh}
+ .day-line .day-more{min-height:40px}
+}
+@media(min-width:1101px){
+ #workspace-body #orders-scroll,#workspace-body.view-pane .view-toolbar{padding-inline:6.2vw}
+}
+@media(min-width:769px) and (max-width:1100px){
+ #workspace-body #orders-scroll,#workspace-body.view-pane .view-toolbar{padding-inline:30px}
+}
+@media(min-width:769px){
+ #workspace-body #orders-scroll{padding:14px 30px 70px}
+ #workspace-body.view-pane #orders-scroll .ws-inner,#workspace-body.view-pane .view-toolbar .vt-inner{max-width:940px;margin:0 auto}
+ #workspace-body.view-pane .view-toolbar{padding:0 30px}
+ #ord-pane-list #kpi-recv-card .ord-kpi-val{padding-left:0;margin-left:0}
+ #ord-pane-list #kpi-await-card .ord-kpi-val{padding-left:0;margin-left:0}
+}
+@media(min-width:1101px){
+ #workspace-body #orders-scroll{padding:14px 6.2vw 70px}
+ #workspace-body.view-pane .view-toolbar{padding:0 6.2vw}
+}
+@media(max-width:768px){
+ body>#fpanel.on{z-index:920;max-height:72vh;overflow-y:auto}
+ #fpanel-back.on{z-index:910;top:0;bottom:0;left:0;right:0}
+ #order-month-filter{min-height:44px;font-size:16px}
+}
+#workspace-body[data-section=analytics] #search-wrap{display:none}
+@media(max-width:768px){#workspace-body[data-section=analytics] .vt-right{display:none}}
+#list .ord-row:focus-visible,.day-more:focus-visible,#compact-nav:focus-visible,.month-head button:focus-visible{outline:2px solid var(--day-ink);outline-offset:-2px}
+
+</style>
 </head>
 <body>
 <div class="app" id="app-root">
@@ -3753,7 +3955,7 @@ body>.xp-card-menu.on,body>.xp-preset-pop.on{z-index:9950!important}
   <div class="rail-top">
     <div class="rail-brand">
       <div class="rail-logo" aria-hidden="true">In<span class="rail-logo-dot"></span></div>
-      <span class="rail-brand-name">Invoe</span>
+      <span class="rail-brand-name">Invoe</span><button id="compact-nav" title="Свернуть меню" aria-label="Свернуть меню" aria-expanded="true"><svg width="22" height="20" viewBox="0 0 22 20" stroke="currentColor" stroke-width="1.6" fill="none"><rect x="2" y="3" width="18" height="14" rx="3"/><path d="M9 3v14"/></svg></button>
     </div>
 
 
@@ -3764,6 +3966,8 @@ body>.xp-card-menu.on,body>.xp-preset-pop.on{z-index:9950!important}
       <span class="finder-txt">Заказы</span>
       <span class="finder-cnt" id="nav-cnt-orders" title="Неоплаченные заказы"></span>
     </button>
+    <button type="button" class="finder-row" id="nav-clients" role="tab" aria-selected="false"><span class="finder-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><g fill="#ffb413"><circle cx="9" cy="8" r="4.4"/><circle cx="17.5" cy="9" r="3.3"/><path d="M1 20Q1 13 9 13T17 20Q17 21 15 21H3Q1 21 1 20M16 14Q23 13 23 19Q23 20 22 20H19Q19 16 16 14"/></g></svg></span><span class="finder-txt">Клиенты</span></button>
+    <button type="button" class="finder-row" id="nav-analytics" role="tab" aria-selected="false"><span class="finder-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><g fill="#42bc72"><rect x="2" y="12" width="5.4" height="9" rx="1.7"/><rect x="9.3" y="7" width="5.4" height="14" rx="1.7"/><rect x="16.6" y="2" width="5.4" height="19" rx="1.7"/></g></svg></span><span class="finder-txt">Аналитика</span></button>
     <button type="button" class="finder-row" id="xp-tab-planner" role="tab" aria-selected="false">
       <span class="finder-ico" aria-hidden="true">
         <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none"><path fill="#FA567C" d="M2 7a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-6l-5.2 3v-3H6a4 4 0 0 1-4-4Z"/><path d="M7.7 6.7h2.9l5.9 8.6h-2.9L7.7 6.7Zm8.1 0-3.1 3.5m-1.8 2L8 15.4" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -3788,7 +3992,7 @@ body>.xp-card-menu.on,body>.xp-preset-pop.on{z-index:9950!important}
   </div>
 
   <div class="rail-bottom">
-    <button class="sync-pill" id="top-sync-btn" type="button" title="Статус синхронизации">
+    <button class="sync-pill" id="top-sync-btn" aria-label="Статус синхронизации" type="button" title="Статус синхронизации">
       <span class="sync-dot-wrap"><span class="sync-dot"></span></span>
       <span class="finder-txt" id="top-sync-lbl">Сейф</span>
     </button>
@@ -3810,6 +4014,13 @@ body>.xp-card-menu.on,body>.xp-preset-pop.on{z-index:9950!important}
     <div class="vt-inner">
       <div class="vt-left">
         
+        <div class="month-head"><button id="month-back" aria-label="Предыдущий месяц"><svg width="16" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 3 5 9l6 6"/></svg></button><div class="mo-title-wrap">
+                  <button class="mo-title-btn" id="mo-title-btn" type="button" aria-expanded="false" aria-haspopup="listbox">
+                    <span id="mo-title">Период</span>
+                    <svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg>
+                  </button>
+                  <div class="period-dd" id="period-dd" role="listbox" aria-label="Период дохода"></div>
+                </div><button id="month-next" aria-label="Следующий месяц"><svg width="16" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l6 6-6 6"/></svg></button></div>
         <div class="ord-sub-sw" role="tablist" aria-label="Вид раздела Заказы">
           <button type="button" class="ord-sub-btn on" id="ord-sub-list" role="tab" aria-selected="true">Список</button>
           <button type="button" class="ord-sub-btn" id="ord-sub-analytics" role="tab" aria-selected="false">Аналитика</button>
@@ -3823,18 +4034,7 @@ body>.xp-card-menu.on,body>.xp-preset-pop.on{z-index:9950!important}
           <input type="text" id="search" placeholder="Поиск" aria-label="Поиск по записям"/>
           <span class="search-kbd">Cmd+K</span>
           <span class="search-cap-sep" aria-hidden="true"></span>
-          <div class="filter-wrap">
-            <button class="filter-btn" id="filter-btn" type="button" title="Фильтры по клиенту и типу" aria-label="Фильтры" aria-expanded="false">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
-              <div class="fdot" id="fdot" aria-hidden="true"></div>
-            </button>
-            <div class="fpanel" id="fpanel" role="region" aria-label="Панель фильтров">
-              <div class="flbl">Заказчик</div>
-              <div class="ftags" id="ftags-client"></div>
-              <div class="flbl spaced">Тип работы</div>
-              <div class="ftags" id="ftags-work"></div>
-            </div>
-          </div>
+          
         </div>
 
         <button class="add-order-btn" id="btn-add" type="button" title="Добавить заказ (N)">
@@ -3854,13 +4054,7 @@ body>.xp-card-menu.on,body>.xp-preset-pop.on{z-index:9950!important}
             <div class="ord-kpi-top">
               <div class="ord-kpi-left">
                 <span class="bal-label">Получено</span>
-                <div class="mo-title-wrap">
-                  <button class="mo-title-btn ord-kpi-period-btn" id="mo-title-btn" type="button" aria-expanded="false" aria-haspopup="listbox">
-                    <span id="mo-title">Период</span>
-                    <svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg>
-                  </button>
-                  <div class="period-dd" id="period-dd" role="listbox" aria-label="Период дохода"></div>
-                </div>
+                
               </div>
               <span class="bal-trend" id="val-recv-trend"></span>
             </div>
@@ -3902,7 +4096,20 @@ body>.xp-card-menu.on,body>.xp-preset-pop.on{z-index:9950!important}
                 <svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg>
               </button>
               <div class="period-dd align-right" id="ord-list-period-dd" role="listbox" aria-label="Период списка заказов"></div>
+            </div><div class="filter-wrap">
+            <button class="filter-btn" id="filter-btn" type="button" title="Фильтры по клиенту и типу" aria-label="Фильтры" aria-expanded="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+              <div class="fdot" id="fdot" aria-hidden="true"></div>
+            </button>
+            <div class="fpanel" id="fpanel" role="region" aria-label="Панель фильтров">
+              <label class="flbl" for="order-month-filter">Период списка</label>
+              <select id="order-month-filter"></select>
+              <div class="flbl">Заказчик</div>
+              <div class="ftags" id="ftags-client"></div>
+              <div class="flbl spaced">Тип работы</div>
+              <div class="ftags" id="ftags-work"></div>
             </div>
+          </div>
           </div>
         </div>
 
@@ -5985,7 +6192,7 @@ let _rateTmr = null;
 let activeClientFilter = '';
 let activeWorkFilter = '';
 let activeStatusFilter = 'all';
-let ordListYm = 'all';
+let ordListYm = effectiveYm();
 let ordSubView = 'list';
 let formPaidStatus = 'unpaid';
 let _amtManuallyTyped = false;
@@ -6605,6 +6812,8 @@ function selectOrdListPeriod(val) {
 
 function selectPeriod(val) {
   pYm = val;
+  ordListYm=effectiveYm();
+  pruneHiddenSelections();
   lsS('ff_period_ym', val);
   closeAllPeriodDds();
   _chartDirty = true;
@@ -6620,8 +6829,24 @@ let _scHoverIdx = -1;
 let _scRafPending = false;
 let _scCachedState = null;
 
+function syncOrderNav(visible){
+  const ws=document.getElementById('workspace-body');
+  closeFP();closeAllPeriodDds();hideDayMenu();
+  ws.dataset.section=ordSubView;
+  for(const [key,id] of [['list','xp-tab-invoe'],['clients','nav-clients'],['analytics','nav-analytics']]){
+    const item=document.getElementById(id),on=(visible && ordSubView===key);
+    item.classList.toggle('on',on);item.setAttribute('aria-selected',String(on));
+  }
+}
+function moveMonth(amount){
+  const [year,month]=(effectiveYm()==='all'?cmYM():effectiveYm()).split('-').map(Number);
+  const d=new Date(year,month-1+amount,1),ym=d.getFullYear()+'-'+Z(d.getMonth()+1);
+  selectPeriod(ym===cmYM()?'current':ym);
+}
 function switchOrdersSubView(sub) {
   ordSubView = (sub === 'analytics' || sub === 'clients') ? sub : 'list';
+  syncOrderNav(!document.getElementById('workspace-body').classList.contains('is-hidden'));
+  document.getElementById('orders-scroll').scrollTop=0;
   updateMobileNavState(ordSubView==='clients'?'clients':'list');
   const paneList = document.getElementById('ord-pane-list');
   const paneAn = document.getElementById('ord-pane-analytics');
@@ -7572,12 +7797,16 @@ function pruneHiddenSelections() {
 function toggleFP() {
   const p = document.getElementById('fpanel'), b = document.getElementById('filter-btn'), bk = document.getElementById('fpanel-back');
   const o = !p.classList.contains('on');
-  p.classList.toggle('on', o); b.classList.toggle('on', o);
+  if(!o){closeFP();return}
+  if(window.innerWidth<=768)document.body.appendChild(p);
+  p.classList.add('on'); b.classList.add('on');
   if (bk) bk.classList.toggle('on', o && window.innerWidth <= 768);
   b.setAttribute('aria-expanded', String(o));
   if (o) buildFilterTags();
 }
 function closeFP() {
+  const panel=document.getElementById('fpanel');
+  if(panel && panel.parentNode===document.body)document.getElementById('filter-btn').after(panel);
   document.getElementById('fpanel')?.classList.remove('on');
   document.getElementById('filter-btn')?.classList.remove('on');
   document.getElementById('fpanel-back')?.classList.remove('on');
@@ -7585,6 +7814,7 @@ function closeFP() {
 }
 
 function setStatusTab(st) {
+  if(activeStatusFilter==='awaiting' && !activeClientFilter)ordListYm=effectiveYm();
   activeStatusFilter = st || 'all';
   pruneHiddenSelections();
   updateFilterState();
@@ -7592,6 +7822,8 @@ function setStatusTab(st) {
 }
 
 function onSearch() {
+  document.getElementById('search-wrap').classList.toggle('filled',Boolean(document.getElementById('search').value));
+
   clearTimeout(srchTmr);
   srchTmr = setTimeout(() => {
     pruneHiddenSelections();
@@ -7636,6 +7868,14 @@ function updateStatusTabCounts() {
 }
 
 function updateFilterState() {
+  const independent=ordListYm!==effectiveYm();
+  document.getElementById('search-wrap').classList.toggle('filled',Boolean(document.getElementById('search').value));
+
+  document.getElementById('ord-list-period-btn').classList.toggle('own-period',independent);
+  setText('ord-list-period-lbl',ordListYm==='all'?'Всё время':formatMonthLabel(ordListYm));
+  document.getElementById('ord-list-period-btn').title='Период списка заказов';
+  const debtLabel=document.getElementById('await-filter-label');
+  debtLabel.textContent=entries.some(e=>!e.paid && !matchesPeriod(e.date))?'К оплате за всё время':'К оплате';
   if (activeClientFilter && !entries.some(e => e.name === activeClientFilter)) activeClientFilter = '';
   if (activeWorkFilter && !entries.some(e => e.desc === activeWorkFilter)) activeWorkFilter = '';
   const has = !!(activeClientFilter || activeWorkFilter);
@@ -7688,6 +7928,14 @@ function filterByWork(desc){
 }
 
 function buildFilterTags() {
+  const monthFilter=document.getElementById('order-month-filter');
+  monthFilter.innerHTML='';
+  for(const m of new Set(['all',...getAvailableMonths(),ordListYm])){
+    monthFilter.add(new Option(formatMonthLabel(m),m));
+  }
+  monthFilter.value=ordListYm;
+  monthFilter.onchange=()=>selectOrdListPeriod(monthFilter.value);
+
   const clients = [...new Set(entries.map(e => e.name).filter(Boolean))].sort((a,b) => a.localeCompare(b, 'ru'));
   const works = [...new Set(entries.map(e => e.desc).filter(Boolean))].sort((a,b) => a.localeCompare(b, 'ru'));
   const tc = document.getElementById('ftags-client');
@@ -7790,6 +8038,8 @@ function renderEntry(e) {
   });
   if (isSel) chkBtn.innerHTML = ICONS.check;
   row.appendChild(chkBtn);
+  chkBtn.classList.add(isPaid?'mark-paid':isSent?'mark-sent':'mark-work');
+  chkBtn.setAttribute('aria-pressed',String(isSel));
 
   // Col 2: Client / Project Title (primary scannable anchor)
   const { text: noteText, url: noteUrl, label: linkLabel } = extractUrlFromNote(e.note);
@@ -7797,8 +8047,7 @@ function renderEntry(e) {
   const mainTxt = el('div', {className:'ord-main-txt'});
 
   if (e.name) {
-
-    mainTxt.appendChild(el('span', {className:'ord-client sel-txt'}, [e.name]));
+    mainTxt.appendChild(el('span', {className:'ord-client sel-txt',title:e.name}, [e.name]));
     if (noteText) {
       mainTxt.appendChild(el('span', {className:'ord-sep'}, ['·']));
       mainTxt.appendChild(el('span', {className:'ord-proj sel-txt', title: noteText}, [noteText]));
@@ -7825,6 +8074,13 @@ function renderEntry(e) {
     data: {act: 'type', desc: e.desc || ''}
   }, [e.desc || '—']));
   row.appendChild(typeCell);
+  if(e.desc && e.name){
+    if(!noteText)mainTxt.appendChild(typeCell);
+    else {
+      mainCell.title=e.desc;
+      typeCell.classList.add('hover-type');
+    }
+  }else typeCell.hidden=true;
 
   // Col 4: Single Clear Status Pill + Subtle 1-Click Hover Action
   const statusCell = el('div', {className:'ord-cell-status'});
@@ -7843,9 +8099,9 @@ function renderEntry(e) {
   statusCell.appendChild(el('button', {
     className: `ord-st-pill ${stCls}${shouldPopBadge ? ' pop' : ''}`,
     type: 'button',
-    title: stTitle,
+    title: stText+' · '+stTitle,
     data: {act: 'badge'}
-  }, [el('span', {className:'ord-st-dot'}), stText]));
+  }, [el('span', {className:'ord-st-dot'}), isPaid?'Оплачено':isSent && stCls!=='st-late'?'Отправлено':stText]));
 
   if (!isPaid) {
     statusCell.appendChild(el('button', {
@@ -8006,6 +8262,57 @@ function syncHeaderCheckbox() {
   chkAll.innerHTML = allSel ? ICONS.check : '';
 }
 
+function dayTitle(date){
+  if(!date)return 'Без даты';
+  if(date===today())return 'Сегодня';
+  const d=new Date(date+'T12:00:00'),prev=new Date();
+  if(isNaN(d.getTime()))return date;
+  prev.setDate(prev.getDate()-1);
+  if(prev.toDateString()===d.toDateString())return 'Вчера';
+  return d.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:d.getFullYear()!==new Date().getFullYear()?'numeric':undefined});
+}
+function hideDayMenu(){
+  const panel=document.getElementById('day-actions');
+  if(panel){panel.anchor.setAttribute('aria-expanded','false');panel.remove()}
+}
+function dateHeading(date,items){
+  const label=dayTitle(date);
+  const more=el('button',{className:'day-more',type:'button',aria:{label:'Действия за день · '+label,expanded:'false'}},['•••']);
+  more.onclick=()=>{
+    const open=more.getAttribute('aria-expanded')==='true';
+    hideDayMenu();
+    if(open)return;
+    const menu=el('div',{id:'day-actions'});
+    menu.anchor=more;
+    more.setAttribute('aria-expanded','true');
+    const add=(text,fn)=>{
+      const b=el('button',{type:'button'},[text]);
+      b.onclick=()=>{hideDayMenu();fn()};
+      menu.appendChild(b);
+    };
+    const all=items.every(e=>selIds.has(e.id));
+    add(all?'Снять выделение за день':'Выделить за день',()=>{
+      items.forEach(e=>all?selIds.delete(e.id):selIds.add(e.id));
+      renderList();
+    });
+    const every=getFiltered().every(e=>selIds.has(e.id));
+    add(every?'Снять всё выделение':'Выделить все заказы',toggleSelAll);
+    if(date)add('Добавить заказ на эту дату',()=>{openModal();document.getElementById('f-date').value=date});
+    document.body.appendChild(menu);
+    const r=more.getBoundingClientRect();
+    menu.style.left=Math.max(6,r.right-menu.offsetWidth)+'px';
+    menu.style.top=(r.bottom+menu.offsetHeight+8<innerHeight?r.bottom:r.top-menu.offsetHeight)+'px';
+    menu.firstChild.focus({preventScroll:true});
+  };
+  return el('div',{className:'day-line'},[el('h2',{title:date},[label]),more]);
+}
+document.addEventListener('click',e=>{if(!e.target.closest('.day-more,#day-actions'))hideDayMenu()});
+document.addEventListener('keydown',e=>{
+  const panel=document.getElementById('day-actions');
+  if(panel && e.key==='Escape'){e.stopImmediatePropagation();panel.anchor.focus();hideDayMenu()}
+},true);
+document.getElementById('orders-scroll').addEventListener('scroll',hideDayMenu);
+window.addEventListener('resize',hideDayMenu);
 function renderList() {
   const listEl = document.getElementById('list');
   const theadEl = document.getElementById('ord-thead');
@@ -8043,6 +8350,11 @@ function renderList() {
       ebtn.addEventListener('click', openModal);
       empty.appendChild(ebtn);
     }
+    if(entries.length && ordListYm!=='all'){
+      const more=el('button',{type:'button',className:'empty-btn'},['Показать за всё время']);
+      more.onclick=()=>selectOrdListPeriod('all');
+      empty.appendChild(more);
+    }
     listEl.appendChild(empty);
     updateSelectionUI();
     return;
@@ -8058,7 +8370,16 @@ function renderList() {
   });
 
   const frag = document.createDocumentFragment();
-  sorted.forEach(e => frag.appendChild(renderEntry(e)));
+  const dates=new Map();
+  for(const e of sorted){
+    const date=e.date||'';
+    if(!dates.has(date))dates.set(date,[]);
+    dates.get(date).push(e);
+  }
+  for(const [date,items] of dates){
+    frag.appendChild(dateHeading(date,items));
+    for(const item of items)frag.appendChild(renderEntry(item));
+  }
   listEl.appendChild(frag);
   updateSelectionUI();
 }
@@ -8081,6 +8402,7 @@ function setRowSelectedVisual(card, isSel) {
   const chk = card.querySelector('.ord-chk');
   if (chk) {
     chk.classList.toggle('on', isSel);
+    chk.setAttribute('aria-pressed',String(isSel));
     chk.innerHTML = isSel ? ICONS.check : '';
   }
 }
@@ -8379,7 +8701,7 @@ function togPaid(id) {
   else { e.status = 'unpaid'; e.paid = false; delete e.sentAt; delete e.paidAt; }
 
   _popBadgeId = id;
-  save(); render();
+  pruneHiddenSelections();save(); render();
   const msgMap = { sent: 'Статус: Отправлено · отсчёт начат', paid: 'Статус: Оплачено', unpaid: 'Статус: В работе' };
   showToast(msgMap[e.status], () => { entries = snapshot; save(); render(); });
 }
@@ -8769,7 +9091,11 @@ function submitForm(keepOpen = false) {
     entries.unshift(newEntry);
   }
 
-  save(); render();
+  save();
+  if(date && ordListYm!=='all' && !date.startsWith(ordListYm)){
+    const ym=date.slice(0,7);
+    selectPeriod(ym===cmYM()?'current':ym);
+  }else render();
   if (keepOpen && !wasEdit) {
     descEl.value = ''; amtEl.value = '';
     if (netEl) netEl.value = '';
@@ -9082,6 +9408,11 @@ function bindEvents() {
   // KPI Card interactions
   document.getElementById('kpi-await-card')?.addEventListener('click', e => {
     if (e.target.closest('.cur-click')) return;
+    ordListYm=(activeStatusFilter==='awaiting'||!entries.some(e=>!e.paid && !matchesPeriod(e.date)))?effectiveYm():'all';
+    if(activeStatusFilter!=='awaiting'){
+      activeClientFilter='';activeWorkFilter='';
+      document.getElementById('search').value='';
+    }
     setStatusTab(activeStatusFilter === 'awaiting' ? 'all' : 'awaiting');
   });
 
@@ -9364,7 +9695,7 @@ function bindEvents() {
   window.addEventListener('blur', () => { if (typeof window._cancelLasso === 'function') window._cancelLasso(); });
 
   document.addEventListener('click', e => {
-    if (!e.target.closest('.filter-wrap')) closeFP();
+    if (!e.target.closest('.filter-wrap,#fpanel')) closeFP();
     if (!e.target.closest('.mo-title-wrap')) closeAllPeriodDds();
   });
 
@@ -9457,6 +9788,36 @@ function bindEvents() {
    17. LOCAL UI INIT (CLOUD BOOT DEFERRED UNTIL ALL MODULES LOAD)
 ══════════════════════════════════════════════ */
 function initCoreUI() {
+  window.addEventListener('resize',()=>{
+    const p=document.getElementById('fpanel');
+    if(p.classList.contains('on') && (innerWidth<=768)!==(p.parentElement===document.body))closeFP();
+  });
+  let displayedDate=today();
+  function refreshDayLabels(){
+    if(displayedDate===today())return;
+    if(pYm==='current' && ordListYm===displayedDate.slice(0,7))ordListYm=cmYM();
+    displayedDate=today();
+    _chartDirty=true;pruneHiddenSelections();render();
+  }
+  window.addEventListener('focus',refreshDayLabels);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshDayLabels()});
+
+  syncOrderNav(true);
+  document.getElementById('month-back').onclick=()=>moveMonth(-1);
+  document.getElementById('month-next').onclick=()=>moveMonth(1);
+  const compact=document.getElementById('compact-nav');
+  for(const item of document.querySelectorAll('.rail-nav .finder-row')){
+    const label=item.querySelector('.finder-txt').textContent;
+    item.title=label;item.setAttribute('aria-label',label);
+  }
+  compact.onclick=()=>{
+    const small=document.body.classList.toggle('narrow-rail');
+    compact.setAttribute('aria-expanded',String(!small));
+    compact.title=small?'Развернуть меню':'Свернуть меню';
+    compact.setAttribute('aria-label',compact.title);
+    window.dispatchEvent(new Event('resize'));
+  };
+
   applyAppearance();
   updateSyncPill(fbUrl ? (_hasUnsynced ? 'pending' : 'ok') : 'local');
   bindEvents();
@@ -13515,6 +13876,7 @@ const TwitterPlanner = (() => {
     previewView?.classList.toggle('is-hidden', _activeView !== 'preview');
 
     if (tabInvoe) { tabInvoe.classList.toggle('on', _activeView === 'invoe'); tabInvoe.setAttribute('aria-selected', String(_activeView === 'invoe')); }
+    syncOrderNav(_activeView==='invoe');
     if (tabPlanner) { tabPlanner.classList.toggle('on', _activeView === 'planner'); tabPlanner.setAttribute('aria-selected', String(_activeView === 'planner')); }
     if (tabChannels) { tabChannels.classList.toggle('on', _activeView === 'channels'); tabChannels.setAttribute('aria-selected', String(_activeView === 'channels')); }
     if (tabPreview) { tabPreview.classList.toggle('on', _activeView === 'preview'); tabPreview.setAttribute('aria-selected', String(_activeView === 'preview')); }
@@ -13547,7 +13909,11 @@ const TwitterPlanner = (() => {
   }
 
   function bindNavAndSettingsEvents() {
-    document.getElementById('xp-tab-invoe')?.addEventListener('click', () => switchView('invoe'));
+    for(const [id,sub] of [['xp-tab-invoe','list'],['nav-clients','clients'],['nav-analytics','analytics']]){
+      document.getElementById(id).addEventListener('click',()=>{
+        switchView('invoe');switchOrdersSubView(sub);
+      });
+    }
     document.getElementById('xp-tab-planner')?.addEventListener('click', () => switchView('planner'));
     document.getElementById('tab-channels')?.addEventListener('click', () => switchView('channels'));
     document.getElementById('tab-preview')?.addEventListener('click', () => switchView('preview'));
