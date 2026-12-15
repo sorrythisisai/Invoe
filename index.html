@@ -939,32 +939,6 @@ html[data-density="compact"] .ord-row{padding:7.5px 18px;}
 .ord-st-pill.st-paid{background:var(--success-bg);color:var(--success);}
 .ord-st-pill.st-paid .ord-st-dot{background:var(--success);}
 
-.ord-quick-act{
-  height:24px;
-  padding:0 8px;
-  border-radius:6px;
-  border:0.5px solid var(--border2);
-  background:var(--surface);
-  color:var(--text);
-  font-size:11px;
-  font-weight:600;
-  cursor:pointer;
-  white-space:nowrap;
-  opacity:0;
-  pointer-events:none;
-  transition:opacity .14s var(--ease), background-color .14s, border-color .14s, color .14s;
-}
-.ord-row:hover .ord-quick-act,
-.ord-row:focus-within .ord-quick-act{
-  opacity:1;
-  pointer-events:auto;
-}
-.ord-quick-act:hover{
-  background:var(--blue);
-  border-color:var(--blue);
-  color:#ffffff;
-}
-
 .ord-cell-date{
   font-size:12.5px;
   color:var(--text3);
@@ -1729,7 +1703,6 @@ html[data-theme="dark"] input[type=date]::-webkit-calendar-picker-indicator{filt
   .ord-cell-status{order:3;flex:0 0 auto;}
   .ord-cell-type{order:4;flex:0 0 auto;max-width:130px;}
   .ord-cell-date{order:5;margin-left:auto;font-size:11.5px;}
-  .ord-quick-act{display:none;}
   .ord-table-bar{gap:8px;}
   .ord-st-tabs{width:100%;}
   .ord-bar-right{width:100%;justify-content:flex-end;}
@@ -1806,7 +1779,6 @@ html[data-theme="dark"] input[type=date]::-webkit-calendar-picker-indicator{filt
 .is-hidden{display:none!important;}
 @media(max-width:1080px) and (min-width:769px){
   .ord-thead,.ord-row{grid-template-columns:32px minmax(0, 1fr) 118px 188px 80px 104px;gap:10px;padding-left:14px;padding-right:14px;}
-  .ord-quick-act{display:none;}
 }
 
 /* ══════════════════════════════════════════════════════════════════
@@ -2955,7 +2927,6 @@ html[data-theme=dark][data-accent=mono]{--mac-highlight:#52545b}
 .ord-cell-date{font-size:12.5px;color:var(--text2)}
 .ord-type-tag{background:transparent;color:var(--text2);padding-left:0;font-size:13px;max-width:100%;text-overflow:ellipsis;overflow:hidden}
 .ord-st-pill{height:28px;border-radius:20px;font-size:12px;padding:0 10px;font-weight:550}
-.ord-quick-act{height:28px;border-radius:9px}
 .ord-chk{border-radius:5px}
 .ord-row .ord-chk{opacity:1}
 .mac-monogram{display:inline-grid;place-items:center;flex:none;border-radius:50%;width:34px;height:34px;line-height:1;background:var(--mac-selected);color:var(--mac-link);font-size:13px;font-weight:650;letter-spacing:-.025em}
@@ -2971,7 +2942,6 @@ html[data-density=compact] .ord-main-txt .mac-monogram{width:24px;height:24px;fo
 }
 @media(min-width:769px) and (max-width:1210px){
  .ord-row,.ord-thead{grid-template-columns:22px minmax(0,1fr) 13% 133px 76px minmax(98px,14%);gap:8px;padding-inline:14px}
- .ord-quick-act{display:none}
 }
 @media(min-width:769px) and (max-width:945px){
  .ord-main-txt .mac-monogram{display:none}.ord-row .ord-main-txt.named{padding-left:0}
@@ -3085,7 +3055,6 @@ html[data-density=compact] .ord-main-txt .mac-monogram{width:24px;height:24px;fo
 .s-pane .s-hint{line-height:1.45;font-size:12.5px}
 /* Adaptive layout */
 .ord-st-pill{max-width:100%;min-width:0;white-space:normal;height:auto;min-height:28px;line-height:1.22;padding-block:5px;text-align:left;overflow-wrap:anywhere}
-.ord-quick-act{flex:none}
 .ord-cell-status{flex-wrap:wrap}
 .ord-cell-amt{overflow-wrap:anywhere;white-space:normal}
 .ord-row .ord-type-tag{border:0;box-shadow:none;background:none}
@@ -3423,7 +3392,6 @@ body .app .vt-inner .ord-sub-btn.on{font-weight:550}
 .ord-row .ord-st-pill.st-late{color:var(--mac-error)}
 .ord-st-dot{flex:none}
 .ord-chk{border-color:var(--mac-edge)}
-.ord-quick-act{box-shadow:none;border:0;background:var(--mac-fill)}
 .ord-row:hover{background:var(--mac-fill)}
 .ord-row.sel,.ord-row.sel:hover{background:var(--mac-selected)}
 .ord-row .ord-proj{font-size:12px;color:var(--mac-muted)}
@@ -3710,7 +3678,7 @@ html[data-theme] .rail-top .finder-cnt,html[data-theme] .rail-top .finder-row.on
 .day-line .day-more{width:38px;height:32px;color:var(--day-ink);letter-spacing:2px;font-size:13px;margin-right:-6px}
 #day-actions{position:fixed;z-index:510;padding:6px;background:var(--mac-paper);border:1px solid var(--mac-edge);border-radius:13px;box-shadow:var(--mac-popup)}
 #day-actions button{display:flex;width:100%;justify-content:start;font-size:14px;min-height:36px;padding:0 12px;color:var(--day-text)}
-#ord-thead,#list .ord-cell-date,#list .ord-row:after,#list .ord-quick-act,#list .ord-st-dot,#list .ord-sep,.search-cap-sep,#ord-st-tabs .ord-st-cnt,#ord-pane-list #val-await-cnt,#ord-pane-list #val-await-zero,#ord-pane-list #val-recv-trend,#list .ord-cell-type[hidden]{display:none}
+#ord-thead,#list .ord-cell-date,#list .ord-row:after,#list .ord-st-dot,#list .ord-sep,.search-cap-sep,#ord-st-tabs .ord-st-cnt,#ord-pane-list #val-await-cnt,#ord-pane-list #val-await-zero,#ord-pane-list #val-recv-trend,#list .ord-cell-type[hidden]{display:none}
 #list{display:block}
 #ord-pane-list .ord-table-bar{border:0;padding:0;margin:0 0 34px;overflow:visible}
 #ord-pane-list .ord-bar-right{display:flex;align-items:center}
@@ -3728,10 +3696,6 @@ html[data-theme] .rail-top .finder-cnt,html[data-theme] .rail-top .finder-row.on
 #ord-pane-list #filter-btn:hover{background:var(--mac-fill)}
 #ord-pane-list .fpanel{max-height:46vh;overflow:auto}
 #list .ord-row .ord-chk{display:flex;width:17px;height:17px;border:1.6px solid #b8c0ca;opacity:1;border-radius:5px;background:transparent;position:relative;align-items:center;justify-content:center}
-#list .ord-row .ord-chk.mark-sent:not(.on){border-color:#e9a429}
-#list .mark-sent:not(.on):before{content:'';width:9px;height:9px;border-radius:2px;background:#f6b738}
-#list .ord-row .ord-chk.mark-paid:not(.on){background:#37b471;border-color:#37b471}
-#list .mark-paid:not(.on):before{content:'';width:9px;height:5px;border:solid white;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
 #list .ord-row .ord-chk.on{background:#0869d9;border-color:#0869d9;color:white}
 #list .ord-row.sel{background:var(--mac-selected);box-shadow:inset 3px 0 var(--day-ink)}
 #list .ord-row .ord-st-pill{color:var(--day-dim);font-size:14px;font-weight:450;padding:5px 6px;margin-left:-6px;white-space:normal;text-align:left}
@@ -3878,6 +3842,90 @@ html[data-theme] .rail-top .finder-cnt,html[data-theme] .rail-top .finder-row.on
 #workspace-body[data-section=analytics] #search-wrap{display:none}
 @media(max-width:768px){#workspace-body[data-section=analytics] .vt-right{display:none}}
 #list .ord-row:focus-visible,.day-more:focus-visible,#compact-nav:focus-visible,.month-head button:focus-visible{outline:2px solid var(--day-ink);outline-offset:-2px}
+
+</style>
+<style>
+/* Список заказов. Выбор строки и оплата независимы. */
+#order-hint{position:fixed;z-index:9900;max-width:calc(100vw - 16px);text-align:left;padding:8px 12px;font-size:13px;line-height:1.5;white-space:pre-line;pointer-events:none;color:var(--day-text);background:var(--mac-paper);border:1px solid var(--day-divider);border-radius:9px;box-shadow:0 4px 18px #0002}
+#order-hint[hidden]{display:none}
+#list .entry-card.ord-row{display:grid;grid-template-columns:28px minmax(0,1fr) 34px max-content;grid-template-rows:auto;align-items:center;gap:0;padding:0 8px 0 0;min-height:36px;border-radius:8px}
+#list .entry-card.ord-row.sel{background:rgba(25,132,255,.105);box-shadow:none}
+html[data-theme=dark] #list .entry-card.ord-row.sel{background:rgba(68,151,255,.17)}
+#list .entry-card.ord-row .ord-chk{grid-column:1;grid-row:1;align-self:center;justify-self:center;width:15px;height:15px;margin:0;border:1.5px solid #adb2b9;border-radius:50%;background:transparent;box-shadow:none;padding:0}
+#list .entry-card.ord-row .ord-chk:after{inset:-8px;top:-8px;left:-8px;right:-8px;bottom:-8px}
+#list .entry-card.ord-row .ord-chk:hover{border-color:var(--day-ink)}
+#list .entry-card.ord-row .ord-chk.on{background:#1685fa;border-color:#1685fa}
+#list .entry-card.ord-row .ord-cell-main{grid-column:2;grid-row:1;align-self:center;margin:0 4px;padding:0;display:flex;align-items:center;flex-wrap:nowrap;overflow:hidden}
+#list .entry-card.ord-row .ord-main-txt{display:flex;flex-direction:row;align-items:baseline;gap:0;white-space:nowrap;flex-wrap:nowrap;min-width:0;flex:0 1 auto}
+#list .entry-card.ord-row .ord-client,#list .entry-card.ord-row .ord-proj,#list .entry-card.ord-row .ord-type-tag{font-size:14px;line-height:1.4;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;min-width:0;padding:0;height:auto;min-height:0;margin:0}
+#list .entry-card.ord-row .ord-client{max-width:55%;flex:none;font-weight:530}
+#list .entry-card.ord-row .ord-client:only-child{max-width:100%}
+#list .entry-card.ord-row .ord-sep{display:inline-block;margin:0 7px;flex:none;font-size:14px;color:var(--day-dim)}
+#list .entry-card.ord-row .ord-proj,#list .entry-card.ord-row .ord-type-tag{color:var(--day-dim);font-weight:400}
+#list .entry-card.ord-row .ord-type-tag{display:block}
+#list .entry-card.ord-row .ord-cell-status{grid-column:3;grid-row:1;align-self:center;display:flex;justify-content:center;align-items:center;padding:0;margin:0;overflow:visible}
+#list .entry-card.ord-row .ord-cell-status .ord-st-pill{display:flex;align-items:center;justify-content:center;position:relative;flex:none;width:34px;height:34px;min-height:0;padding:0;margin:0;border:0;background:none;box-shadow:none;border-radius:50%;cursor:pointer}
+#list .payment-dot{display:block;flex:none;width:7px;height:7px;border-radius:50%;background:#979da6}
+#list .st-paid .payment-dot{background:#2bb66c}
+#list .st-sent .payment-dot{background:#f39b21}
+#list .st-late .payment-dot{background:#ef5046}
+#list .ord-st-pill:hover .payment-dot,#list .ord-st-pill:focus-visible .payment-dot{box-shadow:0 0 0 5px var(--mac-fill);transform:scale(1.18)}
+#list .entry-card.ord-row button.ord-cell-amt{grid-column:4;grid-row:1;align-self:center;justify-self:end;text-align:right;display:block;cursor:help;min-width:0;max-width:160px;background:transparent;border:0;color:var(--day-text);padding:0;line-height:1.3;min-height:30px;font-size:14px;font-weight:510;letter-spacing:-.012em;white-space:normal;font-variant-numeric:tabular-nums}
+#list .entry-card button:focus-visible{outline:2px solid var(--day-ink);outline-offset:-1px}
+#list .entry-card .ord-chk:focus-visible{outline-offset:2px}
+#list .day-line{margin:20px 0 4px;padding:0;min-height:29px}
+#list .day-line:first-child{margin-top:0}
+#list .day-line h2{font-size:15px;letter-spacing:-.014em}
+#list .day-line .day-more{height:28px}
+@media(min-width:769px){
+ .rail-nav{width:212px;min-width:212px;padding:18px 10px 12px}
+ .rail-top .rail-brand{margin-bottom:22px}
+ .rail-top .finder-row,.rail-top #tab-channels,.rail-bottom #btn-settings{min-height:32px;padding:4px 9px;gap:8px;font-size:14px;border-radius:7px}
+ .rail-top .finder-row .finder-ico,.rail-top .finder-ico svg{width:19px;height:19px;min-width:19px}
+ .rail-top #xp-tab-planner{margin-top:19px}
+ html[data-theme] .rail-top .finder-cnt,html[data-theme] .rail-top .finder-row.on .finder-cnt{font-size:12px;padding:0;min-width:0}
+ #workspace-body.view-pane .view-toolbar{height:56px;min-height:56px}
+ #workspace-body.view-pane .month-head #mo-title{font-size:15px!important}
+ #workspace-body .month-head #mo-title-btn{min-width:122px}
+ #workspace-body #btn-add{font-size:14px}
+ #workspace-body #btn-add svg,#workspace-body #search-wrap .search-icon{width:17px;height:17px}
+ #workspace-body #orders-scroll{padding-top:10px}
+ #workspace-body #ord-pane-list .ord-kpi-row{margin-bottom:16px;column-gap:36px}
+ #workspace-body #ord-pane-list .ord-kpi-card{gap:1px}
+ #ord-pane-list .ord-kpi-card .bal-label{font-size:13px}
+ #ord-pane-list .ord-kpi-card .ord-kpi-val{font-size:25px;font-weight:580}
+ #workspace-body #ord-pane-list .ord-table-bar{margin-bottom:18px}
+ #ord-st-tabs .ord-st-tab{font-size:13px;height:25px;min-height:25px;padding:0 11px}
+ #workspace-body .section-heading{font-size:20px;margin-bottom:14px}
+ #workspace-body .cl-card-id .cl-name,#workspace-body .sc-cl-name{font-size:14px}
+ html[data-density=compact] #list .entry-card.ord-row{min-height:31px}
+ html[data-density=compact] #list .entry-card.ord-row .ord-cell-status button.ord-st-pill{height:30px}
+}
+@media(max-width:768px),(pointer:coarse){
+ #list .entry-card.ord-row{grid-template-columns:34px minmax(0,1fr) 42px max-content;min-height:45px;padding-right:2px}
+ #list .entry-card.ord-row .ord-cell-status .ord-st-pill{width:42px;height:44px}
+ #list .entry-card.ord-row .ord-chk:after{top:-14px;bottom:-14px;left:-11px;right:-11px}
+ #list .entry-card.ord-row button.ord-cell-amt{min-height:44px;min-width:44px;max-width:30vw}
+ #list .entry-card.ord-row .ord-sep{margin:0 4px}
+ #list .entry-card.ord-row .ord-main-txt{flex-wrap:wrap;align-items:center;gap:1px 0}
+ #list .entry-card.ord-row .ord-client{max-width:100%}
+ #list .entry-card.ord-row .ord-cell-main{padding-block:5px}
+ #list .entry-card.ord-row .ord-sep{display:none}
+ #list .entry-card.ord-row .ord-proj,#list .entry-card.ord-row .ord-cell-type{flex-basis:100%;font-size:12.5px}
+}
+#list .entry-card.ord-row button.ord-cell-amt{display:flex;flex-direction:row;align-items:center;justify-content:flex-end;align-self:stretch;min-width:9ch;appearance:none;-webkit-appearance:none}
+@media(max-width:768px),(pointer:coarse){
+ #list .entry-card.ord-row button.ord-cell-amt{min-width:6ch}
+}
+#ord-pane-list .ord-kpi-card .ord-kpi-val{display:block;width:100%;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#ord-pane-list .ord-kpi-card>div{min-width:0;max-width:100%}
+@media(max-width:768px){
+ #ord-pane-list .ord-kpi-row{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
+ #ord-pane-list .ord-kpi-card .ord-kpi-val{font-size:20px}
+ #ord-pane-list .ord-kpi-card .bal-label{white-space:normal;line-height:1.2}
+ #ord-pane-list .ord-kpi-card .ord-kpi-top{flex:none}
+ #ord-pane-list .ord-kpi-card .ord-kpi-left:empty{display:none}
+}
 
 </style>
 </head>
@@ -8012,7 +8060,6 @@ function formatShortRuDate(iso) {
 }
 
 function renderEntry(e) {
-  const ds = formatShortRuDate(e.date);
   const st = getEntryStatus(e);
   const isPaid = st === 'paid', isSent = st === 'sent';
   const isSel = selIds.has(e.id);
@@ -8036,9 +8083,8 @@ function renderEntry(e) {
     'aria-label': 'Выбрать заказ',
     data: {act: 'chk'}
   });
-  if (isSel) chkBtn.innerHTML = ICONS.check;
+  chkBtn.setAttribute('aria-label','Выделить заказ · '+(e.name||e.desc||'Без названия'));
   row.appendChild(chkBtn);
-  chkBtn.classList.add(isPaid?'mark-paid':isSent?'mark-sent':'mark-work');
   chkBtn.setAttribute('aria-pressed',String(isSel));
 
   // Col 2: Client / Project Title (primary scannable anchor)
@@ -8075,75 +8121,41 @@ function renderEntry(e) {
   }, [e.desc || '—']));
   row.appendChild(typeCell);
   if(e.desc && e.name){
-    if(!noteText)mainTxt.appendChild(typeCell);
+    if(!noteText)mainTxt.append(el('span',{className:'ord-sep'},['·']),typeCell);
     else {
       mainCell.title=e.desc;
       typeCell.classList.add('hover-type');
     }
   }else typeCell.hidden=true;
 
-  // Col 4: Single Clear Status Pill + Subtle 1-Click Hover Action
+  // One control for advancing the order status.
   const statusCell = el('div', {className:'ord-cell-status'});
   const agingDays = getSentAgingDays(e);
-  let stCls = 'st-unpaid', stText = 'В работе', stTitle = 'Клик — перевести в Отправлено';
-  if (isSent) {
-    stCls = (agingDays !== null && agingDays >= 10) ? 'st-late' : 'st-sent';
-    stText = agingDays === 0 ? 'Отправлено · сегодня' : `Отправлено · ${agingDays} дн.`;
-    stTitle = 'Клик — отметить оплаченным';
-  } else if (isPaid) {
-    stCls = 'st-paid';
-    const paidDs = formatShortRuDate(e.paidAt);
-    stText = paidDs ? `Оплачено · ${paidDs}` : 'Оплачено';
-    stTitle = 'Клик — вернуть в работу';
-  }
-  statusCell.appendChild(el('button', {
-    className: `ord-st-pill ${stCls}${shouldPopBadge ? ' pop' : ''}`,
-    type: 'button',
-    title: stText+' · '+stTitle,
-    data: {act: 'badge'}
-  }, [el('span', {className:'ord-st-dot'}), isPaid?'Оплачено':isSent && stCls!=='st-late'?'Отправлено':stText]));
-
-  if (!isPaid) {
-    statusCell.appendChild(el('button', {
-      className: 'ord-quick-act',
-      type: 'button',
-      data: {act: 'quick'},
-      title: isSent ? 'Отметить оплаченным' : 'Отметить отправленным'
-    }, [isSent ? 'Оплачено' : 'Отправить']));
-  }
+  const late=isSent && agingDays>=10;
+  const stCls=isPaid?'st-paid':late?'st-late':isSent?'st-sent':'st-unpaid';
+  const age=agingDays===0?'сегодня':'ожидание '+agingDays+' дн.';
+  const stText=isPaid?('Оплачено'+(e.paidAt?' · '+formatShortRuDate(e.paidAt):'')):
+    isSent?((late?'Просрочено':'Отправлено')+' · '+age):'В работе';
+  const action=isPaid?'Вернуть в работу':isSent?'Отметить оплаченным':'Отметить отправленным';
+  const badge=el('button',{
+    className:'ord-st-pill '+stCls+(shouldPopBadge?' pop':''),
+    type:'button',aria:{label:[e.name||e.desc,stText,action].join('. ')},
+    data:{act:'badge',hint:stText+'\n'+action}
+  },[el('span',{className:'payment-dot',aria:{hidden:'true'}})]);
+  statusCell.appendChild(badge);
   row.appendChild(statusCell);
 
-  // Col 5: Date
-  row.appendChild(el('div', {className:'ord-cell-date'}, [ds || '—']));
-
-  // Col 6: Right-aligned Net Amount (+ gross & % subline if commission > 0)
   const netAmt = getEntryNetAmount(e);
   const feePct = getEntryFeePct(e);
   const feeAmt = getEntryFeeAmount(e);
-  const amtCell = el('div', {
-    className: 'ord-cell-amt sel-txt',
-    title: feePct > 0 ? `Счёт клиенту: ${fmtCur(e.amount, e.currency)} · Комиссия: ${formatFeePct(feePct)}% (${fmtCur(feeAmt, e.currency)})` : ''
-  });
-  const amtMain = el('div', {});
-  const formattedAmt = fmtCur(netAmt, e.currency);
-  if (CUR_PREFIX.includes(e.currency)) {
-    amtMain.appendChild(el('span', {className:'cur-sym'}, [e.currency]));
-    amtMain.appendChild(document.createTextNode(formattedAmt.slice(e.currency.length)));
-  } else {
-    const idxSym = formattedAmt.lastIndexOf(e.currency);
-    if (idxSym > 0) {
-      amtMain.appendChild(document.createTextNode(formattedAmt.slice(0, idxSym)));
-      amtMain.appendChild(el('span', {className:'cur-sym'}, [e.currency]));
-    } else {
-      amtMain.textContent = formattedAmt;
-    }
-  }
-  amtCell.appendChild(amtMain);
-  if (feePct > 0) {
-    amtCell.appendChild(el('span', {className:'ord-amt-sub'}, [
-      `${fmtCur(e.amount, e.currency)} · −${formatFeePct(feePct)}%`
-    ]));
-  }
+  const formattedAmt=fmtCur(netAmt,e.currency);
+  const detail=feePct>0?
+    'До комиссии · '+fmtCur(e.amount,e.currency)+'\nКомиссия '+formatFeePct(feePct)+'% · '+fmtCur(feeAmt,e.currency)+'\nИтого · '+formattedAmt:'Без комиссии';
+  const amtCell=el('button',{
+    className:'ord-cell-amt',type:'button',
+    data:{act:'amount',hint:stText+'\n'+detail},
+    aria:{label:formattedAmt+'. '+stText+'. '+detail}
+  },[el('span',{},[formattedAmt])]);
   row.appendChild(amtCell);
 
   return row;
@@ -8313,7 +8325,39 @@ document.addEventListener('keydown',e=>{
 },true);
 document.getElementById('orders-scroll').addEventListener('scroll',hideDayMenu);
 window.addEventListener('resize',hideDayMenu);
+const orderHint=el('div',{id:'order-hint',role:'tooltip'});
+orderHint.hidden=true;
+document.body.appendChild(orderHint);
+let orderHintAnchor=null;
+function hideOrderHint(){
+  orderHint.hidden=true;
+  orderHintAnchor=null;
+}
+function showOrderHint(control){
+  if(!control || !control.isConnected)return;
+  orderHintAnchor=control;
+  orderHint.textContent=control.dataset.hint;
+  orderHint.hidden=false;
+  const r=control.getBoundingClientRect(), w=orderHint.offsetWidth, h=orderHint.offsetHeight;
+  orderHint.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+(r.width-w)/2))+'px';
+  orderHint.style.top=(r.top>h+12?r.top-h-6:r.bottom+6)+'px';
+}
+const hintList=document.getElementById('list');
+hintList.addEventListener('pointerover',ev=>{
+  if(ev.pointerType==='mouse')showOrderHint(ev.target.closest('button[data-hint]'));
+});
+hintList.addEventListener('pointerout',ev=>{
+  if(ev.pointerType==='mouse' && orderHintAnchor && !orderHintAnchor.contains(ev.relatedTarget))hideOrderHint();
+});
+hintList.addEventListener('focusin',ev=>showOrderHint(ev.target.closest('button[data-hint]')));
+hintList.addEventListener('focusout',hideOrderHint);
+document.addEventListener('pointerdown',ev=>{if(!orderHintAnchor?.contains(ev.target))hideOrderHint()},true);
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape' && orderHintAnchor){ev.stopImmediatePropagation();hideOrderHint()}},true);
+document.addEventListener('scroll',hideOrderHint,true);
+window.addEventListener('resize',hideOrderHint);
+
 function renderList() {
+  hideOrderHint();
   const listEl = document.getElementById('list');
   const theadEl = document.getElementById('ord-thead');
   if (!listEl) return;
@@ -8403,7 +8447,7 @@ function setRowSelectedVisual(card, isSel) {
   if (chk) {
     chk.classList.toggle('on', isSel);
     chk.setAttribute('aria-pressed',String(isSel));
-    chk.innerHTML = isSel ? ICONS.check : '';
+
   }
 }
 
@@ -9438,8 +9482,15 @@ function bindEvents() {
       const chk = ev.target.closest('[data-act="chk"]');
       if (chk) { ev.stopPropagation(); handleCardClick(id, ev); return; }
 
-      const badge = ev.target.closest('[data-act="badge"], [data-act="quick"]');
-      if (badge) { ev.stopPropagation(); togPaid(id); return; }
+      const amount=ev.target.closest('[data-act="amount"]');
+      if(amount){ ev.stopPropagation();showOrderHint(amount);return; }
+      const badge=ev.target.closest('[data-act="badge"]');
+      if(badge){
+        ev.stopPropagation();
+        togPaid(id);
+        if(ev.detail===0)listEl.querySelector('.entry-card[data-id="'+CSS.escape(id)+'"] .ord-st-pill')?.focus({preventScroll:true});
+        return;
+      }
 
       const typeBtn = ev.target.closest('[data-act="type"]');
       if (typeBtn) { ev.stopPropagation(); filterByWork(typeBtn.dataset.desc || ''); return; }
